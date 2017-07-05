@@ -25,7 +25,7 @@ T java.util.Stream#reduce(T identity,
 <li>
 <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html#reduce-U-java.util.function.BiFunction-java.util.function.BinaryOperator-">
 <pre>
-&lt;U&gt U java.util.Stream#reduce(U identity,
+&lt;U&gt; U java.util.Stream#reduce(U identity,
                               BiFunction&lt;U,? super T, U&gt accumulator,
                               BinaryOperator&lt;U&gt combiner)</pre></a>
 </li>
@@ -99,7 +99,7 @@ Das <code>#reduce(...)</code> aus <b>2</b> bekommt einen weiteren Parameter <cod
 
 <h3>Fall 3</h3>
 <pre><b>
-&lt;U&gt U java.util.Stream#reduce(U identity,
+&lt;U&gt; U java.util.Stream#reduce(U identity,
                               BiFunction&lt;U,? super T, U&gt accumulator,
                               BinaryOperator&lt;U&gt combiner)
 </b></pre>
