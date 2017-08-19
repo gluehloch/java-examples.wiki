@@ -1,5 +1,5 @@
 <p>
-Thema heute: Die unterschiedlichen <code>#reduce(...)</code> Methoden der Klasse <code>java.util.Stream</code>.
+Thema: Die unterschiedlichen <code>#reduce(...)</code> Methoden der Klasse <code>java.util.Stream</code>.
 Betrachtet werden die Methoden:
 
 <ol>
@@ -280,7 +280,5 @@ Die Codebeispiele finden sich auch auf GitHub unter <a href="https://github.com/
 <hr/>
 <h3>UPDATE:</h3>
 <ul>
-  <li><b>2017-08-15</b> Was ist 'interfering'? Abgrenzung im Vergleich zu <code>#collect()</code></li>
+  <li><b>2017-08-15</b> Einleitung überarbeitet. Aktuelle Version des <a href="https://kombjuda.blogspot.de/2017/06/java-8-collection-beispiele-streamreduce.html">Blog Artikels</a> findet sich hier.</li>
 </ul>
-
-
