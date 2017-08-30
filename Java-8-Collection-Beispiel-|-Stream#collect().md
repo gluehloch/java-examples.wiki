@@ -71,7 +71,8 @@ interface Stream&lt;T&gt; {
   Die <code>#collect()</code> Variante ist hier signifikant schneller als die <code>#reduce()</code>
   Variante.
 </p>
-<pre>
+
+```
 package misc;
 
 import java.util.ArrayList;
@@ -87,7 +88,7 @@ public class ReduceVersusCollectExamples {
 
     @Test
     public void joiningSomeStrings() {
-        List&lt;String&gt; integers = integers(100_000);
+        List<String> integers = integers(100_000);
         long runtimeWithReduce = runtime(
                 integers.stream(), ReduceVersusCollectExamples::joinWithReduce);
         long runtimeWithCollect = runtime(
@@ -97,23 +98,23 @@ public class ReduceVersusCollectExamples {
         System.out.println("Collect Millis: " + runtimeWithCollect);
     }
 
-    public static String joinWithReduce(Stream&lt;String&gt; stream) {
+    public static String joinWithReduce(Stream<String> stream) {
         return stream.reduce(
                 "",
                 String::concat,
                 String::concat);
     }
 
-    public static String joinWithCollect(Stream&lt;String&gt; stream) {
+    public static String joinWithCollect(Stream<String> stream) {
         return stream.collect(
-                () -&gt; new StringBuilder(),
+                () -> new StringBuilder(),
                 StringBuilder::append,
                 StringBuilder::append).toString();
     }
 
     private long runtime(
-            Stream&lt;String&gt; stream,
-            Function&lt;Stream&lt;String&gt;, String&gt; streamFunction) {
+            Stream<String> stream,
+            Function<Stream<String>, String> streamFunction) {
 
         DateTime start = DateTime.now();
         String joinReduce = streamFunction.apply(stream);
@@ -123,7 +124,7 @@ public class ReduceVersusCollectExamples {
         return end.getMillis() - start.getMillis();
     }
 
-    private List&lt;String&gt; integers(int nums) {
+    private List<String> integers(int nums) {
         Random random = new Random();
         List&lt;String&gt; integers = new ArrayList&lt;&gt;();
         for (int i = 0; i &lt; nums; i++) {
@@ -133,7 +134,7 @@ public class ReduceVersusCollectExamples {
     }
 
 }
-</pre>
+```
 
 <hr/>
 <h3>Weitere Links:</h3>
