@@ -1,37 +1,35 @@
-<p>
-  Als Ergänzung zum letzten Blogeintrag heute der Kollege von <code>Stream#reduce()</code>:
-</p>
-<pre>java.util.Stream#collect()</pre>
+Als Ergänzung zum letzten Blogeintrag heute der Kollege von <code>Stream#reduce()</code>:
+```
+java.util.Stream#collect()
+```
 
-<p>
-  Die beiden Methoden sind sich in ihrer Arbeitsweise ähnlich. Collect stellt dabei weniger
-  strenge Anforderungen an die übergebenen Parametern. Das könnte man als Tribut an die
-  Unzunlänglichkeit von Java gegenüber einer echten funktionalen Sprachen erachten.
-  
-  Collect ...
-</p>
+Die beiden Methoden sind sich in ihrer Arbeitsweise ähnlich. Collect stellt dabei weniger
+strenge Anforderungen an die übergebenen Parametern. Das könnte man als Tribut an die
+Unzunlänglichkeit von Java gegenüber einer echten funktionalen Sprachen erachten.
 
-<pre>
-interface Stream&lt;T&gt; {
-    &lt;U&gt; U reduce(U identity,
-                 BiFunction&lt;U, ? super T, U&gt; accumulator,
-                 BinaryOperator&lt;U&gt; combiner);
+Collect ...
 
-    &lt;U&gt; U collect(Supplier&lt;U&gt; supplier,
-                  BiConsumer&lt;U, ? super T&gt; accumulator,
-                  BiConsumer&lt;U, U&gt; combiner);
+```
+interface Stream<T&> {
+    <U> U reduce(U identity,
+                 BiFunction<U, ? super T, U> accumulator,
+                 BinaryOperator<U> combiner);
+
+    <U> U collect(Supplier<U>; supplier,
+                  BiConsumer<U, ? super T> accumulator,
+                  BiConsumer<U, U> combiner);
 }
-</pre>
-<p>
-  Was verbindet beide Methoden? Beide bearbeiten einen <code>Stream</code>. Beide Methoden benötigen
-  eine <code>accumulator</code> Funktion aus Parameter.
+```
 
-  Der <code>accumulator</code> bearbeitet
-  ein Element aus dem Stream. Der <code>combiner</code> wird dann benötigt, wenn der <code>Stream</code> von
-  mehreren Threads, also parallel, abgearbeitet wird. Der Stream wird dazu z.B. in n-Stücke aufgesteilt.
-  Für jedes Stück wird eine Akkumulation gebildet. Die n-Akkumulationen werden per Combiner zusammen
-  geführt.
-</p>
+Was verbindet beide Methoden? Beide bearbeiten einen <code>Stream</code>. Beide Methoden benötigen
+eine <code>accumulator</code> Funktion zur Bearbeitung und Verknüpfung der Stream Elemente.
+
+Der <code>accumulator</code> bearbeitet
+ein Element aus dem Stream. Der <code>combiner</code> wird dann benötigt, wenn der <code>Stream</code> von
+mehreren Threads, also parallel, abgearbeitet wird. Der Stream wird dazu z.B. in n-Stücke aufgesteilt.
+Für jedes Stück wird eine Akkumulation gebildet. Die n-Akkumulationen werden per Combiner zusammen
+geführt.
+
 <p>
   // TODO Ist das so???
   Die <code>identity</code> oder der <code>supplier</code>
