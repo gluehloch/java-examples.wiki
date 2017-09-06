@@ -4,8 +4,15 @@ java.util.Stream#collect()
 ```
 
 Die beiden Methoden sind sich in ihrer Arbeitsweise ähnlich. Collect stellt dabei weniger
-strenge Anforderungen an die übergebenen Parametern. Das könnte man als Tribut an die
-Unzunlänglichkeit von Java gegenüber einer echten funktionalen Sprachen erachten.
+strenge Anforderungen an die übergebenen Parametern. Das hat seinen guten Grund und könnte man
+als Tribut an die Unzunlänglichkeiten von Java gegenüber einer echten funktionalen Sprachen erachten.
+Die Methode <code>#reduce()</code> offenbart dann Schwächen, wenn inbesondere die Erstellung der
+Ergebnisse bzw. Zwischenergebnisse von <code>accumulator</code> oder <code>combiner</code> aufwendige
+Operationen sind. Ein typisches Beispiel wäre ein Stream aus Strings, die per <code>reduce</code>
+konkateniert werden sollen. Der Akkumulator verbindet zwei Strings und erstellt ein neues String Objekt.
+Das String Objekt erfüllt dabei die Bedingung der Unveränderlichkeit.
+
+Ist String + assoziativ? Ist StringBuilder#append assoziativ?
 
 Collect ...
 
