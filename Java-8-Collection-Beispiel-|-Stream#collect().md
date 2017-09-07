@@ -10,7 +10,23 @@ Die Methode <code>#reduce()</code> offenbart dann Schwächen, wenn inbesondere d
 Ergebnisse bzw. Zwischenergebnisse von <code>accumulator</code> oder <code>combiner</code> aufwendige
 Operationen sind. Ein typisches Beispiel wäre ein Stream aus Strings, die per <code>reduce</code>
 konkateniert werden sollen. Der Akkumulator verbindet zwei Strings und erstellt ein neues String Objekt.
-Das String Objekt erfüllt dabei die Bedingung der Unveränderlichkeit.
+Das String Objekt erfüllt dabei die Bedingung der Unveränderlichkeit. Beispiel:
+```
+List<String> streamSource = ...;
+String resultString =
+            streamSource.stream()
+                        .reduce("", (s1, s2) -> s1 + s2); 
+```
+Wie bereits aus der Vergangenheit bekannt, ist dies die schlechteste Variante einen String zu
+konkatenieren. Bei jeder Akkumulation wird ein neues String Objekt angelegt. Als Alternative
+steht der StringBuilder zur Verfügung. Allerdings auch keine perfekte Lösung, da das
+Akkumulationsergebnis selbst verändert wird. Das widerspricht der Anforderung zustandslos.
+```
+List<String> streamSource = …;
+StringBuilder sb = new StringBuilder();
+streamSource.stream().forEach( s -> sb.append(s));
+String resultString = sb.toString(); 
+```
 
 Ist String + assoziativ? Ist StringBuilder#append assoziativ?
 
