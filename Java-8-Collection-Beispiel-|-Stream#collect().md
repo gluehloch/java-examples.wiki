@@ -4,28 +4,52 @@ java.util.Stream#collect()
 ```
 
 Die beiden Methoden sind sich in ihrer Arbeitsweise ähnlich. Collect stellt dabei weniger
-strenge Anforderungen an die übergebenen Parametern. Das hat seinen guten Grund und könnte man
-als Tribut an die Unzunlänglichkeiten von Java gegenüber einer echten funktionalen Sprachen erachten.
+strenge Anforderungen an die übergebenen Parameter. Das hat seinen guten Grund und könnte man
+als Tribut erachten an die Unzunlänglichkeiten von Java gegenüber einer 'echten' funktionalen Sprachen.
 Die Methode <code>#reduce()</code> offenbart dann Schwächen, wenn inbesondere die Erstellung der
 Ergebnisse bzw. Zwischenergebnisse von <code>accumulator</code> oder <code>combiner</code> aufwendige
 Operationen sind. Ein typisches Beispiel wäre ein Stream aus Strings, die per <code>reduce</code>
 konkateniert werden sollen. Der Akkumulator verbindet zwei Strings und erstellt ein neues String Objekt.
 Das String Objekt erfüllt dabei die Bedingung der Unveränderlichkeit. Beispiel:
 ```
-List<String> streamSource = ...;
-String resultString =
-            streamSource.stream()
-                        .reduce("", (s1, s2) -> s1 + s2); 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.junit.Test;
+
+...
+
+List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "stu", "vwx", "yz");
+assertThat(strings.stream().reduce("", (a, b) -> a + b)).isEqualTo("abcdefghijklmnopqrstuvwxyz");
 ```
 Wie bereits aus der Vergangenheit bekannt, ist dies die schlechteste Variante einen String zu
 konkatenieren. Bei jeder Akkumulation wird ein neues String Objekt angelegt. Als Alternative
 steht der StringBuilder zur Verfügung. Allerdings auch keine perfekte Lösung, da das
-Akkumulationsergebnis selbst verändert wird. Das widerspricht der Anforderung zustandslos.
+Akkumulationsergebnis selbst verändert wird und veränderlich ist. Das widerspricht der Anforderung
+nach Zustandslosigkeit, was dann schwer wiegt, wenn statt eines einfachen Streams ein
+paralleler Stream verwendet wird.
 ```
-List<String> streamSource = …;
-StringBuilder sb = new StringBuilder();
-streamSource.stream().forEach( s -> sb.append(s));
-String resultString = sb.toString(); 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import org.junit.Test;
+
+...
+
+List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "stu", "vwx", "yz");
+
+assertThat(strings.stream().reduce(
+    new StringBuilder(), StringBuilder::append, StringBuilder::append).toString())
+        .isEqualTo("abcdefghijklmnopqrstuvwxyz");
+
+// Problematisch ist dann ein paralleler Stream:
+assertThat(strings.parallelStream().reduce(
+    new StringBuilder(), StringBuilder::append, StringBuilder::append).toString())
+        .isNotEqualTo("abcdefghijklmnopqrstuvwxyz");
 ```
 
 Ist String + assoziativ? Ist StringBuilder#append assoziativ?
