@@ -51,11 +51,8 @@ assertThat(strings.parallelStream().reduce(
     new StringBuilder(), StringBuilder::append, StringBuilder::append).toString())
         .isNotEqualTo("abcdefghijklmnopqrstuvwxyz");
 ```
-
-Ist String + assoziativ? Ist StringBuilder#append assoziativ?
-
-Collect ...
-
+Wie kann jetzt <code>Stream#collect(...)</code> hier helfen? Dazu schaut man sich am besten
+die beiden Methodensignaturen an.
 ```
 interface Stream<T&> {
     <U> U reduce(U identity,
