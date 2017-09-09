@@ -1,5 +1,5 @@
 Als Ergänzung zum letzten Blogeintrag heute der Kollege von <code>Stream#reduce()</code>:
-```
+```java
 java.util.Stream#collect()
 ```
 
@@ -11,7 +11,7 @@ Ergebnisse bzw. Zwischenergebnisse von <code>accumulator</code> oder <code>combi
 Operationen sind. Ein typisches Beispiel wäre ein Stream aus Strings, die per <code>reduce</code>
 konkateniert werden sollen. Der Akkumulator verbindet zwei Strings und erstellt ein neues String Objekt.
 Das String Objekt erfüllt dabei die Bedingung der Unveränderlichkeit. Beispiel:
-```
+```java
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
@@ -30,7 +30,7 @@ steht der StringBuilder zur Verfügung. Allerdings auch keine perfekte Lösung, 
 Akkumulationsergebnis selbst verändert wird und veränderlich ist. Das widerspricht der Anforderung
 nach Zustandslosigkeit, was dann schwer wiegt, wenn statt eines einfachen Streams ein
 paralleler Stream verwendet wird.
-```
+```java
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.ArrayList;
@@ -53,8 +53,8 @@ assertThat(strings.parallelStream().reduce(
 ```
 Wie kann jetzt <code>Stream#collect(...)</code> hier helfen? Dazu schaut man sich am besten
 die beiden Methodensignaturen an.
-```
-interface Stream<T&> {
+```java
+interface Stream<T> {
     <U> U reduce(U identity,
                  BiFunction<U, ? super T, U> accumulator,
                  BinaryOperator<U> combiner);
@@ -114,7 +114,7 @@ geführt.
   Variante.
 </p>
 
-```
+```java
 package misc;
 
 import java.util.ArrayList;
