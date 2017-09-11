@@ -1,4 +1,4 @@
-Als Ergänzung zum letzten Blogeintrag heute der Kollege von <code>Stream#reduce()</code>:
+Als Ergänzung zum letzten Blogeintrag heute der Kollege von `Stream#reduce()`:
 ```java
 java.util.Stream#collect()
 ```
@@ -6,9 +6,9 @@ java.util.Stream#collect()
 Die beiden Methoden sind sich in ihrer Arbeitsweise ähnlich. Collect stellt dabei weniger
 strenge Anforderungen an die übergebenen Parameter. Das hat seinen guten Grund und könnte man
 als Tribut erachten an die Unzunlänglichkeiten von Java gegenüber einer 'echten' funktionalen Sprachen.
-Die Methode <code>#reduce()</code> offenbart dann Schwächen, wenn inbesondere die Erstellung der
-Ergebnisse bzw. Zwischenergebnisse von <code>accumulator</code> oder <code>combiner</code> aufwendige
-Operationen sind. Ein typisches Beispiel wäre ein Stream aus Strings, die per <code>reduce</code>
+Die Methode `#reduce()` offenbart dann Schwächen, wenn inbesondere die Erstellung der
+Ergebnisse bzw. Zwischenergebnisse von `accumulator` oder `combiner` aufwendige
+Operationen sind. Ein typisches Beispiel wäre ein Stream aus Strings, die per `reduce`
 konkateniert werden sollen. Der Akkumulator verbindet zwei Strings und erstellt ein neues String Objekt.
 Das String Objekt erfüllt dabei die Bedingung der Unveränderlichkeit. Beispiel:
 ```java
@@ -59,39 +59,30 @@ interface Stream<T> {
                  BiFunction<U, ? super T, U> accumulator,
                  BinaryOperator<U> combiner);
 
-    <U> U collect(Supplier<U>; supplier,
+    <U> U collect(Supplier<U> supplier,
                   BiConsumer<U, ? super T> accumulator,
                   BiConsumer<U, U> combiner);
 }
 ```
 
-Was verbindet beide Methoden? Beide bearbeiten einen <code>Stream</code>. Beide Methoden benötigen
-eine <code>accumulator</code> Funktion zur Bearbeitung und Verknüpfung der Stream Elemente.
+Was verbindet beide Methoden? Beide bearbeiten einen `Stream`. Beide Methoden benötigen
+eine `accumulator` Funktion zur Bearbeitung und Verknüpfung der Stream Elemente.
 
-Der <code>accumulator</code> bearbeitet
-ein Element aus dem Stream. Der <code>combiner</code> wird dann benötigt, wenn der <code>Stream</code> von
-mehreren Threads, also parallel, abgearbeitet wird. Der Stream wird dazu z.B. in n-Stücke aufgesteilt.
-Für jedes Stück wird eine Akkumulation gebildet. Die n-Akkumulationen werden per Combiner zusammen
-geführt.
+Zur Erinnerung:
+>Der `accumulator` bearbeitet ein Element aus dem Stream. Der `combiner` wird dann benötigt,
+>wenn der `Stream` von mehreren Threads, also parallel, abgearbeitet wird. Der Stream wird
+>dazu z.B. in n-Stücke aufgesteilt. Für jedes Stück wird eine Akkumulation gebildet.
+>Die n-Akkumulationen werden per Combiner zusammen geführt.
 
-<p>
-  // TODO Ist das so???
-  Die <code>identity</code> oder der <code>supplier</code>
-  liefert ein Objekt zur (Zwischen-)Speicherung der Akkumulationsergebnisse.
+Während `#reduce(...)` als Parameter für den `accumulator`
+eine `BiFunction` erwartet, gibt sich `#collect(...)` mit
+`BiConsumer` zufrieden. In der Dokumentation zu dem BiConsumer findet sich
+folgender Hinweis:
+ > Unlike most other functional interfaces, `BiConsumer` is expected to operate via side-effects.
+Nur am Rande: Die gleiche Vereinbarung gilt auch für den verwandten `java.util.function.Consumer`.
+Von einer `java.util.function.BiFunction` wird erwartet, dass sie seiteneffektfrei implementiert ist
+(Dazu gibt es einen Artikel auf <a href="https://de.wikipedia.org/wiki/Wirkung_(Informatik)">Wikipedia</a>).
 
-
-</p>
-<p>
-  Während <code>#reduce(...)</code> als Parameter für den <code>accumulator</code> eine <code>BiFunction</code> erwartet,
-  gibt sich <code>#collect(...)</code> mit <code>BiConsumer</code> zufrieden. In der Dokumentation zu dem BiConsumer findet
-  sich folgender Hinweis:
-  <blockquote>
-    Unlike most other functional interfaces, <code>BiConsumer</code> is expected to operate via side-effects.
-  </blockquote>
-  Nur am Rande: Die gleiche Vereinbarung gilt auch für den verwandten <code>java.util.function.Consumer</code>.
-  Von einer <code>java.util.function.BiFunction</code> wird erwartet, dass sie seiteneffektfrei implementiert ist
-  (Dazu gibt es einen Artikel auf <a href="https://de.wikipedia.org/wiki/Wirkung_(Informatik)">Wikipedia</a>).
-</p>
 <p>
   Was bedeutet das nun? Kann ich nicht seiteneffektfreie Funktionen schreiben und diese mit <code>#collect(...)</code>
   parallel ausführen lassen? Die Antwort lautet ja und nein.
