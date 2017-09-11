@@ -71,7 +71,7 @@ eine `accumulator` Funktion zur Bearbeitung und Verknüpfung der Stream Elemente
 Zur Erinnerung:
 >Der `accumulator` bearbeitet ein Element aus dem Stream. Der `combiner` wird dann benötigt,
 >wenn der `Stream` von mehreren Threads, also parallel, abgearbeitet wird. Der Stream wird
->dazu z.B. in n-Stücke aufgesteilt. Für jedes Stück wird eine Akkumulation gebildet.
+>dazu z.B. in n-Stücke aufgeteilt. Für jedes Stück wird eine Akkumulation gebildet.
 >Die n-Akkumulationen werden per Combiner zusammen geführt.
 
 Während `#reduce(...)` als Parameter für den `accumulator`
