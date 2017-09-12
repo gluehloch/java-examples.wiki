@@ -26,10 +26,11 @@ assertThat(strings.stream().reduce("", (a, b) -> a + b)).isEqualTo("abcdefghijkl
 ```
 Wie bereits aus der Vergangenheit bekannt, ist dies die schlechteste Variante einen String zu
 konkatenieren. Bei jeder Akkumulation wird ein neues String Objekt angelegt. Als Alternative
-steht der StringBuilder zur Verfügung. Allerdings auch keine perfekte Lösung, da das
+steht der StringBuilder zur Verfügung. Allerdings auch keine Lösung, da das
 Akkumulationsergebnis selbst verändert wird und veränderlich ist. Das widerspricht der Anforderung
 nach Zustandslosigkeit, was dann schwer wiegt, wenn statt eines einfachen Streams ein
-paralleler Stream verwendet wird.
+paralleler Stream verwendet wird. In diesem Fall können Laufzeitfehler nicht ausgeschlossen werden,
+da der `StringBuilder` nicht thread sicher ist.
 ```java
 import static org.assertj.core.api.Assertions.assertThat;
 
