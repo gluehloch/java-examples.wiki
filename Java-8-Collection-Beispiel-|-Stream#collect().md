@@ -55,6 +55,8 @@ Wie kann jetzt <code>Stream#collect(...)</code> hier helfen? Dazu schaut man sic
 die beiden Methodensignaturen an.
 ```java
 interface Stream<T> {
+    Optional<T> reduce(BinaryOperator<T> accumulator);
+    T reduce(T identity, BinaryOperator<T> accumulator);
     <U> U reduce(U identity,
                  BiFunction<U, ? super T, U> accumulator,
                  BinaryOperator<U> combiner);
@@ -62,6 +64,7 @@ interface Stream<T> {
     <U> U collect(Supplier<U> supplier,
                   BiConsumer<U, ? super T> accumulator,
                   BiConsumer<U, U> combiner);
+    <R, A> R collect(Collector<? super T, A, R> collector);
 }
 ```
 
