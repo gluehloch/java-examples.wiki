@@ -24,9 +24,9 @@ import org.junit.Test;
 List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "stu", "vwx", "yz");
 assertThat(strings.stream().reduce("", (a, b) -> a + b)).isEqualTo("abcdefghijklmnopqrstuvwxyz");
 ```
-Wie bereits aus der Vergangenheit bekannt, ist dies die schlechteste Variante einen String zu
-konkatenieren. Bei jeder Akkumulation wird ein neues String Objekt angelegt. Als Alternative
-steht der StringBuilder zur Verfügung. Allerdings auch keine Lösung, da das
+Wie bereits aus der vor-Java-8-Welt bekannt, ist das Addieren von Strings die denkbar schlechteste
+Variante einen String zu konkatenieren. Bei jeder Akkumulation wird ein neues String Objekt angelegt.
+Als Alternative steht der StringBuilder zur Verfügung. Allerdings auch keine Lösung, da das
 Akkumulationsergebnis selbst verändert wird und veränderlich ist. Das widerspricht der Anforderung
 nach Zustandslosigkeit, was dann schwer wiegt, wenn statt eines einfachen Streams ein
 paralleler Stream verwendet wird. In diesem Fall können Laufzeitfehler nicht ausgeschlossen werden,
