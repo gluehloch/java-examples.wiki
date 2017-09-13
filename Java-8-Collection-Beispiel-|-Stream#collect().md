@@ -29,7 +29,7 @@ Variante einen String zu konkatenieren. Bei jeder Akkumulation wird ein neues St
 Als Alternative steht der StringBuilder zur Verfügung. Allerdings auch keine Lösung, da das
 Akkumulationsergebnis selbst verändert wird und veränderlich ist. Das widerspricht der Anforderung
 nach Zustandslosigkeit, was dann schwer wiegt, wenn statt eines einfachen Streams ein
-paralleler Stream verwendet wird. In diesem Fall können Laufzeitfehler nicht ausgeschlossen werden,
+paralleler Stream verwendet wird. In diesem Fall können Laufzeitfehler auftreten
 da der `StringBuilder` nicht thread sicher ist.
 ```java
 import static org.assertj.core.api.Assertions.assertThat;
@@ -47,7 +47,7 @@ assertThat(strings.stream().reduce(
     new StringBuilder(), StringBuilder::append, StringBuilder::append).toString())
         .isEqualTo("abcdefghijklmnopqrstuvwxyz");
 
-// Problematisch ist dann ein paralleler Stream:
+// Problematisch ist dann ein paralleler Stream (wenn nicht ein Laufzeitfehler die Ausführung abbricht):
 assertThat(strings.parallelStream().reduce(
     new StringBuilder(), StringBuilder::append, StringBuilder::append).toString())
         .isNotEqualTo("abcdefghijklmnopqrstuvwxyz");
@@ -87,10 +87,9 @@ Nur am Rande: Die gleiche Vereinbarung gilt auch für den verwandten `java.util.
 Von einer `java.util.function.BiFunction` wird erwartet, dass sie seiteneffektfrei implementiert ist
 (Dazu gibt es einen Artikel auf <a href="https://de.wikipedia.org/wiki/Wirkung_(Informatik)">Wikipedia</a>).
 
-<p>
-  Was bedeutet das nun? Kann ich nicht seiteneffektfreie Funktionen schreiben und diese mit <code>#collect(...)</code>
-  parallel ausführen lassen? Die Antwort lautet ja und nein.
-</p>
+Was bedeutet das nun? Kann ich nicht seiteneffektfreie Funktionen schreiben und diese mit
+`#collect(...)` parallel ausführen lassen? Die Antwort lautet ja und nein.
+
 <p>
   ??? Was unterscheidet reduce und collect ???
 </p>
