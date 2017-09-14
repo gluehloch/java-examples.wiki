@@ -25,12 +25,12 @@ List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "
 assertThat(strings.stream().reduce("", (a, b) -> a + b)).isEqualTo("abcdefghijklmnopqrstuvwxyz");
 ```
 Wie bereits aus der vor-Java-8-Welt bekannt, ist das Addieren von Strings die denkbar schlechteste
-Variante einen String zu konkatenieren. Bei jeder Akkumulation wird ein neues String Objekt angelegt.
+Variante mehrere Strings zu konkatenieren. Bei jeder Akkumulation wird ein neues String Objekt angelegt.
 Als Alternative steht der StringBuilder zur Verfügung. Allerdings auch keine Lösung, da das
 Akkumulationsergebnis selbst verändert wird und veränderlich ist. Das widerspricht der Anforderung
 nach Zustandslosigkeit, was dann schwer wiegt, wenn statt eines einfachen Streams ein
 paralleler Stream verwendet wird. In diesem Fall können Laufzeitfehler auftreten
-da der `StringBuilder` nicht thread sicher ist.
+da der `StringBuilder` nicht thread sicher ist. Bleibt also der `StringBuffer`, der
 ```java
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -90,23 +90,18 @@ Von einer `java.util.function.BiFunction` wird erwartet, dass sie seiteneffektfr
 Was bedeutet das nun? Kann ich nicht seiteneffektfreie Funktionen schreiben und diese mit
 `#collect(...)` parallel ausführen lassen? Die Antwort lautet ja und nein.
 
-<p>
-  ??? Was unterscheidet reduce und collect ???
-</p>
-<p>
-  Der Unterschied ist sehr subtil. Reduce bietet vielleicht von der Definition her, die größte Sicherheit bei der
-  Verarbeitung eines parallelen Streams. Allerdings kann die Performance bei reduce leiden, da in jedem
-  Akkumulationsschritt ein neues Objekt erzeugt wird, welches unveränderlich ist/sein sollte. Deswegen
-  wird für den <code>accumulator</code> ein Parameter vom Typ <code>BiFunction</code> erwartet, welches ein
-  Ergebnis zurückliefert. <code>#collect(...)</code> erwartet einen <code>BiConsumer</code>, der kein
-  Ergebnis zurückliefert.
-</p>
-<p>
-  Es folgt nun ein Beispiel, in dem gezeigt wird, dass <code>#reduce(...)</code>
-  eine schlechtere Performance haben kann als das Pendant <code>#collect(...)</code>.
-  Die <code>#collect()</code> Variante ist hier signifikant schneller als die <code>#reduce()</code>
-  Variante.
-</p>
+# TODO ??? Was unterscheidet reduce und collect ???
+Der Unterschied ist sehr subtil. Reduce bietet vielleicht von der Definition her, die größte Sicherheit bei der
+Verarbeitung eines parallelen Streams. Allerdings kann die Performance bei reduce leiden, da in jedem
+Akkumulationsschritt ein neues Objekt erzeugt wird, welches unveränderlich ist/sein sollte. Deswegen
+wird für den `accumulator` ein Parameter vom Typ `BiFunction` erwartet, welches ein
+Ergebnis zurückliefert. `#collect(...)` erwartet einen `BiConsumer`, der kein
+Ergebnis zurückliefert.
+
+Es folgt nun ein Beispiel, in dem gezeigt wird, dass `#reduce(...)`
+eine schlechtere Performance haben kann als das Pendant `#collect(...)`.
+Die `#collect()` Variante ist hier signifikant schneller als die `#reduce()`
+Variante.
 
 ```java
 package misc;
@@ -172,27 +167,13 @@ public class ReduceVersusCollectExamples {
 }
 ```
 
-<hr/>
-<h3>Weitere Links:</h3>
-<ul>
-  <li>
-    <a href="https://kombjuda.blogspot.de/2017/06/java-8-collection-beispiele-streamreduce.html">Der Blog Artikel zu <code>Stream#reduce()</code></a>
-  </li>
-  <li>
-    <a href"http://www.angelikalanger.com/Articles/EffectiveJava/76.Java8.Stream-Collectors/76.Java8.Stream-Collectors.html">Angelika Langer | Java 8 Streams und Collectors</a>
-  </li>
-  <li>
-    Seiteneffektreie Programmierung auf Wikipedia: <a href="https://de.wikipedia.org/wiki/Wirkung_(Informatik)">Wikipedia</a>
-  </li>
-  <li>
-    <a href="https://www.nosid.org/java8-stream-reduce-vs-collect.html">Reduce vs Collect</a>
-  </li>
-  <li>
-    <a href="https://stackoverflow.com/questions/22577197/java-8-streams-collect-vs-reduce">Stackoverflow Diskussion über Collect-VS-Reduce</a>
-  </li>
-</ul>
+-----
+# Weitere Links:
+* [Der Blog Artikel zu <code>Stream#reduce()](https://kombjuda.blogspot.de/2017/06/java-8-collection-beispiele-streamreduce.html)
+* [Angelika Langer | Java 8 Streams und Collectors](http://www.angelikalanger.com/Articles/EffectiveJava/76.Java8.Stream-Collectors/76.Java8.Stream-Collectors.html)
+* [Seiteneffektreie Programmierung auf Wikipedia](https://de.wikipedia.org/wiki/Wirkung_(Informatik))
+* [Reduce vs Collect](https://www.nosid.org/java8-stream-reduce-vs-collect.html)
+* [Stackoverflow Diskussion über Collect-VS-Reduce](https://stackoverflow.com/questions/22577197/java-8-streams-collect-vs-reduce)
 
-<h3>Allgemeine Informationen zu Lambdas, Functions, Streams, etc.:</h3>
-<ul>
-  <li><a href="http://winterbe.com/posts/2014/07/31/java8-stream-tutorial-examples/">Java 8 Stream Tutorial</a></li>
-</ul>
+# Allgemeine Informationen zu Lambdas, Functions, Streams, etc.:
+* [Java 8 Stream Tutorial](http://winterbe.com/posts/2014/07/31/java8-stream-tutorial-examples/)
