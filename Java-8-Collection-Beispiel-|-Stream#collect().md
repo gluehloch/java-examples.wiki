@@ -157,8 +157,8 @@ public class ReduceVersusCollectExamples {
 
     private List<String> integers(int nums) {
         Random random = new Random();
-        List&lt;String&gt; integers = new ArrayList&lt;&gt;();
-        for (int i = 0; i &lt; nums; i++) {
+        List<String> integers = new ArrayList<>();
+        for (int i = 0; i < nums; i++) {
             integers.add(Integer.toString(random.nextInt()));
         }
         return integers;
