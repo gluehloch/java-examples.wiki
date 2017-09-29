@@ -1,15 +1,39 @@
-Als Ergänzung zum letzten Blogeintrag heute der Kollege von `Stream#reduce()`:
+Als Ergänzung zum letzten Blogeintrag heute der Kollege von `Stream#reduce()`: `Stream#collect()`:
+In den folgenden Ausführungen versuche ich herauszufinden, wie sich die beiden Methoden voneinander
+abgrenzen. D.h. wann sollte ich `#reduce()`, wann besser `#collect()`. Als erstes ein Blick in
+die Interface Definition der beiden Methoden.
 ```java
-java.util.Stream#collect()
-```
+interface Stream<T> {
+    // Die verschiedenen reduce(...) Methoden
+    Optional<T> reduce(BinaryOperator<T> accumulator);
+              T reduce(T identity, BinaryOperator<T> accumulator);
+          <U> U reduce(U identity,
+                       BiFunction<U, ? super T, U> accumulator,
+                       BinaryOperator<U> combiner);
 
-Die beiden Methoden sind sich in ihrer Arbeitsweise ähnlich. Collect stellt dabei weniger
-strenge Anforderungen an die übergebenen Parameter. Das hat seinen guten Grund und könnte man
+    // Die verschiedenen collect(...) Methoden
+          <U> U collect(Supplier<U> supplier,
+                        BiConsumer<U, ? super T> accumulator,
+                        BiConsumer<U, U> combiner);
+       <R, A> R collect(Collector<? super T, A, R> collector);
+}
+```
+Auf den ersten Blick scheinen sich reduce und collect nicht sonderlich zu unterscheiden.
+In der Variante mit den 3 Parametern finden sich die gemeinsamen Parameterbezeichner
+`accumulator` und `combiner`.  In der `reduce` Variante ist der `accumulator` eine
+`BiFunction` und liefert somit ein Ergebnis zurück. In der `collect` Variante
+wird für den `accumulator` ein `BiConsumer` übergeben. Dieser liefert allerdings
+kein Ergebnis zurück. Wie passt das zusammen?
+
+### // TODO // DAS IST ZU ÜBERARBEITEN --START--
+Das hat seinen guten Grund und könnte man
 als Tribut erachten an die Unzunlänglichkeiten von Java gegenüber einer 'echten' funktionalen Sprachen.
 Die Methode `#reduce()` offenbart dann Schwächen, wenn inbesondere die Erstellung der
 Ergebnisse bzw. Zwischenergebnisse von `accumulator` oder `combiner` aufwendige
 Operationen sind. Ein typisches Beispiel wäre ein Stream aus Strings, die per `reduce`
 konkateniert werden sollen. Der Akkumulator verbindet zwei Strings und erstellt ein neues String Objekt.
+### // TODO // DAS IST ZU ÜBERARBEITEN --START--
+
 Das String Objekt erfüllt dabei die Bedingung der Unveränderlichkeit. Beispiel:
 ```java
 import static org.assertj.core.api.Assertions.assertThat;
