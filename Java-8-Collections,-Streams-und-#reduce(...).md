@@ -22,8 +22,8 @@ T java.util.Stream#reduce(T identity,
 <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/Stream.html#reduce-U-java.util.function.BiFunction-java.util.function.BinaryOperator-">
 <pre>
 &lt;U&gt; U java.util.Stream#reduce(U identity,
-                              BiFunction&lt;U,? super T, U&gt accumulator,
-                              BinaryOperator&lt;U&gt combiner)</pre></a>
+                              BiFunction&lt;U,? super T, U&gt; accumulator,
+                              BinaryOperator&lt;U&gt; combiner)</pre></a>
 </li>
 
 </ol>
@@ -38,7 +38,7 @@ Also immer dann, wenn das Akkumulationsergebnis vom gleichen Typ ist wie der Str
 </p>
 <p>
 Sollen die Längen der Strings aus einem Stream addiert werden, kommt die dritte Ausprägung ins Spiel:
-Hier entspricht der <code>accumulator</code> einer <code>BiFunction&lt;U,? super T, U&gt</code>.
+Hier entspricht der <code>accumulator</code> einer <code>BiFunction&lt;U,? super T, U&gt;</code>.
 Der zweite Parameter ist ein Element aus dem Stream. Der erste Parameter das Ergebnis aus der letzten
 Akkumulation. Entsprechend dem Beispiel wäre also der erste Parameter ein Integer und der zweite
 Parameter ein String. Das Ergebnis ist dann vom Typ Integer. Für das erste Element aus dem Stream
@@ -133,8 +133,8 @@ Für die Addition wäre das z.B. die <code>0</code> oder für die Multiplikation
 <h3>Fall 3</h3>
 <pre>
 <b>&lt;U&gt; U java.util.Stream#reduce(U identity,
-                              BiFunction&lt;U,? super T, U&gt accumulator,
-                              BinaryOperator&lt;U&gt combiner)
+                              BiFunction&lt;U,? super T, U&gt; accumulator,
+                              BinaryOperator&lt;U&gt; combiner)
 </b>
 </pre>
 <p>
