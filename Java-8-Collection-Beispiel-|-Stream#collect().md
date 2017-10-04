@@ -22,8 +22,13 @@ Auf den ersten Blick scheinen sich reduce und collect nicht sonderlich zu unters
 In der Variante mit den 3 Parametern finden sich die gemeinsamen Parameterbezeichner
 `accumulator` und `combiner`.  In der `reduce` Variante ist der `accumulator` eine
 `BiFunction` und liefert somit ein Ergebnis zurück. In der `collect` Variante
-wird für den `accumulator` ein `BiConsumer` übergeben. Dieser liefert allerdings
-kein Ergebnis zurück. Wie passt das zusammen?
+wird für den `accumulator` ein `BiConsumer` übergeben. Dieser liefert kein Ergebnis zurück. 
+
+`#reduce()` führt eine funktionale Reduktion aus. `#collect()` ändert einen existierenden Wert.
+
+Von der `accumulator` Funktion werden die Eigenschaften associative, non-interfering,
+stateless gefordert. Diese Eigenschaften sorgen dafür, dass der Akkumulator parallel
+ausgeführt werden kann.
 
 ### // TODO // DAS IST ZU ÜBERARBEITEN --START--
 Das hat seinen guten Grund und könnte man
