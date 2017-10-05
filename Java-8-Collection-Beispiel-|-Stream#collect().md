@@ -21,9 +21,53 @@ interface Stream<T> {
 Auf den ersten Blick scheinen sich reduce und collect nicht sonderlich zu unterscheiden.
 In der Variante mit den 3 Parametern finden sich die gemeinsamen Parameterbezeichner
 `accumulator` und `combiner`.  In der `reduce` Variante ist der `accumulator` eine
-`BiFunction` und liefert somit ein Ergebnis zurück. In der `collect` Variante
+`BiFunction` und liefert ein Ergebnis zurück. In der `collect` Variante
 wird für den `accumulator` ein `BiConsumer` übergeben. Dieser liefert kein Ergebnis zurück. 
 
+Bei mir drängt sich die Frage auf, wann benutze ich welche Methode. Gibt es dafür eine Regel?
+Einen Regelsatz oder zumindest eine Faustformel?
+Bei meinem Streifzug durch das Internet konnte ich keine definitiven Regeln finden. Dafür aber
+allerhand Beispiele für reduce und collect. Zu erst ein Beispiel für reduce:
+```
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+assertThat(numbers.stream().reduce((n, m) -> n + m).get()).isEqualTo(55);
+// Falls identity = 0 angenommen werden kann, dann kann man auf die Optional#get() Abfrage verzichten.
+assertThat(numbers.stream().reduce(0, (n, m) -> n + m)).isEqualTo(55);
+assertThat(numbers.stream().reduce(0, Integer::sum)).isEqualTo(55);
+```
+Wie würde das mit collect aussehen?
+```
+assertThat(numbers.stream().collect(Collectors.summingInt(n -> n)).intValue()).isEqualTo(55);
+```
+Für die collect Methode bietet Java einige nützliche Utilities in `java.util.stream.Collectors` an.
+Eine dieser nützlichen Helferlein ist, wie oben gesehen,  z.B. `Collectors#summingXxx()`. Im Vergleich zu
+dem reduce Beispiel wirkt die collect-Variante etwas umständlich. Ich würde hier die
+reduce Variante vorziehen. Das Ergebnis ist freilich das Gleiche.
+
+Falls man die Sache ausschreibt, und nicht wie Collectors.summingInt() intern mit einem Array
+arbeitet, dann sieht die Sache für collect folgendermaßen aus (Das ist wirklich keine schöne Lösung):
+```
+List<Integer> list = numbers.stream().collect(() -> {
+    List<Integer> l = new ArrayList<Integer>();
+    l.add(0);
+    return l;
+}, (l, v) -> {
+    int x = l.get(0).intValue() + v.intValue();
+    l.set(0, x);
+}, (l, m) -> {
+    int x = l.get(0) + m.get(0);
+    l.set(0, x);
+});
+assertThat(list.get(0).intValue()).isEqualTo(55);        
+```
+Und das nur mal am Rande. Es geht auch so:
+```
+assertThat(numbers.stream().mapToInt(i -> i.intValue()).sum()).isEqualTo(55);
+assertThat(numbers.stream().mapToInt(Integer::intValue).sum()).isEqualTo(55);
+assertThat(numbers.stream().mapToInt(i -> i).sum()).isEqualTo(55);
+```
+
+### TODO Hilft das?
 `#reduce()` führt eine funktionale Reduktion aus. `#collect()` ändert einen existierenden Wert.
 
 Von der `accumulator` Funktion werden die Eigenschaften associative, non-interfering,
