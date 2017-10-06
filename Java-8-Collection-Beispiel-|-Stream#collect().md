@@ -126,89 +126,31 @@ Die Beispiele zu (2) sind frappierend ähnlich. Die Variante mit collect funktio
 auch mit parallelen Streams. Am einfachsten ist Variante (3). Hier wird die Utility Klasse
 Collectors verwendet.
 
-### TODO Hilft das?
-`#reduce()` führt eine funktionale Reduktion aus. `#collect()` ändert einen existierenden Wert.
+### Ja und nun? Welche Schlussfolgerung kann man ziehen?
+Der Unterschied zeigt sich im Akkumulator.
+`#reduce()` führt mit der `BiFunction` als Akkumulator eine funktionale Reduktion aus.
+`#collect()` ändert mit dem `BiConsumer` einen existierenden Wert.
+`#reduce()` ist dann im Vorteil, wenn die Erstellung der
+Zwischenergebnisse von `accumulator` ohne großen Performance Verlust erstellt werden kann.
+Aus meiner Sicht erscheinen dabei besonders die einfachen, numerischen Datentypen am
+geeigntsten zu sein. D.h. habe ich einen Akkumulator, der einen numerischen Datentyp erzeugt,
+dann ist vermutlich `#reduce()` ein geeigneter Kandidat.
 
-Von der `accumulator` Funktion werden die Eigenschaften associative, non-interfering,
-stateless gefordert. Diese Eigenschaften sorgen dafür, dass der Akkumulator parallel
-ausgeführt werden kann.
+Ein typisches Beispiel (siehe oben) wäre ein Stream aus Strings, die per `reduce`
+konkateniert werden sollen.
+In der Dokumentation zu dem BiConsumer findet sich folgender Hinweis:
 
-### // TODO // DAS IST ZU ÜBERARBEITEN --START--
-Das hat seinen guten Grund und könnte man
-als Tribut erachten an die Unzunlänglichkeiten von Java gegenüber einer 'echten' funktionalen Sprachen.
-Die Methode `#reduce()` offenbart dann Schwächen, wenn inbesondere die Erstellung der
-Ergebnisse bzw. Zwischenergebnisse von `accumulator` oder `combiner` aufwendige
-Operationen sind. Ein typisches Beispiel wäre ein Stream aus Strings, die per `reduce`
-konkateniert werden sollen. Der Akkumulator verbindet zwei Strings und erstellt ein neues String Objekt.
-### // TODO // DAS IST ZU ÜBERARBEITEN --START--
+> Unlike most other functional interfaces, `BiConsumer` is expected to operate via side-effects.
 
-Das String Objekt erfüllt dabei die Bedingung der Unveränderlichkeit. Beispiel:
-```java
-import static org.assertj.core.api.Assertions.assertThat;
+Nur am Rande: Die gleiche Vereinbarung gilt auch für den verwandten `java.util.function.Consumer`.
+Von einer `java.util.function.BiFunction` wird erwartet, dass sie seiteneffektfrei implementiert ist
+(Dazu gibt es einen Artikel auf <a href="https://de.wikipedia.org/wiki/Wirkung_(Informatik)">Wikipedia</a>).
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import org.junit.Test;
+Was bedeutet das nun? Kann ich nicht seiteneffektfreie Funktionen schreiben und diese mit
+`#collect(...)` parallel ausführen lassen? Die Antwort lautet ja und nein.
 
-...
 
-List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "stu", "vwx", "yz");
-assertThat(strings.stream().reduce("", (a, b) -> a + b)).isEqualTo("abcdefghijklmnopqrstuvwxyz");
-```
-Wie bereits aus der vor-Java-8-Welt bekannt, ist das Addieren von Strings die denkbar schlechteste
-Variante mehrere Strings zu konkatenieren. Bei jeder Akkumulation wird ein neues String Objekt angelegt.
-Als Alternative steht der StringBuilder zur Verfügung. Allerdings auch keine Lösung, da das
-Akkumulationsergebnis selbst verändert wird und veränderlich ist. Das widerspricht der Anforderung
-nach Zustandslosigkeit, was dann schwer wiegt, wenn statt eines einfachen Streams ein
-paralleler Stream verwendet wird. In diesem Fall können Laufzeitfehler auftreten
-da der `StringBuilder` nicht thread sicher ist. Bleibt also der `StringBuffer`, der
-```java
-import static org.assertj.core.api.Assertions.assertThat;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import org.junit.Test;
-
-...
-
-List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "stu", "vwx", "yz");
-
-assertThat(strings.stream().reduce(
-    new StringBuilder(), StringBuilder::append, StringBuilder::append).toString())
-        .isEqualTo("abcdefghijklmnopqrstuvwxyz");
-
-// Problematisch ist dann ein paralleler Stream (wenn nicht ein Laufzeitfehler die Ausführung abbricht):
-assertThat(strings.parallelStream().reduce(
-    new StringBuilder(), StringBuilder::append, StringBuilder::append).toString())
-        .isNotEqualTo("abcdefghijklmnopqrstuvwxyz");
-```
-Wie kann jetzt <code>Stream#collect(...)</code> hier helfen? Dazu schaut man sich am besten
-die beiden Methodensignaturen an.
-```java
-interface Stream<T> {
-    Optional<T> reduce(BinaryOperator<T> accumulator);
-    T reduce(T identity, BinaryOperator<T> accumulator);
-    <U> U reduce(U identity,
-                 BiFunction<U, ? super T, U> accumulator,
-                 BinaryOperator<U> combiner);
-
-    <U> U collect(Supplier<U> supplier,
-                  BiConsumer<U, ? super T> accumulator,
-                  BiConsumer<U, U> combiner);
-    <R, A> R collect(Collector<? super T, A, R> collector);
-}
-```
-
-Was verbindet beide Methoden? Beide bearbeiten einen `Stream`. Beide Methoden benötigen
-eine `accumulator` Funktion zur Bearbeitung und Verknüpfung der Stream Elemente.
-
-Zur Erinnerung:
->Der `accumulator` bearbeitet ein Element aus dem Stream. Der `combiner` wird dann benötigt,
->wenn der `Stream` von mehreren Threads, also parallel, abgearbeitet wird. Der Stream wird
->dazu z.B. in n-Stücke aufgeteilt. Für jedes Stück wird eine Akkumulation gebildet.
->Die n-Akkumulationen werden per Combiner zusammen geführt.
 
 Während `#reduce(...)` als Parameter für den `accumulator`
 eine `BiFunction` erwartet, gibt sich `#collect(...)` mit
