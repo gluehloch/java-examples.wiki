@@ -25,47 +25,106 @@ In der Variante mit den 3 Parametern finden sich die gemeinsamen Parameterbezeic
 wird für den `accumulator` ein `BiConsumer` übergeben. Dieser liefert kein Ergebnis zurück. 
 
 Bei mir drängt sich die Frage auf, wann benutze ich welche Methode. Gibt es dafür eine Regel?
-Einen Regelsatz oder zumindest eine Faustformel?
-Bei meinem Streifzug durch das Internet konnte ich keine definitiven Regeln finden. Dafür aber
-allerhand Beispiele für reduce und collect. Zu erst ein Beispiel für reduce:
+Einen Regelsatz oder zumindest eine Faustformel? Bei meinem Streifzug durch das Internet konnte ich
+keine definitiven Regeln finden. Dafür aber allerhand Beispiele für reduce und collect. Zu erst
+ein Beispiel für reduce:
 ```
 List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
 assertThat(numbers.stream().reduce((n, m) -> n + m).get()).isEqualTo(55);
-// Falls identity = 0 angenommen werden kann, dann kann man auf die Optional#get() Abfrage verzichten.
+```
+Falls identity = 0 angenommen werden kann, dann kann man auf die Optional#get() Abfrage verzichten.
+```
 assertThat(numbers.stream().reduce(0, (n, m) -> n + m)).isEqualTo(55);
 assertThat(numbers.stream().reduce(0, Integer::sum)).isEqualTo(55);
 ```
 Wie würde das mit collect aussehen?
 ```
-assertThat(numbers.stream().collect(Collectors.summingInt(n -> n)).intValue()).isEqualTo(55);
+assertThat(numbers.stream().collect(
+    Collectors.summingInt(n -> n)).intValue()).isEqualTo(55);
 ```
 Für die collect Methode bietet Java einige nützliche Utilities in `java.util.stream.Collectors` an.
 Eine dieser nützlichen Helferlein ist, wie oben gesehen,  z.B. `Collectors#summingXxx()`. Im Vergleich zu
 dem reduce Beispiel wirkt die collect-Variante etwas umständlich. Ich würde hier die
-reduce Variante vorziehen. Das Ergebnis ist freilich das Gleiche.
+reduce Variante vorziehen. Das Ergebnis ist das Gleiche.
 
-Falls man die Sache ausschreibt, und nicht wie Collectors.summingInt() intern mit einem Array
-arbeitet, dann sieht die Sache für collect folgendermaßen aus (Das ist wirklich keine schöne Lösung):
+Falls man die Sache ausschreibt (also nicht die Helfer aus der Klasse Collectors verwendet)
+und nicht wie Collectors.summingInt() intern mit einem Array arbeitet, dann sieht die Sache für
+collect folgendermaßen aus (Das ist wirklich keine schöne Lösung, zeigt aber, wo die Schwäche
+bzw. dann auch die Stärke von collect liegt): Zunächst benötigt man eine Ablage für die
+Akkumulationsergebnisse, da der BiConsumer kein Ergebnis zurückliefert. Ich nenne die
+Zwischenablage hier IntHolder:
 ```
-List<Integer> list = numbers.stream().collect(() -> {
-    List<Integer> l = new ArrayList<Integer>();
-    l.add(0);
-    return l;
+private class IntHolder {
+    private int value;
+    public IntHolder(int value) {
+        this.value = value;
+    }
+    public void setValue(int value) {
+        this.value = value;
+    }
+    public int getValue() {
+        return value;
+    }
+}
+```
+Im Anschluss kann collect() mit den Parametern gefüttert werden.
+```
+IntHolder intHolder = numbers.stream().collect(() -> {
+    return new IntHolder(0);
 }, (l, v) -> {
-    int x = l.get(0).intValue() + v.intValue();
-    l.set(0, x);
+    l.setValue(l.getValue() + v);
 }, (l, m) -> {
-    int x = l.get(0) + m.get(0);
-    l.set(0, x);
+    l.setValue(l.getValue() + m.getValue());
 });
-assertThat(list.get(0).intValue()).isEqualTo(55);        
+assertThat(intHolder.getValue()).isEqualTo(55);
 ```
-Und das nur mal am Rande. Es geht auch so:
+Durch die Verwendung eines IntHolder wird die Implementierung aufgebläht.
+Reduce kann in diesem Fall eindeutig mit einer kompakteren Schreibweise punkten.
+Bevor ich jetzt ein Beispiel anführe, in dem collect besser als reduce dasteht, hier
+noch drei Alternativen für das Summieren von Integers aus einem Stream:
 ```
 assertThat(numbers.stream().mapToInt(i -> i.intValue()).sum()).isEqualTo(55);
 assertThat(numbers.stream().mapToInt(Integer::intValue).sum()).isEqualTo(55);
 assertThat(numbers.stream().mapToInt(i -> i).sum()).isEqualTo(55);
 ```
+Statt int-Werte zu addieren, versuche ich es nun einmal mit String Werten.
+```
+final String STRING = "abcdefghi";
+List<String> strings = Arrays.asList("a", "b", "c", "d", "e", "f", "g", "h", "i");
+assertThat(strings.stream().reduce(
+        "",
+        (a, b) -> a + b)).isEqualTo(STRING); // (1)
+assertThat(strings.stream().reduce(
+        new StringBuilder(),
+        StringBuilder::append,
+        StringBuilder::append).toString()).isEqualTo(STRING); // (2)
+```
+Hier zeigt sich der Nachteil von reduce. In Beispiel (1) wird in jedem Akkumulationsschritt
+ein neuer String erzeugt. Das sollte hinglänglich bekannt sein, dass dies in Java aus
+Performance-Sicht keine gute Idee ist. In Beispiel (2) wird jetzt der StringBuilder verwendet.
+Das Beispiel kann funktionieren, so lange der Stream nicht parallel abgearbeitet wird.
+```
+List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "stu", "vwx", "yz");
+assertThat(strings.parallelStream().reduce(
+        new StringBuilder(),
+        StringBuilder::append,
+        StringBuilder::append).toString()).isNotEqualTo("abcdefghijklmnopqrstuvwxyz");
+```
+Mit collect könnte man folgendes formulieren:
+```
+assertThat(strings.stream().collect(
+        () -> new StringBuilder(),
+        (a, b) -> a.append(b),
+        (a, b) -> a.append(b)).toString()).isEqualTo(STRING); // (1)
+assertThat(strings.stream().collect(
+        () -> new StringBuilder(),
+        StringBuilder::append,
+        StringBuilder::append).toString()).isEqualTo(STRING); // (2)        
+assertThat(strings.stream().collect(Collectors.joining())).isEqualTo(STRING);
+```
+Die Beispiele zu (2) sind frappierend ähnlich. Die Variante mit collect funktioniert allerdings
+auch mit parallelen Streams. Am einfachsten ist Variante (3). Hier wird die Utility Klasse
+Collectors verwendet.
 
 ### TODO Hilft das?
 `#reduce()` führt eine funktionale Reduktion aus. `#collect()` ändert einen existierenden Wert.
