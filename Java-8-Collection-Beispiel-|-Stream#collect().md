@@ -1,6 +1,6 @@
 Als Ergänzung zum letzten Blogeintrag heute der Kollege von `Stream#reduce()`: `Stream#collect()`:
 In den folgenden Ausführungen versuche ich herauszufinden, wie sich die beiden Methoden voneinander
-abgrenzen. D.h. wann sollte ich `#reduce()`, wann besser `#collect()`. Als erstes ein Blick in
+abgrenzen. D.h. wann sollte ich `#reduce()` verwenden, wann besser `#collect()`. Als erstes ein Blick in
 die Interface Definition der beiden Methoden.
 ```java
 interface Stream<T> {
@@ -122,10 +122,12 @@ assertThat(strings.stream().collect(
         () -> new StringBuilder(),
         StringBuilder::append,
         StringBuilder::append).toString()).isEqualTo(STRING); // (2)        
-assertThat(strings.stream().collect(Collectors.joining())).isEqualTo(STRING);
+assertThat(strings.stream().collect(Collectors.joining())).isEqualTo(STRING); // (3)
 ```
-Die Beispiele zu (2) sind frappierend ähnlich. Die Variante mit collect funktioniert allerdings
-auch mit parallelen Streams. Am einfachsten ist Variante (3). Hier wird die Utility Klasse
+Die Beispiele sehen frappierend ähnlich aus. Man kann leicht übersehen, dass in dem einen Fall
+`#reduce()` verwendet wird, in dem anderen Fall `#collect()`.
+Die Variante mit collect funktioniert allerdings korrekt mit parallelen Streams.
+Am einfachsten ist Variante (3). Hier wird die Utility Klasse
 Collectors verwendet.
 
 ### Ja und nun? Welche Schlussfolgerung kann man ziehen?
@@ -133,13 +135,11 @@ Der Unterschied zeigt sich im Akkumulator.
 `#reduce()` führt mit der `BiFunction` als Akkumulator eine funktionale Reduktion aus.
 `#collect()` ändert mit dem `BiConsumer` einen existierenden Wert.
 `#reduce()` ist dann im Vorteil, wenn die Erstellung der
-Zwischenergebnisse von `accumulator` ohne großen Performance Verlust erstellt werden kann.
+Zwischenergebnisse von `accumulator` ohne deutliche Performance Verluste erstellt werden kann.
 Aus meiner Sicht erscheinen dabei besonders die einfachen, numerischen Datentypen am
 geeigntsten zu sein. D.h. habe ich einen Akkumulator, der einen numerischen Datentyp erzeugt,
 dann ist vermutlich `#reduce()` ein geeigneter Kandidat.
 
-Ein typisches Beispiel (siehe oben) wäre ein Stream aus Strings, die per `reduce`
-konkateniert werden sollen.
 In der Dokumentation zu dem BiConsumer findet sich folgender Hinweis:
 
 > Unlike most other functional interfaces, `BiConsumer` is expected to operate via side-effects.
