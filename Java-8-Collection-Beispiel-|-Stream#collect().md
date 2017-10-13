@@ -106,29 +106,30 @@ ein neuer String erzeugt. Das ist hinglänglich bekannt, dass dies in Java aus
 Performance-Sicht keine gute Idee ist. In Beispiel (2) wird der StringBuilder verwendet.
 Das Beispiel kann funktionieren, so lange der Stream nicht parallel abgearbeitet wird.
 ```
+final String STRING = "abcdefghijklmnopqrstuvwxyz";
 List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "stu", "vwx", "yz");
 assertThat(strings.parallelStream().reduce(
         new StringBuilder(),
         StringBuilder::append,
-        StringBuilder::append).toString()).isNotEqualTo("abcdefghijklmnopqrstuvwxyz");
+        StringBuilder::append).toString()).isNotEqualTo(STRING); (1)
 ```
 Mit collect könnte man folgendes formulieren:
 ```
 assertThat(strings.stream().collect(
         () -> new StringBuilder(),
         (a, b) -> a.append(b),
-        (a, b) -> a.append(b)).toString()).isEqualTo(STRING); // (1)
+        (a, b) -> a.append(b)).toString()).isEqualTo(STRING); // (2)
 assertThat(strings.stream().collect(
         () -> new StringBuilder(),
         StringBuilder::append,
-        StringBuilder::append).toString()).isEqualTo(STRING); // (2)        
-assertThat(strings.stream().collect(Collectors.joining())).isEqualTo(STRING); // (3)
+        StringBuilder::append).toString()).isEqualTo(STRING); // (3)        
+assertThat(strings.stream().collect(Collectors.joining())).isEqualTo(STRING); // (4)
 ```
-Die Beispiele sehen frappierend ähnlich aus. Man kann leicht übersehen, dass in dem einen Fall
+Die Beispiele (1) und (3) sehen frappierend ähnlich aus. Man kann leicht übersehen, dass in dem einen Fall
 `#reduce()` verwendet wird, in dem anderen Fall `#collect()`.
 Die Variante mit collect funktioniert allerdings korrekt mit parallelen Streams.
-Am einfachsten ist Variante (3). Hier wird die Utility Klasse
-Collectors verwendet.
+Am einfachsten ist Variante (4). Hier wird die Utility Klasse
+[Collectors](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collectors.html) verwendet.
 
 ### Ja und nun? Welche Schlussfolgerung kann man ziehen?
 Der Unterschied zeigt sich im Akkumulator.
@@ -138,33 +139,17 @@ Der Unterschied zeigt sich im Akkumulator.
 Zwischenergebnisse von `accumulator` ohne deutliche Performance Verluste erstellt werden kann.
 Aus meiner Sicht erscheinen dabei besonders die einfachen, numerischen Datentypen am
 geeigntsten zu sein. D.h. habe ich einen Akkumulator, der einen numerischen Datentyp erzeugt,
-dann ist vermutlich `#reduce()` ein geeigneter Kandidat.
+dann ist vermutlich `#reduce()` der geeignetere Kandidat.
 
 In der Dokumentation zu dem BiConsumer findet sich folgender Hinweis:
-
 > Unlike most other functional interfaces, `BiConsumer` is expected to operate via side-effects.
 
-Nur am Rande: Die gleiche Vereinbarung gilt auch für den verwandten `java.util.function.Consumer`.
+Die gleiche Vereinbarung gilt auch für alle Varianten von `java.util.function.Consumer`.
 Von einer `java.util.function.BiFunction` wird erwartet, dass sie seiteneffektfrei implementiert ist
-(Dazu gibt es einen Artikel auf <a href="https://de.wikipedia.org/wiki/Wirkung_(Informatik)">Wikipedia</a>).
-
-Was bedeutet das nun? Kann ich nicht seiteneffektfreie Funktionen schreiben und diese mit
-`#collect(...)` parallel ausführen lassen? Die Antwort lautet ja und nein.
-
-
-
-
-Während `#reduce(...)` als Parameter für den `accumulator`
-eine `BiFunction` erwartet, gibt sich `#collect(...)` mit
-`BiConsumer` zufrieden. In der Dokumentation zu dem BiConsumer findet sich
-folgender Hinweis:
- > Unlike most other functional interfaces, `BiConsumer` is expected to operate via side-effects.
-Nur am Rande: Die gleiche Vereinbarung gilt auch für den verwandten `java.util.function.Consumer`.
-Von einer `java.util.function.BiFunction` wird erwartet, dass sie seiteneffektfrei implementiert ist
-(Dazu gibt es einen Artikel auf <a href="https://de.wikipedia.org/wiki/Wirkung_(Informatik)">Wikipedia</a>).
-
-Was bedeutet das nun? Kann ich nicht seiteneffektfreie Funktionen schreiben und diese mit
-`#collect(...)` parallel ausführen lassen? Die Antwort lautet ja und nein.
+In dem Beispiel mit der String-Konkatenation und dem StringBuilder haben wir eine nicht seiteneffektfreie
+BiFunction verwendet. Das Ergebnis der Funktion -in dem Fall ein StringBuilder- ist selbst veränderlich
+und wird durch die `StringBuilder#append()` Methode selbst verändert. Die Ursache für den Fehler
+bei paralleler Stream Bearbeitung.
 
 # TODO ??? Was unterscheidet reduce und collect ???
 Der Unterschied ist sehr subtil. Reduce bietet vielleicht von der Definition her, die größte Sicherheit bei der
