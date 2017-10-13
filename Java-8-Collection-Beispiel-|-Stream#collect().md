@@ -6,7 +6,8 @@ die Interface Definition der beiden Methoden.
 interface Stream<T> {
     // Die verschiedenen reduce(...) Methoden
     Optional<T> reduce(BinaryOperator<T> accumulator);
-              T reduce(T identity, BinaryOperator<T> accumulator);
+              T reduce(T identity,
+                       BinaryOperator<T> accumulator);
           <U> U reduce(U identity,
                        BiFunction<U, ? super T, U> accumulator,
                        BinaryOperator<U> combiner);
@@ -18,11 +19,12 @@ interface Stream<T> {
        <R, A> R collect(Collector<? super T, A, R> collector);
 }
 ```
-Auf den ersten Blick scheinen sich reduce und collect nicht sonderlich zu unterscheiden.
-In der Variante mit den 3 Parametern finden sich die gemeinsamen Parameterbezeichner
-`accumulator` und `combiner`.  In der `reduce` Variante ist der `accumulator` eine
-`BiFunction` und liefert ein Ergebnis zurück. In der `collect` Variante
-wird für den `accumulator` ein `BiConsumer` übergeben. Dieser liefert kein Ergebnis zurück. 
+Gemeinsamer Parameter in allen Methodendefinition ist der `accumulator`.
+In der `reduce` Variante ist der `accumulator` eine `BiFunction` und liefert
+ein Ergebnis zurück. In der `collect` Variante wird für den `accumulator` ein
+`BiConsumer` übergeben. Dieser liefert kein Ergebnis zurück. Eine weitere
+Gemeinsamkeit findet sich im Parameter `combiner`, welcher im Falle der
+parallelen Abarbeitung eines Streams zur Anwendung kommt.
 
 Bei mir drängt sich die Frage auf, wann benutze ich welche Methode. Gibt es dafür eine Regel?
 Einen Regelsatz oder zumindest eine Faustformel? Bei meinem Streifzug durch das Internet konnte ich
@@ -100,8 +102,8 @@ assertThat(strings.stream().reduce(
         StringBuilder::append).toString()).isEqualTo(STRING); // (2)
 ```
 Hier zeigt sich der Nachteil von reduce. In Beispiel (1) wird in jedem Akkumulationsschritt
-ein neuer String erzeugt. Das sollte hinglänglich bekannt sein, dass dies in Java aus
-Performance-Sicht keine gute Idee ist. In Beispiel (2) wird jetzt der StringBuilder verwendet.
+ein neuer String erzeugt. Das ist hinglänglich bekannt, dass dies in Java aus
+Performance-Sicht keine gute Idee ist. In Beispiel (2) wird der StringBuilder verwendet.
 Das Beispiel kann funktionieren, so lange der Stream nicht parallel abgearbeitet wird.
 ```
 List<String> strings = Arrays.asList("abc", "def", "ghi", "jkl", "mno", "pqr", "stu", "vwx", "yz");
