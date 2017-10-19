@@ -1,6 +1,6 @@
 Als Ergänzung zum letzten Blogeintrag heute der Kollege von `Stream#reduce()`: `Stream#collect()`:
-In den folgenden Ausführungen versuche ich herauszufinden, wie sich die beiden Methoden voneinander
-abgrenzen. D.h. wann sollte ich `#reduce()` verwenden, wann besser `#collect()`. Als erstes ein Blick in
+In den folgenden Überlegungen versuche ich herauszufinden, wie sich die beiden Methoden voneinander
+abgrenzen. D.h. wann sollte ich `#reduce()` verwenden, wann besser `#collect()`? Als erstes ein Blick in
 die Interface Definition der beiden Methoden.
 ```java
 interface Stream<T> {
@@ -44,8 +44,9 @@ Wie würde das mit collect aussehen?
 assertThat(numbers.stream().collect(
     Collectors.summingInt(n -> n)).intValue()).isEqualTo(55);
 ```
-Für die collect Methode bietet Java einige nützliche Utilities in `java.util.stream.Collectors` an.
-Eine dieser nützlichen Helferlein ist, wie oben gesehen,  z.B. `Collectors#summingXxx()`. Im Vergleich zu
+Für die collect Methode bietet Java einige nützliche Utilities in `java.util.stream.Collectors` an
+(Siehe [Java API Collectors](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collectors.html)).
+Eine dieser nützlichen Helferlein ist, wie oben gesehen, z.B. `Collectors#summingXxx()`. Im Vergleich zu
 dem reduce Beispiel wirkt die collect-Variante etwas umständlich. Ich würde hier die
 reduce Variante vorziehen. Das Ergebnis ist das Gleiche.
 
@@ -137,19 +138,27 @@ Der Unterschied zeigt sich im Akkumulator.
 `#collect()` ändert mit dem `BiConsumer` einen existierenden Wert.
 `#reduce()` ist dann im Vorteil, wenn die Erstellung der
 Zwischenergebnisse von `accumulator` ohne deutliche Performance Verluste erstellt werden kann.
-Aus meiner Sicht erscheinen dabei besonders die einfachen, numerischen Datentypen am
-geeigntsten zu sein. D.h. habe ich einen Akkumulator, der einen numerischen Datentyp erzeugt,
+Zum Beispiel sind die einfachen numerischen Datentypen dafür sehr gut geeignet.
+D.h. habe ich einen Akkumulator, der einen numerischen Datentyp erzeugt,
 dann ist vermutlich `#reduce()` der geeignetere Kandidat.
 
-In der Dokumentation zu dem BiConsumer findet sich folgender Hinweis:
+### Peformance bzw. parallele Stream Verarbeitung mit #reduce() vs #collect()
+In der Dokumentation zu dem
+[BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html)
+findet sich folgender Hinweis:
 > Unlike most other functional interfaces, `BiConsumer` is expected to operate via side-effects.
 
 Die gleiche Vereinbarung gilt auch für alle Varianten von `java.util.function.Consumer`.
+
 Von einer `java.util.function.BiFunction` wird erwartet, dass sie seiteneffektfrei implementiert ist
 In dem Beispiel mit der String-Konkatenation und dem StringBuilder haben wir eine nicht seiteneffektfreie
 BiFunction verwendet. Das Ergebnis der Funktion -in dem Fall ein StringBuilder- ist selbst veränderlich
 und wird durch die `StringBuilder#append()` Methode selbst verändert. Die Ursache für den Fehler
 bei paralleler Stream Bearbeitung.
+
+Rein formal scheint sich `#reduce()` eher für die Verarbeitung von parallelen Streams zu eignen.
+Wie im Beispiel gesehen, wird man aber durch die Sprache nicht daran gehindert, hier einen Fehler
+zu machen.
 
 # TODO ??? Was unterscheidet reduce und collect ???
 Der Unterschied ist sehr subtil. Reduce bietet vielleicht von der Definition her, die größte Sicherheit bei der
