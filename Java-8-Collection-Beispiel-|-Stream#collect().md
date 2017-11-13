@@ -135,12 +135,14 @@ Am einfachsten ist Variante (4). Hier wird die Utility Klasse
 ### Ja und nun? Welche Schlussfolgerung kann man ziehen?
 Der Unterschied zeigt sich im Akkumulator.
 `#reduce()` führt mit der `BiFunction` als Akkumulator eine funktionale Reduktion aus.
-`#collect()` ändert mit dem `BiConsumer` einen existierenden Wert.
-`#reduce()` ist dann im Vorteil, wenn die Erstellung der
-Zwischenergebnisse von `accumulator` ohne deutliche Performance Verluste erstellt werden kann.
+`#collect()` ändert mit dem `BiConsumer` einen existierenden Wert und arbeitet somit nicht
+seiteneffektfrei (Was bei der parallelen Verarbeitung eines Streams eventuell ein Problem sein kann).
+`#reduce()` ist dann im Vorteil, wenn die Zwischenergebnisse von `accumulator` ohne große
+Performance Verluste angelegt werden können.
 Zum Beispiel sind die einfachen numerischen Datentypen dafür sehr gut geeignet.
 D.h. habe ich einen Akkumulator, der einen numerischen Datentyp erzeugt,
-dann ist vermutlich `#reduce()` der geeignetere Kandidat.
+dann ist vermutlich `#reduce()` der geeignetere Kandidat. Sind (komplexe) Objekte
+das Zwischenergebnis (z.B. String wie oben), ist möglicherweise `#collect()` die bessere Wahl.
 
 ### Peformance bzw. parallele Stream Verarbeitung mit #reduce() vs #collect()
 In der Dokumentation zu dem
