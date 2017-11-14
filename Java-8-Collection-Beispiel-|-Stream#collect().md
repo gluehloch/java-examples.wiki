@@ -161,34 +161,43 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.joda.time.DateTime;
 import org.junit.Test;
 
+/**
+ * ReduceVsCollectRuntime Runtime Vergleich zwischen reduce und collect.
+ * 
+ * @author Andre Winkler
+ * @since 2017
+ */
 public class ReduceVsCollectRuntime {
+
     @Test
     public void joiningSomeStrings() {
         List<Integer> integers = integers(4_000_000);
 
         long runtimeWithReduce = 0;
         long runtimeWithCollect = 0;
+        long runtimeWithCollectors = 0;
 
-        runtimeWithReduce = runtime(
-            integers.stream(), ReduceVsCollectRuntime::joinWithReduce);
-        runtimeWithCollect = runtime(
-            integers.stream(), ReduceVsCollectRuntime::joinWithCollect);
+        runtimeWithReduce = runtime(integers.stream(), ReduceVsCollectRuntime::joinWithReduce);
+        runtimeWithCollect = runtime(integers.stream(), ReduceVsCollectRuntime::joinWithCollect);
+        runtimeWithCollectors = runtime(integers.stream(), ReduceVsCollectRuntime::joinWithCollectors);
 
         System.out.println("Reduce Millis: " + runtimeWithReduce);
         System.out.println("Collect Millis: " + runtimeWithCollect);
+        System.out.println("Collectors Millis: " + runtimeWithCollectors);
 
-        runtimeWithReduce = runtime(
-            integers.parallelStream(), ReduceVsCollectRuntime::joinWithReduce);
-        runtimeWithCollect = runtime(
-            integers.parallelStream(), ReduceVsCollectRuntime::joinWithCollect);
+        runtimeWithReduce = runtime(integers.parallelStream(), ReduceVsCollectRuntime::joinWithReduce);
+        runtimeWithCollect = runtime(integers.parallelStream(), ReduceVsCollectRuntime::joinWithCollect);
+        runtimeWithCollectors = runtime(integers.parallelStream(), ReduceVsCollectRuntime::joinWithCollectors);
 
         System.out.println("Parallel Reduce Millis: " + runtimeWithReduce);
         System.out.println("Parallel Collect Millis: " + runtimeWithCollect);
+        System.out.println("Parallel CollectorsMillis: " + runtimeWithCollectors);
     }
 
     public static Long joinWithReduce(Stream<Integer> stream) {
@@ -205,10 +214,17 @@ public class ReduceVsCollectRuntime {
                 (n, m) -> n[0] += m[0])[0];
     }
 
+    public static Long joinWithCollectors(Stream<Integer> stream) {
+        return stream.collect(Collectors.summingLong(i -> i));
+    }
+
     private long runtime(Stream<Integer> stream, Function<Stream<Integer>, Long> streamFunction) {
         DateTime start = DateTime.now();
+
         Long joinReduce = streamFunction.apply(stream);
+
         System.out.println("Sum: " + joinReduce);
+
         DateTime end = DateTime.now();
         return end.getMillis() - start.getMillis();
     }
@@ -221,6 +237,7 @@ public class ReduceVsCollectRuntime {
         }
         return integers;
     }
+
 }
 ```
 Und das ist das Ergebnis:
