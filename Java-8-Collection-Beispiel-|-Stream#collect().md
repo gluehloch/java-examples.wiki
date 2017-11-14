@@ -256,7 +256,7 @@ Sum: 4832884415034
 Sum: 4832884415034
 Parallel Reduce Millis: 62
 Parallel Collect Millis: 0
-Parallel CollectorsMillis: 16
+Parallel Collectors Millis: 16
 ```
 In den getesteten Fällen schneidet `#collect()` jeweils am besten ab (Gemessen auf einem i5-4570 CPU 3.2GHz).
 Also gewinnt immer `#collect()`?
