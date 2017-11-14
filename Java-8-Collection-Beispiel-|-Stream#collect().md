@@ -136,8 +136,8 @@ Am einfachsten ist Variante (4). Hier wird die Utility Klasse
 Der Unterschied zeigt sich im Akkumulator.
 `#reduce()` führt mit der `BiFunction` als Akkumulator eine funktionale Reduktion aus.
 `#collect()` ändert mit dem `BiConsumer` einen existierenden Wert und arbeitet somit nicht
-seiteneffektfrei. Das wird laut Dokumentation [BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html)
-allerdings auch nicht gefordert. Die Vereinbarung gilt für alle Varianten von `java.util.function.Consumer`. (Das kann bei der parallelen Verarbeitung eines Streams eventuell ein Problem sein).
+seiteneffektfrei. Das ist laut der Javadoc von [BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html)
+auch nicht gefordert. Die Vereinbarung gilt für alle Varianten von `java.util.function.Consumer`. (Das kann bei der parallelen Verarbeitung eines Streams eventuell ein Problem sein).
 `#reduce()` ist dann im Vorteil, wenn die Zwischenergebnisse von `accumulator` ohne große
 Performance Verluste angelegt werden können.
 Zum Beispiel sind die einfachen numerischen Datentypen dafür sehr gut geeignet.
@@ -235,6 +235,7 @@ Parallel Reduce Millis: 62
 Parallel Collect Millis: 0
 ```
 In den getesteten Fällen schneidet `#collect()` jeweils am besten ab (Gemessen auf einem i5-4570 CPU 3.2GHz).
+Also gewinnt immer `#collect()`?
 
 -----
 # Weitere Links:
