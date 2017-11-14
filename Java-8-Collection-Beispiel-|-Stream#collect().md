@@ -167,12 +167,6 @@ import java.util.stream.Stream;
 import org.joda.time.DateTime;
 import org.junit.Test;
 
-/**
- * ReduceVsCollectRuntime Runtime Vergleich zwischen reduce und collect.
- * 
- * @author Andre Winkler
- * @since 2017
- */
 public class ReduceVsCollectRuntime {
 
     @Test
