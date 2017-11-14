@@ -152,6 +152,8 @@ assertThat(numbers.stream().reduce(0, (n, m) -> n - m).intValue()).isEqualTo(-21
 assertThat(numbers.parallelStream().reduce(0, (n, m) -> n - m).intValue()).isNotEqualTo(-210);
 ```
 
+Interessant ist vielleicht eine kurze Betrachtung der Laufzeiten von reduce und collect für
+das Summieren von Integer-Werten.
 ```java
 package misc;
 
@@ -164,57 +166,75 @@ import java.util.stream.Stream;
 import org.joda.time.DateTime;
 import org.junit.Test;
 
-public class ReduceVersusCollectExamples {
-
+public class ReduceVsCollectRuntime {
     @Test
     public void joiningSomeStrings() {
-        List<String> integers = integers(100_000);
-        long runtimeWithReduce = runtime(
-                integers.stream(), ReduceVersusCollectExamples::joinWithReduce);
-        long runtimeWithCollect = runtime(
-                integers.stream(), ReduceVersusCollectExamples::joinWithCollect);
+        List<Integer> integers = integers(4_000_000);
+
+        long runtimeWithReduce = 0;
+        long runtimeWithCollect = 0;
+
+        runtimeWithReduce = runtime(
+            integers.stream(), ReduceVsCollectRuntime::joinWithReduce);
+        runtimeWithCollect = runtime(
+            integers.stream(), ReduceVsCollectRuntime::joinWithCollect);
 
         System.out.println("Reduce Millis: " + runtimeWithReduce);
         System.out.println("Collect Millis: " + runtimeWithCollect);
+
+        runtimeWithReduce = runtime(
+            integers.parallelStream(), ReduceVsCollectRuntime::joinWithReduce);
+        runtimeWithCollect = runtime(
+            integers.parallelStream(), ReduceVsCollectRuntime::joinWithCollect);
+
+        System.out.println("Parallel Reduce Millis: " + runtimeWithReduce);
+        System.out.println("Parallel Collect Millis: " + runtimeWithCollect);
     }
 
-    public static String joinWithReduce(Stream<String> stream) {
+    public static Long joinWithReduce(Stream<Integer> stream) {
         return stream.reduce(
-                "",
-                String::concat,
-                String::concat);
+                0L,
+                (n, m) -> n.longValue() + m.longValue(),
+                (n, m) -> n.longValue() + m.longValue());
     }
 
-    public static String joinWithCollect(Stream<String> stream) {
+    public static Long joinWithCollect(Stream<Integer> stream) {
         return stream.collect(
-                () -> new StringBuilder(),
-                StringBuilder::append,
-                StringBuilder::append).toString();
+                () -> new long[1],
+                (n, m) -> n[0] += m.longValue(),
+                (n, m) -> n[0] += m[0])[0];
     }
 
-    private long runtime(
-            Stream<String> stream,
-            Function<Stream<String>, String> streamFunction) {
-
+    private long runtime(Stream<Integer> stream, Function<Stream<Integer>, Long> streamFunction) {
         DateTime start = DateTime.now();
-        String joinReduce = streamFunction.apply(stream);
-        System.out.println("Length: " + joinReduce.length());
+        Long joinReduce = streamFunction.apply(stream);
+        System.out.println("Sum: " + joinReduce);
         DateTime end = DateTime.now();
-
         return end.getMillis() - start.getMillis();
     }
 
-    private List<String> integers(int nums) {
+    private List<Integer> integers(int nums) {
         Random random = new Random();
-        List<String> integers = new ArrayList<>();
+        List<Integer> integers = new ArrayList<>();
         for (int i = 0; i < nums; i++) {
-            integers.add(Integer.toString(random.nextInt()));
+            integers.add(random.nextInt());
         }
         return integers;
     }
-
 }
 ```
+Und das ist das Ergebnis:
+```
+Sum: -512426829228
+Sum: -512426829228
+Reduce Millis: 156
+Collect Millis: 16
+Sum: -512426829228
+Sum: -512426829228
+Parallel Reduce Millis: 62
+Parallel Collect Millis: 0
+```
+In den getesteten Fällen schneidet `#collect()` jeweils am besten ab (Gemessen auf einem i5-4570 CPU 3.2GHz).
 
 -----
 # Weitere Links:
