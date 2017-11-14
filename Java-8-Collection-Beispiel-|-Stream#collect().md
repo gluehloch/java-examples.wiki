@@ -136,44 +136,21 @@ Am einfachsten ist Variante (4). Hier wird die Utility Klasse
 Der Unterschied zeigt sich im Akkumulator.
 `#reduce()` führt mit der `BiFunction` als Akkumulator eine funktionale Reduktion aus.
 `#collect()` ändert mit dem `BiConsumer` einen existierenden Wert und arbeitet somit nicht
-seiteneffektfrei (Was bei der parallelen Verarbeitung eines Streams eventuell ein Problem sein kann).
+seiteneffektfrei. Das wird laut Dokumentation [BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html)
+allerdings auch nicht gefordert. Die Vereinbarung gilt für alle Varianten von `java.util.function.Consumer`. (Das kann bei der parallelen Verarbeitung eines Streams eventuell ein Problem sein).
 `#reduce()` ist dann im Vorteil, wenn die Zwischenergebnisse von `accumulator` ohne große
 Performance Verluste angelegt werden können.
 Zum Beispiel sind die einfachen numerischen Datentypen dafür sehr gut geeignet.
 D.h. habe ich einen Akkumulator, der einen numerischen Datentyp erzeugt,
 dann ist vermutlich `#reduce()` der geeignetere Kandidat. Sind (komplexe) Objekte
 das Zwischenergebnis (z.B. String wie oben), ist möglicherweise `#collect()` die bessere Wahl.
-
-### Peformance bzw. parallele Stream Verarbeitung mit #reduce() vs #collect()
-In der Dokumentation zu dem
-[BiConsumer](https://docs.oracle.com/javase/8/docs/api/java/util/function/BiConsumer.html)
-findet sich folgender Hinweis:
-> Unlike most other functional interfaces, `BiConsumer` is expected to operate via side-effects.
-
-Die gleiche Vereinbarung gilt auch für alle Varianten von `java.util.function.Consumer`.
-
-Von einer `java.util.function.BiFunction` wird erwartet, dass sie seiteneffektfrei implementiert ist
-In dem Beispiel mit der String-Konkatenation und dem StringBuilder haben wir eine nicht seiteneffektfreie
-BiFunction verwendet. Das Ergebnis der Funktion -in dem Fall ein StringBuilder- ist selbst veränderlich
-und wird durch die `StringBuilder#append()` Methode selbst verändert. Die Ursache für den Fehler
-bei paralleler Stream Bearbeitung.
-
-Rein formal scheint sich `#reduce()` eher für die Verarbeitung von parallelen Streams zu eignen.
-Wie im Beispiel gesehen, wird man aber durch die Sprache nicht daran gehindert, hier einen Fehler
-zu machen.
-
-# TODO ??? Was unterscheidet reduce und collect ???
-Der Unterschied ist sehr subtil. Reduce bietet vielleicht von der Definition her, die größte Sicherheit bei der
-Verarbeitung eines parallelen Streams. Allerdings kann die Performance bei reduce leiden, da in jedem
-Akkumulationsschritt ein neues Objekt erzeugt wird, welches unveränderlich ist/sein sollte. Deswegen
-wird für den `accumulator` ein Parameter vom Typ `BiFunction` erwartet, welches ein
-Ergebnis zurückliefert. `#collect(...)` erwartet einen `BiConsumer`, der kein
-Ergebnis zurückliefert.
-
-Es folgt nun ein Beispiel, in dem gezeigt wird, dass `#reduce(...)`
-eine schlechtere Performance haben kann als das Pendant `#collect(...)`.
-Die `#collect()` Variante ist hier signifikant schneller als die `#reduce()`
-Variante.
+Von der Definition her bietet `#reduce()` die größte Sicherheit bei der
+Verarbeitung eines parallelen Streams. Aber diese Sicherheit kann trügerisch sein:
+```
+List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20);
+assertThat(numbers.stream().reduce(0, (n, m) -> n - m).intValue()).isEqualTo(-210);
+assertThat(numbers.parallelStream().reduce(0, (n, m) -> n - m).intValue()).isNotEqualTo(-210);
+```
 
 ```java
 package misc;
