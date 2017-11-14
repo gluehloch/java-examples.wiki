@@ -183,17 +183,23 @@ public class ReduceVsCollectRuntime {
         long runtimeWithCollect = 0;
         long runtimeWithCollectors = 0;
 
-        runtimeWithReduce = runtime(integers.stream(), ReduceVsCollectRuntime::joinWithReduce);
-        runtimeWithCollect = runtime(integers.stream(), ReduceVsCollectRuntime::joinWithCollect);
-        runtimeWithCollectors = runtime(integers.stream(), ReduceVsCollectRuntime::joinWithCollectors);
+        runtimeWithReduce = runtime(
+            integers.stream(), ReduceVsCollectRuntime::joinWithReduce);
+        runtimeWithCollect = runtime(
+            integers.stream(), ReduceVsCollectRuntime::joinWithCollect);
+        runtimeWithCollectors = runtime(
+            integers.stream(), ReduceVsCollectRuntime::joinWithCollectors);
 
         System.out.println("Reduce Millis: " + runtimeWithReduce);
         System.out.println("Collect Millis: " + runtimeWithCollect);
         System.out.println("Collectors Millis: " + runtimeWithCollectors);
 
-        runtimeWithReduce = runtime(integers.parallelStream(), ReduceVsCollectRuntime::joinWithReduce);
-        runtimeWithCollect = runtime(integers.parallelStream(), ReduceVsCollectRuntime::joinWithCollect);
-        runtimeWithCollectors = runtime(integers.parallelStream(), ReduceVsCollectRuntime::joinWithCollectors);
+        runtimeWithReduce = runtime(
+            integers.parallelStream(), ReduceVsCollectRuntime::joinWithReduce);
+        runtimeWithCollect = runtime(
+            integers.parallelStream(), ReduceVsCollectRuntime::joinWithCollect);
+        runtimeWithCollectors = runtime(
+            integers.parallelStream(), ReduceVsCollectRuntime::joinWithCollectors);
 
         System.out.println("Parallel Reduce Millis: " + runtimeWithReduce);
         System.out.println("Parallel Collect Millis: " + runtimeWithCollect);
@@ -220,11 +226,8 @@ public class ReduceVsCollectRuntime {
 
     private long runtime(Stream<Integer> stream, Function<Stream<Integer>, Long> streamFunction) {
         DateTime start = DateTime.now();
-
         Long joinReduce = streamFunction.apply(stream);
-
         System.out.println("Sum: " + joinReduce);
-
         DateTime end = DateTime.now();
         return end.getMillis() - start.getMillis();
     }
@@ -242,14 +245,18 @@ public class ReduceVsCollectRuntime {
 ```
 Und das ist das Ergebnis:
 ```
-Sum: -512426829228
-Sum: -512426829228
-Reduce Millis: 156
+Sum: 4832884415034
+Sum: 4832884415034
+Sum: 4832884415034
+Reduce Millis: 171
 Collect Millis: 16
-Sum: -512426829228
-Sum: -512426829228
+Collectors Millis: 31
+Sum: 4832884415034
+Sum: 4832884415034
+Sum: 4832884415034
 Parallel Reduce Millis: 62
 Parallel Collect Millis: 0
+Parallel CollectorsMillis: 16
 ```
 In den getesteten Fällen schneidet `#collect()` jeweils am besten ab (Gemessen auf einem i5-4570 CPU 3.2GHz).
 Also gewinnt immer `#collect()`?
