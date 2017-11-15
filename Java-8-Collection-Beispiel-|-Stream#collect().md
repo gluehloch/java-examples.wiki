@@ -83,8 +83,7 @@ assertThat(intHolder.getValue()).isEqualTo(55);
 ```
 Durch die Verwendung eines IntHolder wird die Implementierung aufgebläht.
 Reduce kann in diesem Fall eindeutig mit einer kompakteren Schreibweise punkten.
-Bevor ich jetzt ein Beispiel anführe, in dem collect besser als reduce dasteht, hier
-noch drei Alternativen für das Summieren von Integers aus einem Stream:
+Hier noch drei Alternativen für das Summieren von Integers aus einem Stream:
 ```
 assertThat(numbers.stream().mapToInt(i -> i.intValue()).sum()).isEqualTo(55);
 assertThat(numbers.stream().mapToInt(Integer::intValue).sum()).isEqualTo(55);
