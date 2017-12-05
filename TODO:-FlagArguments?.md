@@ -32,6 +32,12 @@ Zu dem Thema haben sich einige Größen bereits Gedanken gemacht:
 
 Es geht um die Frage, was ist besser? Extraparameter? Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit dem Extraparameter vorzuziehen. Der Code, der diese API benutzen würde, könnte dann vermutlich folgendermaßen aussehen:
 ```java
+ProposalServiceWithExtraParam proposalService = new ProposalServiceWithExtraParam();
+Person person = personService.findPerson(4711);
+proposalService.createProposal(person, Priority.NORMAL, customerService.isPremiumCostumer());
+```
+
+```java
 ProposalServiceWithExtraMethod proposalService = new ProposalServiceWithExtraMethod();
 Person person = personService.findPerson(4711);
 
