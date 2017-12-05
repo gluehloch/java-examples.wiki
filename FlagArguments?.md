@@ -15,3 +15,4 @@ public void createProposal(Person person, Priority priority) {
 public void createPremiumProposal(Person person, Priority priority) {
 }
 ```
+Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit dem Extraparameter vorzuziehen.
