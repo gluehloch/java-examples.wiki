@@ -30,13 +30,14 @@ Zu dem Thema haben sich einige Größen bereits Gedanken gemacht:
 * https://martinfowler.com/bliki/FlagArgument.html
 * https://8thlight.com/blog/dariusz-pasciak/2015/05/28/alternatives-to-boolean-parameters.html
 
-Es geht um die Frage, was ist besser? Extraparameter? Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit dem Extraparameter vorzuziehen. Der Code, der diese API benutzen würde, könnte dann vermutlich folgendermaßen aussehen:
+Es geht um die Frage, was ist besser? Extraparameter? Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit dem Extraparameter vorzuziehen. Der Code, der diese API benutzen würde, könnte dann vermutlich folgendermaßen aussehen.
+Hier mit dem Extraparameter:
 ```java
 ProposalServiceWithExtraParam proposalService = new ProposalServiceWithExtraParam();
 Person person = personService.findPerson(4711);
 proposalService.createProposal(person, Priority.NORMAL, customerService.isPremiumCostumer());
 ```
-
+Und jetzt mit der Extramethode:
 ```java
 ProposalServiceWithExtraMethod proposalService = new ProposalServiceWithExtraMethod();
 Person person = personService.findPerson(4711);
