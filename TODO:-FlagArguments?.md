@@ -54,7 +54,7 @@ ProposalServiceWithExtraParam proposalService = new ProposalServiceWithExtraPara
 Person person = personService.findPerson(4711);
 proposalService.createProposal(person, Priority.NORMAL, customerService.bougthItems(person) > 10);
 ```
-In diesem Fall wird der Premium-Status durch die Anzahl der gekauften Produkte ermittelt. Ist diese größte als 10, wird ein Premium-Proposal erstellt. Jetzt ist es nicht mehr ganz so offensichtlich, was mit dem dritten Parameter gemeint ist.
+In diesem Fall wird der Premium-Status durch die Anzahl der gekauften Produkte ermittelt. Ist diese größer als 10, wird ein Premium-Proposal erstellt. Jetzt ist es nicht mehr ganz so offensichtlich, was mit dem dritten Parameter gemeint ist.
 ```java
 ProposalServiceWithExtraMethod proposalService = new ProposalServiceWithExtraMethod();
 Person person = personService.findPerson(4711);
@@ -66,5 +66,14 @@ if (customerService.bougthItems(person) > 10) {
 }
 ```
 Möglicherweise ist hier die explizite Extramethode für den Leser besser zu verstehen.
+
+Interessanterweise ist dieses Problem in anderen Sprachen nicht so dringend. In Javascript z.B. könnte man ein Parameterobjekt übergeben:
+```Javascript
+proposalService.createProposal({
+    person: person,
+    priority: Priority.NORMAL,
+    premiumCustomer: customerService.bougthItems(person) > 10
+});
+```
 
 
