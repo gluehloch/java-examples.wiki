@@ -54,7 +54,7 @@ ProposalServiceWithExtraParam proposalService = new ProposalServiceWithExtraPara
 Person person = personService.findPerson(4711);
 proposalService.createProposal(person, Priority.NORMAL, customerService.bougthItems(person) > 10);
 ```
-In diesem Fall wird der Premium-Status durch die Anzahl der gekauften Produkte ermittelt. Ist diese größer als 10, wird ein Premium-Proposal erstellt. Jetzt ist es nicht mehr ganz so offensichtlich, was mit dem dritten Parameter gemeint ist.
+In diesem Fall wird der Premium-Status durch die Anzahl der gekauften Produkte ermittelt. Ist dieser größer als 10, wird ein Premium-Proposal erstellt. Jetzt ist es nicht mehr ganz so offensichtlich, was mit dem dritten Parameter gemeint ist. Umformuliert mit einem `if-then-else` erhält man folgenden Code:
 ```java
 ProposalServiceWithExtraMethod proposalService = new ProposalServiceWithExtraMethod();
 Person person = personService.findPerson(4711);
@@ -65,7 +65,7 @@ if (customerService.bougthItems(person) > 10) {
     proposalService.createProposal(person, Priority.NORMAL);
 }
 ```
-Möglicherweise ist hier die explizite Extramethode für den Leser besser zu verstehen.
+Möglicherweise ist hier die Schreibweise mit der Extramethode für den Leser besser zu verstehen.
 
 Interessanterweise ist dieses Problem in anderen Sprachen nicht so dringend. In Javascript z.B. könnte man ein Parameterobjekt übergeben:
 ```Javascript
@@ -75,6 +75,11 @@ proposalService.createProposal({
     premiumCustomer: customerService.bougthItems(person) > 10
 });
 ```
-In Groovy können die Parameter ebenfalls benannt werden. Ein klarer Vorteil für alle Sprachen, die benannte Methodenparameter erlauben.
+In Groovy können die Parameter ebenfalls benannt werden:
+```Groovy
+proposalService.createProposal(
+    person: person, priority: Priority.NORMAL, premiumCustomer: customerService.bougthItems(person) > 10)
+```
+Ein klarer Vorteil für alle Sprachen, die benannte Methodenparameter erlauben.
 
 
