@@ -1,4 +1,4 @@
-Heute die Frage: Wie soll man mit Flag-Parametern umgehen? Flag-Parameter sind boolesche Methodenparameter, die die Ausführung einer Methode beeinflussen. Am besten gleich anschaulich mit einem Beispiel:
+Heute die Frage: Wie soll man mit Flag-Parametern umgehen? Flag-Parameter sind boolesche Methodenparameter, die die Ausführung einer Methode steuern. Dazu am besten gleich anschaulich ein Beispiel:
 ```java
 public class ProposalServiceWithExtraParam {
     public void createProposal(Person person, Priority priority, boolean premiumCustomer) {
