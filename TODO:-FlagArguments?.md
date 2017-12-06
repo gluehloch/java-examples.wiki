@@ -1,4 +1,4 @@
-Heute die Frage: Wie soll man mit Flag-Parametern umgehen? Flag-Parameter sind Methodenparameter, die die Ausführung einer Methode beeinflussen. Am besten gleich anschaulich mit einem Beispiel:
+Heute die Frage: Wie soll man mit Flag-Parametern umgehen? Flag-Parameter sind boolesche Methodenparameter, die die Ausführung einer Methode beeinflussen. Am besten gleich anschaulich mit einem Beispiel:
 ```java
 public class ProposalServiceWithExtraParam {
     public void createProposal(Person person, Priority priority, boolean premiumCustomer) {
@@ -24,12 +24,6 @@ public class ProposalServiceWithExtraMethod {
         normalQueue.add(proposal);
 }
 ```
-
-Zu dem Thema haben sich einige Größen bereits Gedanken gemacht:
-
-* https://martinfowler.com/bliki/FlagArgument.html
-* https://8thlight.com/blog/dariusz-pasciak/2015/05/28/alternatives-to-boolean-parameters.html
-
 Es geht um die Frage, was ist besser? Extraparameter? Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit dem Extraparameter vorzuziehen. Der Code, der diese API benutzen würde, könnte dann vermutlich folgendermaßen aussehen.
 Hier mit dem Extraparameter:
 ```java
@@ -81,5 +75,11 @@ proposalService.createProposal(
     person: person, priority: Priority.NORMAL, premiumCustomer: customerService.bougthItems(person) > 10)
 ```
 Ein klarer Vorteil für alle Sprachen, die benannte Methodenparameter erlauben.
+
+Zu dem Thema haben sich einige Größen bereits Gedanken gemacht:
+
+* https://martinfowler.com/bliki/FlagArgument.html
+* https://8thlight.com/blog/dariusz-pasciak/2015/05/28/alternatives-to-boolean-parameters.html
+
 
 
