@@ -72,7 +72,10 @@ proposalService.createProposal({
 In Groovy können die Parameter ebenfalls benannt werden:
 ```Groovy
 proposalService.createProposal(
-    person: person, priority: Priority.NORMAL, premiumCustomer: customerService.bougthItems(person) > 10)
+    person: person,
+    priority: Priority.NORMAL,
+    premiumCustomer: customerService.bougthItems(person) > 10
+)
 ```
 Ein klarer Vorteil für alle Sprachen, die benannte Methodenparameter erlauben.
 
