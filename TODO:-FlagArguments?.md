@@ -37,9 +37,9 @@ ProposalServiceWithExtraMethod proposalService = new ProposalServiceWithExtraMet
 Person person = personService.findPerson(4711);
 
 if (customerService.isPremiumCostumer(person)) {
-    proposalService.createProposal(person, Priority.NORMAL);
-} else {
     proposalService.createPremiumCustomerProposal(person, Priority.NORMAL);
+} else {
+    proposalService.createProposal(person, Priority.NORMAL);
 }
 ```
 Bleiben wir bei dem Beispiel oben, könnte man vielleicht die kompaktere Variante mit dem Extraparameter vorziehen. Uneindeutiger wird die Sache in dem folgenden Beispiel:
