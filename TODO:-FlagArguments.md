@@ -33,6 +33,7 @@ PersonService personService = ...; // Service für das Finden von Personen
 CustomerService customerService = ...; // Service zur Beurteilung von Kunden
 ProposalServiceWithExtraParam proposalService = new ProposalServiceWithExtraParam();
 Person person = personService.findPerson(4711);
+
 proposalService.createProposal(person, customerService.isPremiumCostumer(person));
 ```
 Und jetzt mit der Extramethode:
