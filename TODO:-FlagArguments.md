@@ -1,4 +1,4 @@
-Heute die Frage: Wie soll man mit Flag-Parametern umgehen? Flag-Parameter sind boolesche Methodenparameter, die die Ausführung einer Methode steuern. Dazu am besten gleich anschaulich ein Beispiel:
+Heute die Frage: Wie soll man mit Flag-Parametern umgehen? Flag-Parameter sind boolesche Methodenparameter, die die Ausführung einer Methode steuern. Dazu am besten gleich anschaulich ein Beispiel (Hier handelt es sich um eine fiktive Customer-Care-Relationship Anwendung. Kunden werden unterteilt in 'Normalos' und 'Premium' Kunden. Vorschläge von Premium Kunden landen in einer sogenannten Premium-Ablage. Normalos landen halt in der Normalo-Ablage):
 ```java
 public class ProposalServiceWithExtraParam {
     public void createProposal(Person person, boolean premiumCustomer) {
@@ -11,7 +11,7 @@ public class ProposalServiceWithExtraParam {
     }
 }
 ```
-Oder vielleicht auf den Extraparameter verzichten und dem API Benutzer eine weitere Methode zur Verfügung stellen?
+Alternativ könnte man vielleicht auf den Extraparameter verzichten und dem API Benutzer eine weitere Methode zur Verfügung stellen?
 ```java
 public class ProposalServiceWithExtraMethod {
     public void createProposal(Person person) {
@@ -24,7 +24,9 @@ public class ProposalServiceWithExtraMethod {
         normalQueue.add(proposal);
 }
 ```
-Es geht um die Frage, was ist besser? Extraparameter? Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit dem Extraparameter vorzuziehen. Der Code, der diese API benutzen würde, könnte dann vermutlich folgendermaßen aussehen.
+Jetzt geht es um die Frage, was ist besser? Extraparameter? Extramethode? Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit dem Extraparameter vorzuziehen.
+
+Der Code, der diese API benutzen würde, könnte dann vermutlich folgendermaßen aussehen.
 Hier mit dem Extraparameter:
 ```java
 PersonService personService = ...; // Service für das Finden von Personen
@@ -50,7 +52,7 @@ ProposalServiceWithExtraParam proposalService = new ProposalServiceWithExtraPara
 Person person = personService.findPerson(4711);
 proposalService.createProposal(person, customerService.bougthItems(person) > 10);
 ```
-In diesem Fall wird der Premium-Status durch die Anzahl der gekauften Produkte ermittelt. Ist dieser größer als 10, wird ein Premium-Proposal erstellt. Jetzt ist es nicht mehr ganz so offensichtlich, was mit dem dritten Parameter gemeint ist. Umformuliert mit einem `if-then-else` erhält man folgenden Code:
+In diesem Fall wird der Premium-Status durch die Anzahl der gekauften Produkte ermittelt. Ist dieser größer als 10, wird ein Premium-Proposal erstellt. Jetzt ist es nicht mehr ganz so offensichtlich, was mit dem dritten Parameter gemeint ist. Umformuliert mit einem `if-then-else` und unter Verwendung der Extramethode erhält man folgenden Code:
 ```java
 ProposalServiceWithExtraMethod proposalService = new ProposalServiceWithExtraMethod();
 Person person = personService.findPerson(4711);
