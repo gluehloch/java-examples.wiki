@@ -50,6 +50,7 @@ Bleiben wir bei dem Beispiel oben, könnte man vielleicht die kompaktere Variant
 ```java
 ProposalServiceWithExtraParam proposalService = new ProposalServiceWithExtraParam();
 Person person = personService.findPerson(4711);
+
 proposalService.createProposal(person, customerService.bougthItems(person) > 10);
 ```
 In diesem Fall wird der Premium-Status durch die Anzahl der gekauften Produkte ermittelt. Ist dieser größer als 10, wird ein Premium-Proposal erstellt. Jetzt ist es nicht mehr ganz so offensichtlich, was mit dem dritten Parameter gemeint ist. Umformuliert mit einem `if-then-else` und unter Verwendung der Extramethode erhält man folgenden Code:
