@@ -14,3 +14,7 @@ public class Person {
     ...
 }
 ```
+
+TODO: Falls die Entity aus der Datenbank gelesen wird, ist die Eigenschaft ``geburtstag`` vom Typ ``java.sql.Timestamp``. Das wird dann zu einem Problem, wenn ``geburtstag`` mit einem anderen ``java.util.Date`` verglichen wird. Ein Vergleich mit ``#equals()`` würde in diesem Fall nicht funktionieren.
+
+
