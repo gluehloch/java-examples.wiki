@@ -37,11 +37,17 @@ getSessionFactory().getCurrentSession().refresh(person);
 // (2) Vergleich nach #save() und #refresh()
 assertThat(person.getGeburtstag()).isInstanceOf(Date.class);
 assertThat(person.getGeburtstag()).isInstanceOf(java.sql.Timestamp.class);
-assertThat(person.getGeburtstag()).isNotEqualTo(now); // IS NOT EQUAL, because it is a java.sql.Timestamp!
+// TODO TODO TODO
+assertThat(person.getGeburtstag()).isNotEqualTo(now); // IS NOT EQUAL, weil java.sql.Timestamp!
+assertThat(now).isEqualTo(newRound.getDateTime()); // IS EQUAL!
 ```
-Nach dem persistieren der Daten geschehen die bemerkenswerten Dinge. Aus dem {{{java.util.Date}}} wird ein {{{java.sql.Timestamp}}}. Das wäre nicht weiter tragisch, wenn nicht der Vergleich {{{assertThat(person.getGeburtstag()).isNotEqualTo(now);}}} negativ ausfallen würde.
+Nach dem persistieren der Daten geschehen die bemerkenswerten Dinge. Aus dem {{{java.util.Date}}} wird ein {{{java.sql.Timestamp}}}. Das wäre nicht weiter tragisch, wenn nicht der Vergleich {{{assertThat(person.getGeburtstag()).isNotEqualTo(now);}}} positiv ausfallen würde.
 
+Was ist passiert? Mit dem {{{refresh}}} wurde die Entity {{{Person}}} neu aus der Datenbank gelesen, d.h. Hibernate liest per JDBC Verbindung die Daten aus der Datenbank. Für eine {{{Timestamp}}} Spalte lautet der entsprechende JDBC Typ {{{java.sql.Timestamp}}}, welcher von {{{java.util.Date}}} abgeleitet ist. In der {{{#equals()}}} Methode von {{{java.sql.Timestamp}}} findet sich der Hinweis:
+```
+true if the given Object is an instance of a Timestamp that is equal to this Timestamp object; false otherwise
+```
+D.h. ein Vergleich von {{{java.sql.Timestamp}}} und {{{java.util.Date}}} ist immer {{{false}}}. Umgekehrt würde der Vergleich funktionieren: {{{assertThat(now).isEqualTo(newRound.getDateTime());}}}
 
-TODO: Falls die Entity aus der Datenbank gelesen wird, ist die Eigenschaft ``geburtstag`` vom Typ ``java.sql.Timestamp``. Das wird dann zu einem Problem, wenn ``geburtstag`` mit einem anderen ``java.util.Date`` verglichen wird. Ein Vergleich mit ``#equals()`` würde in diesem Fall nicht funktionieren.
 
 
