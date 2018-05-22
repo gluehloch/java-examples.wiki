@@ -47,7 +47,6 @@ Was ist passiert? Mit dem {{{refresh}}} wurde die Entity {{{Person}}} neu aus de
 ```
 true if the given Object is an instance of a Timestamp that is equal to this Timestamp object; false otherwise
 ```
-D.h. ein Vergleich von {{{java.sql.Timestamp}}} und {{{java.util.Date}}} ist immer {{{false}}}. Umgekehrt funktioniert der Vergleich: {{{assertThat(now).isEqualTo(newRound.getDateTime());}}}, da java.util.Date#equals() für den Vergleich auf das Ergebnis der Methode {{{#getTime()}}} zugreift.
-
+D.h. ein Vergleich von {{{java.sql.Timestamp}}} und {{{java.util.Date}}} ist immer {{{false}}}. Umgekehrt funktioniert der Vergleich: {{{assertThat(now).isEqualTo(newRound.getDateTime());}}}, da java.util.Date#equals() für den Vergleich auf das Ergebnis der Methode {{{#getTime()}}} zugreift. Das beste ist, man umgeht dieses Problem und verwendet gleich das {{{java.time.LocalDateTime}}} aus JDK 8 oder höher. Falls diese Option nicht besteht, empfiehlt sich für den Vergleich die {{{#compare()}}} Methode. {{{java.sql.Timestamp}}} implementiert {{{#compare(Timestamp)}}} und ein {{{#compare(Date)}}}.
 
 
