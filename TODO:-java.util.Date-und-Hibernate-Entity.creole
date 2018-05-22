@@ -20,16 +20,17 @@ public class Person {
     ...
 }
 
+final Date date = new DateTime(2018, 5, 22, 17, 0, 0).toDate();
+
 Person person = new Person();
-Date now = new java.util.Date();
-person.setGeburtstag(now);
+person.setGeburtstag(date);
 person.setName("Name");
 person.setVorname("Vorname");
 
 // (1) Vergleich vor #save() und #refresh()
 assertThat(person.getGeburtstag()).isInstanceOf(Date.class);
 assertThat(person.getGeburtstag()).isNotInstanceOf(java.sql.Timestamp.class);
-assertThat(person.getGeburtstag()).isEqualTo(now);
+assertThat(person.getGeburtstag()).isEqualTo(date);
 
 getSessionFactory().getCurrentSession().saveOrUpdate(person);
 getSessionFactory().getCurrentSession().refresh(person);
@@ -37,9 +38,8 @@ getSessionFactory().getCurrentSession().refresh(person);
 // (2) Vergleich nach #save() und #refresh()
 assertThat(person.getGeburtstag()).isInstanceOf(Date.class);
 assertThat(person.getGeburtstag()).isInstanceOf(java.sql.Timestamp.class);
-// TODO TODO TODO
-assertThat(person.getGeburtstag()).isNotEqualTo(now); // IS NOT EQUAL, weil java.sql.Timestamp!
-assertThat(now).isEqualTo(newRound.getDateTime()); // IS EQUAL!
+assertThat(person.getGeburtstag()).isNotEqualTo(date); // IS NOT EQUAL, weil java.sql.Timestamp!
+assertThat(now).isEqualTo(newRound.getDateTime()); // IS EQUAL! java.util.Date benutzt für den Vergleich long getTime()
 ```
 Nach dem persistieren der Daten geschehen die bemerkenswerten Dinge. Aus dem {{{java.util.Date}}} wird ein {{{java.sql.Timestamp}}}. Das wäre nicht weiter tragisch, wenn nicht der Vergleich {{{assertThat(person.getGeburtstag()).isNotEqualTo(now);}}} positiv ausfallen würde.
 
@@ -47,7 +47,7 @@ Was ist passiert? Mit dem {{{refresh}}} wurde die Entity {{{Person}}} neu aus de
 ```
 true if the given Object is an instance of a Timestamp that is equal to this Timestamp object; false otherwise
 ```
-D.h. ein Vergleich von {{{java.sql.Timestamp}}} und {{{java.util.Date}}} ist immer {{{false}}}. Umgekehrt würde der Vergleich funktionieren: {{{assertThat(now).isEqualTo(newRound.getDateTime());}}}
+D.h. ein Vergleich von {{{java.sql.Timestamp}}} und {{{java.util.Date}}} ist immer {{{false}}}. Umgekehrt funktioniert der Vergleich: {{{assertThat(now).isEqualTo(newRound.getDateTime());}}}, da java.util.Date#equals() für den Vergleich auf das Ergebnis der Methode {{{#getTime()}}} zugreift.
 
 
 
