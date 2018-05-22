@@ -1,4 +1,4 @@
-
+In der Hibernate Welt geschehen manchmal unerklärliche Dinge. In diesem Fall war es der {{{java.util.Date}}} Typ einer Eigenschaft aus einer Hibernate Entity. Dieses Datumsfeld wurde für einen Vergleich mit einem anderen Datum herangezogen. Als Beispiel dient die Entity {{{Person}}} mit dem Datumsfeld {{{#geburtstag}}}. Die interessanten Dinge finden sich in (1) und (2). Bevor die Entity in der Datenbank angelegt wird, ist alles wie erwartet. Das {{{java.util.Date}}} ist ein {{{java.util.Date}}}. Der Vergleich liefert ebenfalls ein positives Ergebnis.
 
 ```Java
 @Entity
@@ -26,17 +26,21 @@ person.setGeburtstag(now);
 person.setName("Name");
 person.setVorname("Vorname");
 
+// (1) Vergleich vor #save() und #refresh()
 assertThat(person.getGeburtstag()).isInstanceOf(Date.class);
-assertThat(person.getGeburtstag())isNotInstanceOf(java.sql.Timestamp.class);
+assertThat(person.getGeburtstag()).isNotInstanceOf(java.sql.Timestamp.class);
 assertThat(person.getGeburtstag()).isEqualTo(now);
 
 getSessionFactory().getCurrentSession().saveOrUpdate(person);
 getSessionFactory().getCurrentSession().refresh(person);
 
+// (2) Vergleich nach #save() und #refresh()
 assertThat(person.getGeburtstag()).isInstanceOf(Date.class);
 assertThat(person.getGeburtstag()).isInstanceOf(java.sql.Timestamp.class);
 assertThat(person.getGeburtstag()).isNotEqualTo(now); // IS NOT EQUAL, because it is a java.sql.Timestamp!
 ```
+Nach dem persistieren der Daten geschehen die bemerkenswerten Dinge. Aus dem {{{java.util.Date}}} wird ein {{{java.sql.Timestamp}}}. Das wäre nicht weiter tragisch, wenn nicht der Vergleich {{{assertThat(person.getGeburtstag()).isNotEqualTo(now);}}} negativ ausfallen würde.
+
 
 TODO: Falls die Entity aus der Datenbank gelesen wird, ist die Eigenschaft ``geburtstag`` vom Typ ``java.sql.Timestamp``. Das wird dann zu einem Problem, wenn ``geburtstag`` mit einem anderen ``java.util.Date`` verglichen wird. Ein Vergleich mit ``#equals()`` würde in diesem Fall nicht funktionieren.
 
