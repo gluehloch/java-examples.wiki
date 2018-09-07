@@ -1,4 +1,4 @@
-# JPA Entities und was ist mit #hashCode und #equals=
+# JPA Entities und was ist mit #hashCode und #equals()
 
 Wer hat nicht mit seinen Kollegen über die 'korrekte' Implementierung
 von #hashCode und #equals diskutiert? Ich auf jeden Fall. Hier meine
@@ -25,22 +25,54 @@ Da wären:
 Das sollte als Einführung reichen. In der JPA Community habe ich 3 Stilrichtungen
 gefunden, die praktikabel erscheinen. Jede mit gewissen Vor- und Nachteilen. Meine
 persönliche Präferenz, um das mal vorweg zu nehmen, ist die, die den
-wenigsten Code erzeugt.
+wenigsten Code erzeugt. Als erstes das absolute: So geht das gar nicht.
+
+## Konsens
+
+Die drei Experten (Gavin King, Vlad Mihalcea, Mark Struberg) sind sich in einer Sache
+einig. Habe ich eine JPA Entity sollte ich auf gar keinen Fall `#equals()` und
+`#hashCode()` über alle Eigenschaften der Entity ermitteln. Denn wenn ich das tue,
+was hätte das für die geforderte Eigenschaft 'konsistent' zur Folge? Genau. Die Entity müsste
+unveränderlich sein. D.h. die Code-Generatoren der bekannten IDEs und die
+Klassen `EqualsBuilder` oder `HashCodeBuilder` aus [Apache Commons](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/builder/EqualsBuilder.html) sind tabu.  
 
 ## Variante 1. Die Struberg-Methode.
 
-Struberg hat seinen eigenen [Blog](https://struberg.wordpress.com/). Allein
+Struberg hat einen eigenen [Blog](https://struberg.wordpress.com/). Allein
 der ist schon empfehlenswert. Der für mich interessante Artikel findet sich
 [hier](https://struberg.wordpress.com/2016/10/15/tostring-equals-and-hashcode-in-jpa-entities).
 Die sogenannte Struberg Variante empfiehlt, auf `#equals()` und `#hashCode` zu
 verzichten. Hauptgrund: Die anderen Varianten (die ich später aufzähle) sind
 kompliziert und fehleranfällig. Zu dem stellt sich die Frage, benötige
 ich überhaupt eine spezielle `#hashCode()` Methode für meine Entity?
+I.d.R wird dann angeführt, dass die Entities in einem `Set` gespeichert
+werden. Also z.B.
+```
+@OneToMany 
+private Set others;
+```
+Aber selbst hier ist die Defaut-Implementierung aus `Object` absolut ausreichend.
+Das wird durch zwei Annahmen untermauert. Das erste Argument: Der EntityManager
+selbst sorgt für die Eindeutigkeit der Objekte im `Set`. Das zweite Argument,
+in dem Artikel nicht aufgeführt, aber dennoch interessant: Die Datenbank selbst
+sorgt mit Unique-Constraints dafür, dass die Elemente im `Set` eindeutig sind.
+Allerdings richtig ist der Einwand, dass in diesem Fall das `Set` nicht mehr
+selbst in der Lage ist, doppelte Objekte zu erkennen. Aber vielleicht ist in diesem
+Fall die Validierung in der Geschäftslogik zu lückenhaft?
 
-Was man auf gar keinen Fall machen sollte (da sind sich alle 3 Protagonisten einig):
-Keine equals/hashCode Berechnung über alle Eigenschaften einer Entity. D.h.
-vor allem keine Verwendung von EqualsBuilder (https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/builder/EqualsBuilder.html)
-oder den bekannten Codehelfer aus unseren IDEs (Generate equals and hashCode).
+Wichtig: Das abwägen von Aufwand und Nutzen. Als 'so-wenig-Code-wie-möglich'
+Liebhaber bin ich auf alle Fälle ein Fan dieser Variante.
+
+## Variante 2. Hibernate Dokumentation
+
+In der [Hibernate Dokumentation](http://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#mapping-model-pojo-equalshashcode)
+findet sich eine weitere her. Eine Empfehlung lautet aber auch hier,
+eventuell auf die Implementierung von `#hashCode()` und `#equals()` zu verzichten.
+Will oder kann man das nicht, sollte man den natürlichen Schlüssel der Entity bei der
+Gestaltung verwenden. In vielen Fällen ist dies dann vermutlich auch gleich
+der technische Schlüssel. 
+
+# TODO
 
 Entweder: gar nicht, nur über die fachlichen Schlüssel, oder nur den technischen
 Schlüssel. Eine Mischung aus fachlichem und technischem Schlüssel, je nach
