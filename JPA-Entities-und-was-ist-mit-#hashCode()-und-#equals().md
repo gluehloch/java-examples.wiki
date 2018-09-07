@@ -1,38 +1,41 @@
-JPA Entities und was ist mit #hashCode und #equals
+# JPA Entities und was ist mit #hashCode und #equals=
 
-!? TODO
 Wer hat nicht mit seinen Kollegen über die 'korrekte' Implementierung
-von #hashCode und #equals diskutiert? Ich auf jedenfall. Hier meine
+von #hashCode und #equals diskutiert? Ich auf jeden Fall. Hier meine
 Zusammenfassung. Zum Glück haben die Größen der JPA Welt bereits
 viele Gedanken vorgetragen. Ich sammle diese mal.
-!?
+
+## Grundlagen
 
 Zunächst die Grundlagen: Welche Bedingungen stellt Java an #hachCode() und #equals()?
 Da wären:
-  (1) reflexiv: Für alle x gilt: x.equals(x) liefert immer true zurück.
-  (2) symmetrisch: Für alle x,y gilt: x.equals(y) == y.equals(x)
-  (3) transitiv: Für alle x,y,z gilt: x.equals(y) und y.equals(z) dann gilt x.equals(z)
-  (4) konsistent: Das Ergebnis muss während der gesamten Lebensdauer eines Objekts gleich bleiben.
-      Konsistenz kann eigentlich nur für unveränderliche Objekte gelten.
-      Oder sagen wir mal so: Es wäre vermutlich ganz praktisch.
-      Allerdings gibt es hier auch Tricks. Wie z.B. das HashCode eine
-      Konstante zurückliefert. Oder das sich der HashCode nur aus den
-      fachlichen Schlüsseln zusammensetzt.
+  1. reflexiv: Für alle x gilt: `x.equals(x)` liefert immer true zurück.
+  2. symmetrisch: Für alle x,y gilt: `x.equals(y) == y.equals(x)`
+  3. transitiv: Für alle x,y,z gilt: `x.equals(y)` und `y.equals(z)`
+     dann gilt `x.equals(z)`
+  4. konsistent: Das Ergebnis von `#hashCode()` und `#equals()` muss
+     während der gesamten Lebensdauer
+     eines Objekts gleich sein. Konsistenz kann eigentlich nur für
+     unveränderliche Objekte gelten. Oder sagen wir mal so: Es wäre
+     vermutlich ganz praktisch.
+     Allerdings gibt es hier Tricks. Wie z.B. das die Methode `#hashCode()` eine
+     Konstante zurückliefert. Oder das sich der HashCode nur aus den
+     fachlichen Schlüsseln zusammensetzt.
 
 Das sollte als Einführung reichen. In der JPA Community habe ich 3 Stilrichtungen
-gefunden, die praktikabel erscheinen. Jede mit Vor- und Nachteilen. Meine
+gefunden, die praktikabel erscheinen. Jede mit gewissen Vor- und Nachteilen. Meine
 persönliche Präferenz, um das mal vorweg zu nehmen, ist die, die den
 wenigsten Code erzeugt.
 
-Erster Anlaufpunkt war bei mir die Hibernate Dokumentation:
-http://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#mapping-model-pojo-equalshashcode
+## Variante 1. Die Struberg-Methode.
 
-
-(1) Struberg (JPA)
-https://struberg.wordpress.com/2016/10/15/tostring-equals-and-hashcode-in-jpa-entities/
-
-Struberg verteidigt eine sehr einfache Variante. equals und hashCode erst
-gar nicht zu implementieren.
+Struberg hat seinen eigenen [Blog](https://struberg.wordpress.com/). Allein
+der ist schon empfehlenswert. Der für mich interessante Artikel findet sich
+[hier](https://struberg.wordpress.com/2016/10/15/tostring-equals-and-hashcode-in-jpa-entities).
+Die sogenannte Struberg Variante empfiehlt, auf `#equals()` und `#hashCode` zu
+verzichten. Hauptgrund: Die anderen Varianten (die ich später aufzähle) sind
+kompliziert und fehleranfällig. Zu dem stellt sich die Frage, benötige
+ich überhaupt eine spezielle `#hashCode()` Methode für meine Entity?
 
 Was man auf gar keinen Fall machen sollte (da sind sich alle 3 Protagonisten einig):
 Keine equals/hashCode Berechnung über alle Eigenschaften einer Entity. D.h.
