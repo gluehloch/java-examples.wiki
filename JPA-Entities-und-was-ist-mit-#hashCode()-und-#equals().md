@@ -82,12 +82,12 @@ Entity ist diese Eigenschaft nicht gesetzt und wird erst nach eine flush
 oder commit der Session in der Entity gesetzt. Damit hätten wir ebenfalls
 eine Verletzung der Konsistenz. Also bleibt nur der natürliche oder
 fachliche Schlüssel, der sich nicht ändert und von Anfang an bekannt ist.
-In dem Beispiel ist es die ISBN eines Buches.
+In dem Beispiel ist es die ISBN eines Buches. Ich verzichte darauf, dass
+Beispiel hier wiederzugeben. Der interessierte folgt einfach dem
+[Link](http://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#mapping-model-pojo-equalshashcode).
 
-?? TODO
-In vielen Fällen ist dies dann vermutlich auch gleich
-der technische Schlüssel.
-?? TODO end
+
+## Variante 3. Die Meisterklasse
 
 # TODO
 
