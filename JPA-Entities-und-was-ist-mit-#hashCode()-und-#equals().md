@@ -25,18 +25,18 @@ Da wären:
 Das sollte als Einführung reichen. In der JPA Community habe ich 3 Stilrichtungen
 gefunden, die praktikabel erscheinen. Jede mit gewissen Vor- und Nachteilen. Meine
 persönliche Präferenz, um das mal vorweg zu nehmen, ist die, die den
-wenigsten Code erzeugt. Als erstes das absolute: So geht das gar nicht.
+wenigsten Code erzeugt.
 
-## Konsens
+## Konsens oder 'no-go'
 
 Die drei Experten (Gavin King, Vlad Mihalcea, Mark Struberg) sind sich in einer Sache
 einig. Habe ich eine JPA Entity sollte ich auf gar keinen Fall `#equals()` und
 `#hashCode()` über alle Eigenschaften der Entity ermitteln. Denn wenn ich das tue,
 was hätte das für die geforderte Eigenschaft 'konsistent' zur Folge? Genau. Die Entity müsste
 unveränderlich sein. D.h. die Code-Generatoren der bekannten IDEs und die
-Klassen `EqualsBuilder` oder `HashCodeBuilder` aus [Apache Commons](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/builder/EqualsBuilder.html) sind tabu.  
+Klassen `EqualsBuilder` oder `HashCodeBuilder` aus [Apache Commons](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/builder/EqualsBuilder.html) sind tabu.
 
-## Variante 1. Die Struberg-Methode.
+## Variante 1. Die Struberg-Methode | Die Nicht-Impelentierung.
 
 Struberg hat einen eigenen [Blog](https://struberg.wordpress.com/). Allein
 der ist schon empfehlenswert. Der für mich interessante Artikel findet sich
@@ -63,14 +63,31 @@ Fall die Validierung in der Geschäftslogik zu lückenhaft?
 Wichtig: Das abwägen von Aufwand und Nutzen. Als 'so-wenig-Code-wie-möglich'
 Liebhaber bin ich auf alle Fälle ein Fan dieser Variante.
 
-## Variante 2. Hibernate Dokumentation
+## Variante 2. Hibernate Dokumentation | Der fachliche Schlüssel
 
 In der [Hibernate Dokumentation](http://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#mapping-model-pojo-equalshashcode)
-findet sich eine weitere her. Eine Empfehlung lautet aber auch hier,
+findet sich die Variante 2. Eine Empfehlung lautet aber auch hier,
 eventuell auf die Implementierung von `#hashCode()` und `#equals()` zu verzichten.
 Will oder kann man das nicht, sollte man den natürlichen Schlüssel der Entity bei der
-Gestaltung verwenden. In vielen Fällen ist dies dann vermutlich auch gleich
-der technische Schlüssel. 
+Gestaltung verwenden. Erwähnt wird ebenso, wie bei Struberg oben, dass der 
+EntityManager oder die Session dafür sorgt, dass gleiche Objekte nur einmal
+instanziert werden. Das Problem kann nur dann auftreten, wenn gleiche Objekte
+über verschiedene Sessions aus der Datenbank gelesen werden. In diesem Fall
+würde das `#equals()`, `#hashCode()` aus `Object` zu kurz greifen. Doch
+man muss sich die Frage stellen, habe ich so eine Situation in meiner Anwendung?
+
+In der Dokumentation findet sich der Hinweis, dass das heranziehen allein
+der `ID` aus der Entity i.d.R. nicht ausreicht. Bei Neuinstanzierung einer
+Entity ist diese Eigenschaft nicht gesetzt und wird erst nach eine flush
+oder commit der Session in der Entity gesetzt. Damit hätten wir ebenfalls
+eine Verletzung der Konsistenz. Also bleibt nur der natürliche oder
+fachliche Schlüssel, der sich nicht ändert und von Anfang an bekannt ist.
+In dem Beispiel ist es die ISBN eines Buches.
+
+?? TODO
+In vielen Fällen ist dies dann vermutlich auch gleich
+der technische Schlüssel.
+?? TODO end
 
 # TODO
 
