@@ -91,7 +91,9 @@ Beispiel hier wiederzugeben. Der interessierte folgt einfach dem
 
 Vlad ist der Meinung, dass man `#hashCode()` und `#equals()` in jedem Fall
 implementieren sollte. Er hat für Entities einen sehr guten Test geschrieben,
-der beweist, dass die Implementierung korrekt ist. Siehe dafür in seinem
+der entscheidet, ob die gewählte Implementierung den Forderungen von
+`#hashCode()` und `#equals()` und den Anforderungen der JPA Spezifikation
+entspricht. Siehe dafür in seinem
 [GitHub](https://github.com/vladmihalcea/high-performance-java-persistence)
 Account oder direkt in der
 [Klasse AbstractEqualityCheckTest.java](https://github.com/vladmihalcea/high-performance-java-persistence/blob/master/core/src/test/java/com/vladmihalcea/book/hpjp/hibernate/equality/AbstractEqualityCheckTest.java#L55).
