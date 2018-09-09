@@ -36,7 +36,7 @@ was hätte das für die geforderte Eigenschaft 'konsistent' zur Folge? Genau. Di
 unveränderlich sein. D.h. die Code-Generatoren der bekannten IDEs und die
 Klassen `EqualsBuilder` oder `HashCodeBuilder` aus [Apache Commons](https://commons.apache.org/proper/commons-lang/apidocs/org/apache/commons/lang3/builder/EqualsBuilder.html) sind tabu.
 
-## Variante 1. Die Struberg-Methode | Die Nicht-Impelentierung.
+## Variante 1. Die Struberg-Methode | Die Nicht-Implementierung.
 
 Struberg hat einen eigenen [Blog](https://struberg.wordpress.com/). Allein
 der ist schon empfehlenswert. Der für mich interessante Artikel findet sich
