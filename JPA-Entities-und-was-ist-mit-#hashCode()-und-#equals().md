@@ -98,49 +98,74 @@ Account oder direkt in der
 Ohne korrekte `#hashCode()` und `#equals()` Implementierung würde dieser
 Test einen Fehler reporten.
 
-# TODO
+In seinem
+[Blog-Artikel](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/)
+unterscheidet Vlad zwischen zwei Typen von Schlüsseln (Identifiables): Natürliche Schlüssel
+oder UUIDs. Beiden gemein ist, dass sie bereits vor dem `#flush()` in die Datenbank bekannt
+sind und der Entity zugewiesen sind. In diesen Fällen sollte eine Implementierung so
+aussehen.
 
-Entweder: gar nicht, nur über die fachlichen Schlüssel, oder nur den technischen
-Schlüssel. Eine Mischung aus fachlichem und technischem Schlüssel, je nach
-Persistenzzustand (detach, attach, persistent [Was gibt es noch? Ist das so richtig?]
-sollte vermieden werden (Probleme mit hashCode nach einfügen in ein Set).
+    @Entity(name = "Book")
+    @Table(name = "book")
+    public class Book 
+        implements Identifiable<Long> {
+    
+        @Id
+        @GeneratedValue
+        private Long id;
+    
+        private String title;
+    
+        @NaturalId
+        private String isbn;
+    
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof Book)) return false;
+            Book book = (Book) o;
+            return Objects.equals(getIsbn(), book.getIsbn());
+        }
+    
+        @Override
+        public int hashCode() {
+            return Objects.hash(getIsbn());
+        }
+    
+        //Getters and setters omitted for brevity
+    }
 
-Empfehlung:
-  (1) IF you like to write a equals() method then compare the ids with a
-      fallback on instance equality. And have the hashCode() always return
-      zero as shown in Vlad’s blog
+In den anderen Fällen, in denen der Schlüssel von der Datenbank generiert wird, empfiehlt
+er die folgende Implementierung:
 
-      => Vergleich über den technischen Schlüssel (was auch der fachliche
-        Schlüssel sein kann), falls dieser nicht gesetzt ist, dann der
-        Vergleich über die Objekt-Instanz.
+    @Entity
+    public class Book implements Identifiable<Long> {
+    
+        @Id
+        @GeneratedValue
+        private Long id;
+    
+        private String title;
+    
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof Book)) return false;
+            Book book = (Book) o;
+            return id != null && id.equals(o.id);
+        }
+    
+        @Override
+        public int hashCode() {
+            return 31;
+        }
+    
+        //Getters and setters omitted for brevity
+    }
 
-      // TODO Code verifizieren
-      public boolean equals(Object object) {
-          if (object == null) return false;
-          if (object == null || this.getClass() != object.getClass()) then false;
-          if (id == null) {
-              return this == object;
-          } else {
-              Entity entity = (Entity) object;
-              return this == object;
-          }
-      }
+Wichtig: Die `#hashCode()` Methode liefert eine Konstante zurück. Damit ist sichergestellt,
+dass der selbe Wert über alle Entity-Zustände geliefert wird.
 
-  (2) Another way is to generated a UUID in the constructor or the getId()
-      method. But this is pretty performance intense and also not very nice
-      to handle on the DB side (large Strings as PK consume a lot more storage
-      in the indexes on disk and in memory)
-
-
-(2) Vlad (Hibernate)
-https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/
-https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/
-https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/
-
-Hibernates dirty checking:
-https://vladmihalcea.com/the-anatomy-of-hibernate-dirty-checking/
-
-(3) Gavin King (Hibernate)
 
 ## Weitere Erkenntnisse
 
@@ -150,3 +175,18 @@ https://vladmihalcea.com/the-anatomy-of-hibernate-dirty-checking/
   > Der Dirty-Check von Hibernate funktioniert NICHT über die `#equals()` Methode.
   > Hibernate verwaltet ein Duplikat der Entity und fährt über dieses Duplikat einen
   > eigenen Vergleich.
+  > Siehe [Hibernate dirty check](https://vladmihalcea.com/the-anatomy-of-hibernate-dirty-checking/).
+
+  > Another way is to generated a UUID in the constructor or the getId()
+  > method. But this is pretty performance intense and also not very nice
+  > to handle on the DB side (large Strings as PK consume a lot more storage
+  > in the indexes on disk and in memory).
+
+## Referenzen
+
+ 1. https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/
+ 2. https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/
+ 3. https://vladmihalcea.com/hibernate-facts-equals-and-hashcode/
+ 4. http://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#mapping-model-pojo-equalshashcode
+ 5. https://github.com/vladmihalcea/high-performance-java-persistence/blob/master/core/src/test/java/com/vladmihalcea/book/hpjp/hibernate/equality/AbstractEqualityCheckTest.java#L55
+ 6. https://struberg.wordpress.com/2016/10/15/tostring-equals-and-hashcode-in-jpa-entities
