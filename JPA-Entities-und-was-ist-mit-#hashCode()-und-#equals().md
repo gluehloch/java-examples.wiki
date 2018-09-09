@@ -171,7 +171,7 @@ er die folgende Implementierung:
     }
 
 Wichtig: Die `#hashCode()` Methode liefert eine Konstante zurück. Damit ist sichergestellt,
-dass der selbe Wert über alle Entity-Peristenz-Zustände geliefert wird.
+dass der selbe Wert über alle Entity-Persistenz-Zustände geliefert wird.
 
 ## Weitere Erkenntnisse
 
