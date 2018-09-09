@@ -190,4 +190,4 @@ dass der selbe Wert über alle Entity-Zustände geliefert wird.
  5. https://github.com/vladmihalcea/high-performance-java-persistence/blob/master/core/src/test/java/com/vladmihalcea/book/hpjp/hibernate/equality/AbstractEqualityCheckTest.java#L55
  6. https://struberg.wordpress.com/2016/10/15/tostring-equals-and-hashcode-in-jpa-entities
  7. https://courses.vladmihalcea.com/?utm_source=blog&utm_medium=banner&utm_campaign=article
- 8. Das Buch [amazon.de](https://www.amazon.de/High-Performance-Java-Persistence-Vlad-Mihalcea/dp/973022823X/)
+ 8. Das gleich Buch wie oben, aber bei [amazon.de](https://www.amazon.de/High-Performance-Java-Persistence-Vlad-Mihalcea/dp/973022823X/)
