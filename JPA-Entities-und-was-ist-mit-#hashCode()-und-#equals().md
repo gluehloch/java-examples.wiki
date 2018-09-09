@@ -78,8 +78,8 @@ man muss sich die Frage stellen, habe ich so eine Situation in meiner Anwendung?
 
 In der Dokumentation findet sich der Hinweis, dass das heranziehen allein
 der `ID` aus der Entity i.d.R. nicht ausreicht. Bei Neuinstanzierung einer
-Entity ist diese Eigenschaft nicht gesetzt und wird erst nach eine flush
-oder commit der Session in der Entity gesetzt. Damit hätten wir ebenfalls
+Entity ist diese Eigenschaft nicht gesetzt und wird erst nach einem `flush`
+oder `commit` der Session in der Entity gesetzt. Damit hätten wir ebenfalls
 eine Verletzung der Konsistenz. Also bleibt nur der natürliche oder
 fachliche Schlüssel, der sich nicht ändert und von Anfang an bekannt ist.
 In dem Beispiel ist es die ISBN eines Buches. Ich verzichte darauf, dass
@@ -87,7 +87,16 @@ Beispiel hier wiederzugeben. Der interessierte folgt einfach dem
 [Link](http://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#mapping-model-pojo-equalshashcode).
 
 
-## Variante 3. Die Meisterklasse
+## Variante 3. Die Vlad-Methode
+
+Vlad ist der Meinung, dass man `#hashCode()` und `#equals()` in jedem Fall
+implementieren sollte. Er hat für Entities einen sehr guten Test geschrieben,
+der beweist, dass die Implementierung korrekt ist. Siehe dafür in seinem
+[GitHub](https://github.com/vladmihalcea/high-performance-java-persistence)
+Account oder direkt in der
+[Klasse AbstractEqualityCheckTest.java](https://github.com/vladmihalcea/high-performance-java-persistence/blob/master/core/src/test/java/com/vladmihalcea/book/hpjp/hibernate/equality/AbstractEqualityCheckTest.java#L55).
+Ohne korrekte `#hashCode()` und `#equals()` Implementierung würde dieser
+Test einen Fehler reporten.
 
 # TODO
 
@@ -132,3 +141,12 @@ Hibernates dirty checking:
 https://vladmihalcea.com/the-anatomy-of-hibernate-dirty-checking/
 
 (3) Gavin King (Hibernate)
+
+## Weitere Erkenntnisse
+
+  > So, having a cache is really a great idea, but *please* do not store JPA entities in the cache.
+  > At least not as long as they are managed.
+
+  > Der Dirty-Check von Hibernate funktioniert NICHT über die `#equals()` Methode.
+  > Hibernate verwaltet ein Duplikat der Entity und fährt über dieses Duplikat einen
+  > eigenen Vergleich.
