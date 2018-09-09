@@ -97,15 +97,18 @@ entspricht. Siehe dafür in seinem
 [GitHub](https://github.com/vladmihalcea/high-performance-java-persistence)
 Account oder direkt in der
 [Klasse AbstractEqualityCheckTest.java](https://github.com/vladmihalcea/high-performance-java-persistence/blob/master/core/src/test/java/com/vladmihalcea/book/hpjp/hibernate/equality/AbstractEqualityCheckTest.java#L55).
-Ohne korrekte `#hashCode()` und `#equals()` Implementierung würde dieser
+Ohne korrekte `#hashCode()` und `#equals()` Implementierung wird dieser
 Test einen Fehler reporten.
 
 In seinem
 [Blog-Artikel](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/)
-unterscheidet Vlad zwischen zwei Typen von Schlüsseln (Identifiables): Natürliche Schlüssel
-oder UUIDs. Beiden gemein ist, dass sie bereits vor dem `#flush()` in die Datenbank bekannt
-sind und der Entity zugewiesen sind. In diesen Fällen sollte eine Implementierung so
-aussehen.
+unterscheidet Vlad zwischen zwei Typen von Schlüsseln (Identifiables):
+
+### Natürliche/Fachliche Schlüssel oder UUIDS
+
+Natürliche Schlüssel und UUIDs. Beiden gemein ist, dass sie bereits vor dem `#flush()` (Persistierung) in
+die Datenbank bekannt sind und der Entity zugewiesen werden. In diesen Fällen sollte eine Implementierung
+so aussehen:
 
     @Entity(name = "Book")
     @Table(name = "book")
@@ -137,6 +140,8 @@ aussehen.
         //Getters and setters omitted for brevity
     }
 
+### Datenbank generierte Schlüssel
+
 In den anderen Fällen, in denen der Schlüssel von der Datenbank generiert wird, empfiehlt
 er die folgende Implementierung:
 
@@ -166,7 +171,7 @@ er die folgende Implementierung:
     }
 
 Wichtig: Die `#hashCode()` Methode liefert eine Konstante zurück. Damit ist sichergestellt,
-dass der selbe Wert über alle Entity-Zustände geliefert wird.
+dass der selbe Wert über alle Entity-Peristenz-Zustände geliefert wird.
 
 ## Weitere Erkenntnisse
 
