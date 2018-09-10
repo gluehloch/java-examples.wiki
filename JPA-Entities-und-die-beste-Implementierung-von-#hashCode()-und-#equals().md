@@ -1,5 +1,3 @@
-# JPA Entities und was ist mit #hashCode und #equals()
-
 Wer hat nicht mit seinen Kollegen über die 'korrekte' Implementierung
 von #hashCode und #equals diskutiert? Hier meine
 Zusammenfassung. Zum Glück haben die Größen der JPA Welt bereits
