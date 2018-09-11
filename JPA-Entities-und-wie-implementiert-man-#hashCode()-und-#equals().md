@@ -1,7 +1,5 @@
-Wer hat nicht mit seinen Kollegen über die 'korrekte' Implementierung
-von #hashCode und #equals diskutiert? Hier meine
-Zusammenfassung. Zum Glück haben die Größen der JPA Welt bereits
-viele Gedanken vorgetragen. Ich sammle diese mal.
+Wer hat noch nicht mit seinen Kollegen über die 'korrekte' Implementierung
+von #hashCode und #equals diskutiert? Hier kommt meine Zusammenfassung.
 
 ## Grundlagen
 
