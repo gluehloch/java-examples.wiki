@@ -1,5 +1,5 @@
 Wer hat noch nicht mit seinen Kollegen über die 'korrekte' Implementierung
-von #hashCode und #equals diskutiert? Hier kommt meine Zusammenfassung.
+von `#hashCode()` und `#equals()` diskutiert? Hier kommt meine Zusammenfassung.
 
 ## Grundlagen
 
