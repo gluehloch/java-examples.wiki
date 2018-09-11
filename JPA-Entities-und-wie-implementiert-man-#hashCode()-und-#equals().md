@@ -3,7 +3,7 @@ von `#hashCode()` und `#equals()` diskutiert? Hier kommt meine Zusammenfassung.
 
 ## Grundlagen
 
-Zunächst die Grundlagen: Welche Bedingungen stellt Java an #hachCode() und #equals()?
+Zunächst die Grundlagen: Welche Bedingungen stellt Java an `#hashCode()` und `#equals()`?
 Da wären:
   1. reflexiv: Für alle x gilt: `x.equals(x)` liefert immer true zurück.
   2. symmetrisch: Für alle x,y gilt: `x.equals(y) == y.equals(x)`
