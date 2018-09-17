@@ -102,9 +102,8 @@ unterscheidet Vlad zwischen zwei Typen von Schlüsseln (Identifiables):
 
 ### Natürliche/Fachliche Schlüssel oder UUIDS
 
-Natürliche Schlüssel und UUIDs. Beiden gemein ist, dass sie bereits vor dem `#flush()` (Persistierung) in
-die Datenbank bekannt sind und der Entity zugewiesen werden. In diesen Fällen sollte eine Implementierung
-so aussehen:
+Beiden gemein ist, dass sie bereits vor dem `#flush()` (Persistierung) in
+die Datenbank bekannt sind und der Entity zugewiesen werden. In diesen Fällen sollte eine Implementierung so aussehen:
 
     @Entity(name = "Book")
     @Table(name = "book")
@@ -135,6 +134,9 @@ so aussehen:
     
         //Getters and setters omitted for brevity
     }
+
+D.h. die Implementierung zieht nur den fachlichen Schlüssel. Alle anderen
+Eigenschaft werden ignoriert.
 
 ### Datenbank generierte Schlüssel
 
@@ -167,7 +169,7 @@ er die folgende Implementierung:
     }
 
 Wichtig: Die `#hashCode()` Methode liefert eine Konstante zurück. Damit ist sichergestellt,
-dass der selbe Wert über alle Entity-Persistenz-Zustände geliefert wird.
+dass der gleiche HashCode über alle Entity-Persistenz-Zustände geliefert wird.
 
 ## Weitere Erkenntnisse
 
