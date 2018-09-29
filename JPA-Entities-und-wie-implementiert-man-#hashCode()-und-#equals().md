@@ -57,7 +57,7 @@ selbst in der Lage ist, doppelte Objekte zu erkennen. Aber vielleicht ist in die
 Fall die Validierung in der Geschäftslogik zu lückenhaft?
 
 Wichtig: Das abwägen von Aufwand und Nutzen. Als 'so-wenig-Code-wie-möglich'
-Liebhaber bin ich auf alle Fälle ein Fan dieser Variante.
+Liebhaber bin ich ein Fan dieser Variante.
 
 ## Variante 2. Hibernate Dokumentation | Der fachliche Schlüssel
 
