@@ -89,3 +89,66 @@ public void cancelCompletableFuture()
     }
 }
 ```
+
+## Utility Methoden
+
+Neben den oben genannten Möglichkeiten bietet `CompletableFuture` einen
+ganzen Blumenstrauß an weiteren hilfreichen Methoden.
+Z.B. `#completeAsync(Supplier)` nimmt eine Funktion entgegen, die
+asynchron mit Hilfe des `ForkJoinPool#commonPool()` verarbeitet wird.
+
+```
+@Test
+public void completeAsyncOfCompletableFuture() throws Exception {
+    CompletableFuture<String> cf = new CompletableFuture<>();
+    cf.completeAsync(() -> { return "Hallo"; });
+    assertThat(cf.get()).isEqualTo("Hallo");
+}
+```
+
+Mit `#runAsync(Runnable)` kann eine parameterlose Funktion übergeben werden.
+Ein Rückgabeparameter entfällt ebenfalls. In dem Beispiel verwende
+ich eine Variable, die außerhalb der Funktion liegt. Im Sinne der
+funktionalen Programmierung ist das nicht optimal. In diesem Fall
+wöre `#completeAsync()` die bessere Wahl.
+
+```
+@Test
+public void runAsyncOfCompletableFuture() throws Exception {
+    final StringBuilder sb = new StringBuilder();
+    CompletableFuture<Void> cf = CompletableFuture.runAsync(() -> {
+        sb.append("Start calculation ...");
+    });
+
+    cf.get();
+    assertThat(sb.toString()).isEqualTo("Start calculation ...");
+}
+```
+
+## Mehrfach Synchronisierung
+
+Um verschiedene nebenläufige Tasks zu einem gemeinsamen Synchronisationspunkt
+zu bringen, hat `CompletableFuture` eine Lösung zur Verfügung. In dem
+Beispiel werden drei CompletableFutures instanziert und per `#allOff()`
+zu einem neuen CompletableFuture zusammen gefasst.
+
+```
+@Test
+public void completableFutureWithMultipleParallelTasks() throws Exception {
+    CompletableFuture<String> future1 = CompletableFuture
+            .supplyAsync(() -> "Hello");
+    CompletableFuture<String> future2 = CompletableFuture
+            .supplyAsync(() -> "Beautiful");
+    CompletableFuture<String> future3 = CompletableFuture
+            .supplyAsync(() -> "World");
+
+    CompletableFuture<Void> combinedFuture = CompletableFuture
+            .allOf(future1, future2, future3);
+
+    combinedFuture.get();
+
+    assertThat(future1.isDone()).isTrue();
+    assertThat(future2.isDone()).isTrue();
+    assertThat(future3.isDone()).isTrue();
+}
+``´
