@@ -1,7 +1,9 @@
 # CompletableFuture
 
 Das `CompletableFuture` wurde mit Java 8 eingeführt und ist ein Teil des
-Packages `java.util.concurrent`. Die Beispiele:
+Packages `java.util.concurrent`.
+
+Die Beispiele:
 
 ## Erfolgreiche asynchrone Verarbeitung
 
@@ -151,4 +153,4 @@ public void completableFutureWithMultipleParallelTasks() throws Exception {
     assertThat(future2.isDone()).isTrue();
     assertThat(future3.isDone()).isTrue();
 }
-``´
+```
