@@ -1,7 +1,29 @@
 # CompletableFuture
 
 Das `CompletableFuture` wurde mit Java 8 eingeführt und ist ein Teil des
-Packages `java.util.concurrent`. Die Beispiele:
+Packages `java.util.concurrent`. Ziel: Verkettung von asynchronen Aufgaben.
+Als Einstiegspunkt dienen die Methoden `#get(...)` und `#complete(...)`.
+`#get(...)` stellt den aktiven Thread wartend und setzt die Ausführung erst
+dann fort, wenn ein paralleler Thread die Methode `#complete(...)` ausführt.
+Folgendes Beispiel zeigt, wie man es nicht umsetzen sollte. Das
+CompletableFuture wird mit `#get()` befragt. Da es keinen parallelen Thread
+gibt, der `#complete()` aufrufen könnte, wird der Thread ewig warten,
+wenn wir `#get()` keinen Timeout Wert mitgeben.
+
+```
+@Test
+public void dontDoThat() {
+    CompletableFuture<String> cf = new CompletableFuture<>();
+    try {
+        // cf.get() would wait forever! Don´t do that!
+        cf.get(10, TimeUnit.MILLISECONDS);
+    } catch (InterruptedException | ExecutionException
+            | TimeoutException ex) {
+
+        assertThat(ex).isNotNull();
+    }
+}
+```
 
 ## Erfolgreiche asynchrone Verarbeitung
 
@@ -130,7 +152,8 @@ public void runAsyncOfCompletableFuture() throws Exception {
 Um verschiedene nebenläufige Tasks zu einem gemeinsamen Synchronisationspunkt
 zu bringen, hat `CompletableFuture` eine Lösung zur Verfügung. In dem
 Beispiel werden drei CompletableFutures instanziert und per `#allOff()`
-zu einem neuen CompletableFuture zusammen gefasst.
+zu einem neuen CompletableFuture zusammen gefasst. Der Aufruf von `#get()`
+wartete so lange, bis alle drei CompletableFutures ein Ergebnis liefern.
 
 ```
 @Test
@@ -151,4 +174,13 @@ public void completableFutureWithMultipleParallelTasks() throws Exception {
     assertThat(future2.isDone()).isTrue();
     assertThat(future3.isDone()).isTrue();
 }
-``´
+```
+
+
+## Referenzen
+
+ * [Angeliga Langer, CompletableFuture](http://www.angelikalanger.com/Articles/EffectiveJava/79.Java8.CompletableFuture/79.Java8.CompletableFuture.html) 
+ * [Nurkiewicz, CompletableFuture](https://www.nurkiewicz.com/2013/05/java-8-definitive-guide-to.html)
+ * [Baeldung, CompletableFuture](https://www.baeldung.com/java-completablefuture)
+ * [Stackoverflow, CompletableFuture](https://stackoverflow.com/questions/43019126/completablefuture-thenapply-vs-thencompose)
+
