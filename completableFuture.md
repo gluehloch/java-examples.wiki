@@ -76,7 +76,9 @@ public void completableFuture() throws Exception {
 
 In dem nächsten Beispiel wird die Verarbeitung über `CompletableFuture#cancel(boolean)`
 abgebrochen. Am Synchronisationspunkt `#get()` erhält der Aufrufer eine
-`CancellationException`.
+`CancellationException`. Der Parameter, den man `#cancel(boolean)` übergibt, hat
+keine Auswirkungen. Der Interrupt-Mechanismus wird für die Ablaufsteuerung
+von CompletabeleFutures nicht verwendet.
 
 ```
 private CompletableFuture<String> calculateAsyncWithCancellation()
@@ -85,8 +87,6 @@ private CompletableFuture<String> calculateAsyncWithCancellation()
     CompletableFuture<String> completableFuture = new CompletableFuture<>();
 
     Executors.newCachedThreadPool().submit(() -> {
-        Thread.sleep(500);
-        // Der Parameter in #cancel(boolean) hat keinen Einfluss.
         // Die Verarbeitung wird abgebrochen. Der Aufrufer erhaelt eine
         // CancellationException.
         completableFuture.cancel(false);
