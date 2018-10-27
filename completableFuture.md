@@ -176,7 +176,6 @@ public void completableFutureWithMultipleParallelTasks() throws Exception {
 }
 ```
 
-
 ## Referenzen
 
  * [Angeliga Langer, CompletableFuture](http://www.angelikalanger.com/Articles/EffectiveJava/79.Java8.CompletableFuture/79.Java8.CompletableFuture.html) 
