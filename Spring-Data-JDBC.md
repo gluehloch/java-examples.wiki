@@ -17,7 +17,10 @@ Objektbaum. Das Repository setzt eine persistente Klammer
 um das Aggregat. Die Methoden des Repository nehmen
 die Aggregat Wurzel als Objekt entgegen, aktualisieren das Aggregat
 gegen die Datenbank oder liefern dieses als Ergebnis von
-Finder-Aufrugen zurück.
+Finder-Aufrugen zurück. Das Spring Data JBC Repository
+besitzt die gleichen Eigenschaften, wie sie aus den Spring Data
+bekannt sind. D.h. man definiert ein Interface und Spring
+generiert an Hand der Methodensignaturen die passende Implementierung.
 
 In Spring Data JDBC gibt es keine implizite Transaktionsgrenzen.
 D.h. der aufrufende Code ist für das sinnvolle setzen von
