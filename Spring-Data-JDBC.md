@@ -1,4 +1,4 @@
-Es gibt einen neuen Ansatz zur Lösung der Perstistenz Problematik:
+Es gibt einen neuen Ansatz zur Lösung der Persistenz Problematik:
 
 <a href="https://spring.io/projects/spring-data-jdbc">Spring Data JDBC</a>
 
