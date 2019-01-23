@@ -13,8 +13,12 @@ Entities. Den Einstiegspunkt in das Aggregat nennt man
 die Aggregat-Wurzel.
 
 Das Aggregat bildet also einen abgeschlossenen, fachlichen
-Objektbaum. Das Repository bildet die persistente Klammer
-eines Aggregats. Die Methoden des Repository nehmen
-die Aggregat Wurzel als Objekt entgegen oder liefern dieses
-zurück.
- 
+Objektbaum. Das Repository setzt eine persistente Klammer
+um das Aggregat. Die Methoden des Repository nehmen
+die Aggregat Wurzel als Objekt entgegen, aktualisieren das Aggregat
+gegen die Datenbank oder liefern dieses als Ergebnis von
+Finder-Aufrugen zurück.
+
+In Spring Data JDBC gibt es keine implizite Transaktionsgrenzen.
+D.h. der aufrufende Code ist für das sinnvolle setzen von
+Commits und Rollbacks zuständig.
