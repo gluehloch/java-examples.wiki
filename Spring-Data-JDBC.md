@@ -1,6 +1,6 @@
 Es gibt einen neuen Ansatz zur Lösung der Persistenz Problematik:
 
-<a href="https://spring.io/projects/spring-data-jdbc">Spring Data JDBC</a>
+[Spring Data JDBC](https://spring.io/projects/spring-data-jdbc)
 
 Der Ansatz orientiert sich weg von schwergewichtigen
 Persistenzlösungen wie Hibernate, EclipseLink oder allgemein
