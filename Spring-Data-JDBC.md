@@ -6,7 +6,7 @@ Der Ansatz orientiert sich weg von schwergewichtigen
 Persistenzlösungen wie Hibernate, EclipseLink oder allgemein
 von JPA. Im Mittelpunkt steht das sogenannte Aggregat,
 eine Idee von Eric Evans, dem Miterfinder des Domain-Driven-Designs.
-Die Aggregat Wurzel umfasst verschiedene (Java-) Objekte
+Das Aggregat umfasst verschiedene (Java-) Objekte
 oder Entities, die eine gemeinsame fachliche Domäne teilen.
 Ein weiteres Kennzeichen ist der gemeinsame Lebenszyklus dieser
 Entities. Den Einstiegspunkt in das Aggregat nennt man
