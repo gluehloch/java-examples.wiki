@@ -40,6 +40,14 @@
    ```
    mv ./jenkins.war /usr/share/jenkins
    ```
-
+ * Berechtigung ändern.
+   ```
+   chown jenkins:jenkins /usr/share/jenkins/jenkins.war
+   ```
+ * Container verlassen und neu starten.
+   ```
+   exit
+   docker container restart jenkins
+   ```
 
 [Quelle Docker/Jenkins](https://medium.com/@jimkang/how-to-start-a-new-jenkins-container-and-update-jenkins-with-docker-cf628aa495e9)
