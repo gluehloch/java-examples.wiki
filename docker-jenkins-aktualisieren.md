@@ -16,13 +16,13 @@
     -d \
     jenkins
   ```
- * Das Passwort aufschreiben, welches jetzt angezeigt wird.
- * Browser öffnen mit der passenden IP Adresse. Bei mir läuft Docker in
-   der Virtual Box auf einem Windows Pro Rechner. D.h. der Docker läuft
-   in der Regel unter der IP Adresse 192.68.99.100.
-   ```
-   http://192.168.99.100:8080
-   ```
+* Das Passwort aufschreiben, welches jetzt angezeigt wird.
+* Browser öffnen mit der passenden IP Adresse. Bei mir läuft Docker in
+  der Virtual Box auf einem Windows Pro Rechner. D.h. der Docker läuft
+  in der Regel unter der IP Adresse 192.68.99.100.
+  ```
+  http://192.168.99.100:8080
+  ```
 
 ## Jenkins im Docker Container aktualisieren
 * Rechts oben im Browser seht ihr vielleicht eine rot unterlegte Zahl. Diese
