@@ -14,12 +14,10 @@
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
     Accept: content-type: application/json
     ```
-    oder falls eine Response im XML Format gewünscht ist:
+    oder falls eine Response im XML Format gewünscht ist (Fachbegriff Content Negotiation):
     ```
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
     Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
-    Accept-Language: de,en-US;q=0.7,en;q=0.3
-    Accept-Encoding: gzip, deflate, br
     ```
  5) Es geht einfacher. `https://example.com/comments/1` hinschreiben
     und `Ctrl-Alt R` eingeben. Nach der Ausführung des obigen
