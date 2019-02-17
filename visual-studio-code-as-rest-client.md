@@ -7,7 +7,8 @@
  3) Einen bliebigen Workspace Folder anlegen und dort eine Datei
     anlegen, z.B. opendligadb.rest. Anhand der Dateiendung erkennt
     das Plugin, dass es für diese Datei zuständig ist und bietet im
-    Editor ein paar Utilities an, z.B. das 'Send Request'.
+    Editor ein paar Utilities an, z.B. das 'Send Request'. Neben
+    der Endung `.rest` wird auch `.http` von der Extension akzeptiert.
  4) Folgende Zeilen Code per Copy&Paste übernehmen und mit `Ctrl-Alt R`
     ausführen:
     ```
@@ -19,7 +20,8 @@
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
     Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
     ```
- 5) Es geht einfacher. `https://example.com/comments/1` hinschreiben
+ 5) Es geht allerdings ein Stück weit einfacher.
+    `https://example.com/comments/1` hinschreiben
     und `Ctrl-Alt R` eingeben. Nach der Ausführung des obigen
     Kommandos seht ihr die Fussballergebnisse von 2016 für den 8 Spieltag
     der Fussball Bundesliga.
