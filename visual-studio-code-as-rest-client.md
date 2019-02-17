@@ -1,20 +1,20 @@
 # Visual Studio Code als Rest Client verwenden
 
  1) Visual Studio Code installieren.
-    (Visual Studio Code)[https://code.visualstudio.com/download]
+    [Visual Studio Code](https://code.visualstudio.com/download)
  2) Die Erweiterung
-    (Rest-Client)[https://marketplace.visualstudio.com/items?itemName=humao.rest-client] installieren.
+    [Rest-Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) installieren.
  3) Einen bliebigen Workspace Folder anlegen und dort eine Datei
     anlegen, z.B. opendligadb.rest. Anhand der Dateiendung erkennt
-    sich das Plugin für die Datei zuständig und bietet im Editor
-    ein paar Utilities an z.B. 'Send Request'.
+    das Plugin, dass es für diese Datei zuständig ist und bietet im
+    Editor ein paar Utilities an, z.B. das 'Send Request'.
  4) Folgende Zeilen Code per Copy&Paste übernehmen und mit `Ctrl-Alt R`
     ausführen:
     ```
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
     Accept: content-type: application/json
     ```
-    oder, falls eine Response im XML Format gewünscht ist:
+    oder falls eine Response im XML Format gewünscht ist:
     ```
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
     Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
