@@ -2,23 +2,43 @@
 
  1) Visual Studio Code installieren.
     (Visual Studio Code)[https://code.visualstudio.com/download]
-
  2) Die Erweiterung
     (Rest-Client)[https://marketplace.visualstudio.com/items?itemName=humao.rest-client] installieren.
-
  3) Einen bliebigen Workspace Folder anlegen und dort eine Datei
     anlegen, z.B. opendligadb.rest. Anhand der Dateiendung erkennt
     sich das Plugin für die Datei zuständig und bietet im Editor
     ein paar Utilities an z.B. 'Send Request'.
-
  4) Folgende Zeilen Code per Copy&Paste übernehmen und mit `Ctrl-Alt R`
     ausführen:
     ```
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
-    content-type: application/json
+    Accept: content-type: application/json
     ```
-    Es geht auch einfacher. `https://example.com/comments/1` hinschreiben
-    und wieder `Ctrl-Alt R` drücken. Nach den Ausführung des obigen
-    Kommandos seht ihr die Fussballergebnisse von 20176 für den 8 Spieltag
+    oder, falls eine Response im XML Format gewünscht ist:
+    ```
+    POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
+    Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+    Accept-Language: de,en-US;q=0.7,en;q=0.3
+    Accept-Encoding: gzip, deflate, br
+    ```
+ 5) Es geht einfacher. `https://example.com/comments/1` hinschreiben
+    und `Ctrl-Alt R` eingeben. Nach der Ausführung des obigen
+    Kommandos seht ihr die Fussballergebnisse von 2016 für den 8 Spieltag
     der Fussball Bundesliga.
+ 6) Mit `#` wird eine Kommentarzeile eingeleitet und kann als Trennersymbol
+    zwischen den verschiedenen Requests dienen.
+    ```
+    ### Request JSON response
+
+    POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
+    Accept: content-type: application/json
+
+    #### Request XML Response
+
+    POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
+    Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+    Accept-Language: de,en-US;q=0.7,en;q=0.3
+    Accept-Encoding: gzip, deflate, br
+    ```
+
  
