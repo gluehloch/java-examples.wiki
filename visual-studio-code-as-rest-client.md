@@ -20,7 +20,7 @@
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
     Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
     ```
- 5) Es geht allerdings ein Stück weit einfacher.
+ 5) Es geht ein Stück weit einfacher.
     `https://example.com/comments/1` hinschreiben
     und `Ctrl-Alt R` eingeben. Nach der Ausführung des obigen
     Kommandos seht ihr die Fussballergebnisse von 2016 für den 8 Spieltag
