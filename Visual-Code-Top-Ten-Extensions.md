@@ -11,6 +11,8 @@ Hier meine Top-Ten der wichtigsten Extensions für Visual Code:
   [Git History Diff](https://marketplace.visualstudio.com/items?itemName=huizhou.githd)
 * Git Lens bietet Hover-Effekte an, um zu sehen, wer was in welcher Zeile geändert hat.
   [Git Lens Supercharged](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
+* Der Rest-Client war im letzten Post ein Thema.
+  [Rest-Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)
 * TODO....
 
 
