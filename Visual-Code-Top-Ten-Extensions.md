@@ -13,7 +13,16 @@ Hier meine Top-Ten der wichtigsten Extensions für Visual Code:
   [Git Lens Supercharged](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
 * Der Rest-Client war im letzten Post ein Thema.
   [Rest-Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)
-* TODO....
+* Indent Rainbow markiert farblichen Einrückungen. Interessant bei 'klammerlosen' Sprachen
+  wie Python oder CSSS.
+  [Indent Rainbow](https://marketplace.visualstudio.com/items?itemName=oderwat.indent-rainbow)
+* TODO Highlight markiert TODO und FIXME Marker.
+  [TODO Highlight](https://marketplace.visualstudio.com/items?itemName=wayou.vscode-todo-highlight)
+* TODO Tree funktioniert ähnlich die TODO Highlight.
+  [TODO Tree](https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree)
+* Auto Close Tag. Schliessen oder umbenennen von Tags.
+  [Auto Close Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-close-tag)
+
 
 
 Bonus Runde:
