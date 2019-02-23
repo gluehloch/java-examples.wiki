@@ -28,7 +28,7 @@ Hier meine Top-Ten der wichtigsten Extensions für Visual Code:
 9) Jetzt wird es schwierig. Vielleicht ist es eine gute Idee, Visual Code mit Extensions nicht zu
    überfrachten. Ob es eine kritische Anzahl von installierten Extensions gibt?
 10) Ab diesem Punkt schreibe ich selber meine Extensions. Möglicherweise bekomme ich dann ein
-    Gefühl, wie sich Extension im allgemeinen auf die IDE auswirken:
+    Gefühl, wie sich Extensions im allgemeinen auf die IDE auswirken:
     [Visual Code: Your First Extension](https://code.visualstudio.com/api/get-started/your-first-extension)
 
 ## Bonus Runde:
