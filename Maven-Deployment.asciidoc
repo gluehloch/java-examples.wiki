@@ -1,0 +1,26 @@
+Ein schwieriges Thema.
+
+```
+<servers>
+    <server>
+        <id>repository</id>
+        <username>username</username>
+        <privateKey>/var/jenkins_home/.ssh/tdkb/tdkb-gluehloch</privateKey>
+        <configuration>
+	    <strictHostKeyChecking>no</strictHostKeyChecking>
+	    <preferredAuthentications>publickey,password</preferredAuthentications>
+	    <interactive>false</interactive>
+	</configuration>
+    </server>
+    <server>
+        <id>repository-snap</id>
+        <username>username</username>
+        <privateKey>/var/jenkins_home/.ssh/tdkb/tdkb-gluehloch</privateKey>
+        <configuration>
+            <strictHostKeyChecking>no</strictHostKeyChecking>
+	    <preferredAuthentications>publickey,password</preferredAuthentications>
+	    <interactive>false</interactive>
+	 </configuration>
+    </server>
+</servers>
+```
