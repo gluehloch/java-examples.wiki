@@ -10,6 +10,10 @@ In der Abteilung `<privatekey>` habe ich den absoluten Pfad zu den privaten Schl
 Wichtig ist den Schaltet `<strictHostKeyChecking>` auf `no` zu stellen. Das verhindert die lästigen
 Nachfragen, ob der Host Fingerprint vertrauenswürdig ist.
 ```
+Are you sure you want to continue connecting? (yes/no): The authenticity of host 'xxx.xxx.xx' can't be established.
+```
+
+```
 <servers>
     <server>
         <id>repository</id>
