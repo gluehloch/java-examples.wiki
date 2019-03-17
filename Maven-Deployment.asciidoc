@@ -5,6 +5,10 @@ Für das Deployen der Artefakte werde ich einen SSH Schlüssel generieren verwen
 findet sich z.B. https://www.thomas-krenn.com/de/wiki/OpenSSH_Public_Key_Authentifizierung_unter_Ubuntu[hier]
 und https://www.ssh.com/ssh/keygen/[hier].
 
+In den Maven Einstellungen wird ein Abschnitt `<servers>` hinterlegt. Unten findet ihr ein Beispiel.
+In der Abteilung `<privatekey>` habe ich den absoluten Pfad zu den privaten Schlüsseln hinterlegt.
+Wichtig ist den Schaltet `<strictHostKeyChecking>` auf `no` zu stellen. Das verhindert die lästigen
+Nachfragen, ob der Host Fingerprint vertrauenswürdig ist.
 ```
 <servers>
     <server>
