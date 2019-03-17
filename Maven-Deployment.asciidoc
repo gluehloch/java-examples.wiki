@@ -1,7 +1,9 @@
 Ein Thema mit viel Handarbeit. Für die Kommunikation mit dem Host werde ich SSH benutzen. Da das Deployment
 automatisiert erfolgen soll, werde ich das PublicKey Verfahren verwenden.
 
-Für das Deployen der Artefakte werde ich einen SSH Schlüssel generieren verwenden.
+Für das Deployen der Artefakte werde ich einen SSH Schlüssel generieren verwenden. Eine genaue Anleitung
+findet sich z.B. https://www.thomas-krenn.com/de/wiki/OpenSSH_Public_Key_Authentifizierung_unter_Ubuntu[hier]
+und https://www.ssh.com/ssh/keygen/[hier].
 
 ```
 <servers>
