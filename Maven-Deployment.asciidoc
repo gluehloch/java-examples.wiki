@@ -1,4 +1,7 @@
-Ein schwieriges Thema.
+Ein Thema mit viel Handarbeit. Für die Kommunikation mit dem Host werde ich SSH benutzen. Da das Deployment
+automatisiert erfolgen soll, werde ich das PublicKey Verfahren verwenden.
+
+Für das Deployen der Artefakte werde ich einen SSH Schlüssel generieren verwenden.
 
 ```
 <servers>
