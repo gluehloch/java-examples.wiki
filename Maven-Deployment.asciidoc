@@ -28,7 +28,7 @@ Are you sure you want to continue connecting? (yes/no): The authenticity of host
     <server>
         <id>repository-snap</id>
         <username>username</username>
-        <privateKey>/var/jenkins_home/.ssh/tdkb/tdkb-gluehloch</privateKey>
+        <privateKey>/var/jenkins_home/.ssh/my-private-key-file</privateKey>
         <configuration>
             <strictHostKeyChecking>no</strictHostKeyChecking>
 	    <preferredAuthentications>publickey,password</preferredAuthentications>
