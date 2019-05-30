@@ -71,6 +71,4 @@ alias pomcheck='groovy path.to.script/validate-pom.groovy
 ```
 Fertig.
 
-```
-
   
