@@ -47,4 +47,30 @@ if (lastReleaseElement.@date.toString().contains('??-??')) {
 }
 ```
 
+Im letzten Schritt wird `git` aufgerufen und geprüft, ob un-commited changes vorliegen.
+```
+def sout = new StringBuilder()
+def serr = new StringBuilder()
+def proc = 'git status'.execute()
+proc.consumeProcessOutput(sout, serr)
+proc.waitForOrKill(1000)
+println ""
+println "Git repository:"
+if (sout.toString().contains('git add')) {
+    enableWarning = true
+    yellow()
+    println "    Uncommited changes! Check with git status."
+} else {
+    ok()
+}
+```
 
+Ist das nicht der Fall, dann ist alles in Ordnung. Das Skript lässt sich natürlich wunderbar mit weiteren Funktionen erweitern. Wie oben bereits im Link angegeben, liegt das Skript in einem GIT Repository auf GitHub. In meiner Arbeitsumgebung habe ich das Projekt reingeclont. Im Anschluss passe ich die `.bashrc` an und lege einen `alias` auf das Skript. Z.B.:
+```
+alias pomcheck='groovy path.to.script/validate-pom.groovy
+```
+Fertig.
+
+```
+
+  
