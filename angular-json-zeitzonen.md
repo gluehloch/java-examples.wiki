@@ -6,6 +6,26 @@ Spielarten:
 * Als vorformatierter String. Dann eröffnet sich die Frage, welches
   Format soll angewendet. Soll gleich das Ausgabeformat verwendet
   werden? Oder eher Javascript freundlich?
+* Als Unix Timestamp in Millisekunden.
+
+
+Das Beispiel Projekt findet sich auf Github: [Springboot Demo](https://github.com/gluehloch/springboot-demo)
+
+```
+public class DateTimeJson {
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy HH:mm", locale = "de_DE", timezone = "Europe/Berlin")
+    private Date dateTimeBerlin;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy HH:mm", locale = "de_DE", timezone = "UTC")
+    private Date dateTimeUtc;
+
+    private DateTime jodaDateTime;
+    
+    private Date dateTimeMillies;
+
+    // getter and setters...
+}
+```
 
 ```
 {{tippModel.round.dateTime | date: 'dd.MM.yyyy HH:mm': '+0000'}}
