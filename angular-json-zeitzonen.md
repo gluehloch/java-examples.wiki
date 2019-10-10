@@ -12,11 +12,9 @@ Spielarten:
 Das Beispiel Projekt findet sich auf Github: [Springboot Demo](https://github.com/gluehloch/springboot-demo). Die Anwendung mit `git clonegit@github.com:gluehloch/springboot-demo.git`
 und `mvn clean package` bauen. Im Anschluss
 das gepackte Jar mit `java -jar ./target/restdemo-1.0.jar` starten. Unter der
-Adresse `http://localhost:8080/demo/ping` findet sich die Response mit verschiedenen
-Datumsformaten. Mit der Annotation `@JsonFormat` wird der Serialisierungsprozess gesteuert.
-Fehlt die Annotation, versucht der Serialisierer [Jackson](https://github.com/FasterXML/jackson)
-eine Dekonstruktion. Im Falle von `java.util.Date` werden die Millisekunden (Unix-Timestamp)
-zurück geliefert.
+Adresse `http://localhost:8080/demo/ping` findet sich die Response mit den verschiedenen
+Datumsformaten wieder. Die Anwendung verwendet Spring-Boot bzw. das eingebaute Jackson für die 
+Serialisierung/Deserialisierung von Objekten.
 
 ### RestController:
 ```
@@ -34,6 +32,17 @@ public class DateTimeController {
 }
 ```
 
+Mit der Annotation `@JsonFormat` wird der Serialisierungsprozess gesteuert.
+Out-of-the-box funktioniert die Annotation nur mit den Java Datentyp `java.util.Date`
+und `java.time.LocalDate` bzw. `java.time.LocalDateTime`. Für den Joda `org.joda.time.DateTime`
+Datentyp gibt es auf [GitHub](https://github.com/FasterXML/jackson-datatype-joda) eine
+Extension für Jackson.
+
+Fehlt die Annotation, versucht der Serialisierer [Jackson](https://github.com/FasterXML/jackson)
+eine Dekonstruktion. Im Falle von `java.util.Date` werden die Millisekunden (Unix-Timestamp)
+zurück geliefert. Das [Joda](https://www.joda.org/joda-time/quickstart.html) DateTime Objekt
+erfährt bei der Serialisierung eine detailreiche Auflösung.
+
 ### JSON Objekt
 ```
 public class DateTimeJson {
@@ -41,11 +50,19 @@ public class DateTimeJson {
     private Date dateTimeBerlin;
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy HH:mm", locale = "de_DE", timezone = "UTC")
-    private Date dateTimeUtc;
+    private Date dateTimeUTC;
 
     private DateTime jodaDateTime;
     
     private Date dateTimeMillies;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy HH:mm", locale = "de_DE", timezone = "UTC")
+    private LocalDateTime localDateTimeUTC;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy HH:mm", locale = "de_DE", timezone = "Europe/Berlin")
+    private LocalDateTime localDateTimeBerlin;
+
+    private LocalDateTime localDateTime;
 
     // getter and setters...
 }
