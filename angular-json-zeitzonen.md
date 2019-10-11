@@ -20,8 +20,12 @@ eine Response mit verschiedenen Datumsformaten wieder.
 Die Anwendung verwendet Spring-Boot bzw. das eingebaute Jackson für die 
 Serialisierung/Deserialisierung von Objekten.
 
+Die nächsten Abschnitte gliedern sich in einen Server und einen Client Teil.
+
+### Server
+
+#### RestController:
 Hier ein Auszug aus dem Spring-Boot RestController:
-### RestController:
 ```
 @RestController
 @RequestMapping("/demo")
@@ -47,7 +51,8 @@ Extension für Jackson.
 
 Fehlt die Annotation, versucht der Serialisierer [Jackson](https://github.com/FasterXML/jackson)
 eine Objekt-Dekonstruktion per Reflection. Im Falle von `java.util.Date` werden
-die Millisekunden (Unix-Timestamp) zurückgeliefert.
+die Millisekunden (Unix-Timestamp) zurückgeliefert. In der Spring-Boot Anwendung
+wird `dateTimeMillies` formatiert ausgegeben trotz fehlender `@JsonFormat` Angabe.
 Das [Joda](https://www.joda.org/joda-time/quickstart.html) DateTime Objekt
 erfährt bei der Serialisierung eine detailreiche Dekonstruktion.
 Als Beispiel für Zeitzonen habe ich einmal 'Europe/Berlin' und 'UTC' gewählt.
@@ -59,7 +64,7 @@ also nicht ganz korrekt.
 Das Datumsangaben ohne Zeitzonen keine gute Idee sind, ist auch der Grund
 warum `java.util.Date` durch `java.time.LocalDateTime` ersetzt werden sollte.
 
-### JSON Objekt
+#### JSON Objekt
 ```
 public class DateTimeJson {
     @JsonFormat(
@@ -165,6 +170,9 @@ Transfer-Encoding: chunked
     "localDateTimeUTC": "11.10.2019 14:51"
 }
 ```
+Mit curl würde das natürlich auch funktionieren.
+
+### Client 
 
 ```
 {{tippModel.round.dateTime | date: 'dd.MM.yyyy HH:mm': '+0000'}}
@@ -172,6 +180,9 @@ Transfer-Encoding: chunked
 
 
 Referenzen:
+* [Baeldung Spring Boot JSON Dates](https://www.baeldung.com/spring-boot-formatting-json-dates)
+* Internationaler Standard [ISO 8601](https://de.wikipedia.org/wiki/ISO_8601) für Datumsformate und
+  Zeitangaben.
 * [Unix Zeitstempel](https://www.confirado.de/tools/timestamp-umrechner.html) Also die Zeit in Millisekunden
 seit dem 01.01.1970. Das funktioniert bis zum 19.01.2038. Also bereits in weniger als 20 Jahren
 werden wir einige Probleme bekommen.
