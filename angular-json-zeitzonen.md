@@ -1,20 +1,30 @@
-## Angular, JSON und das Zeitzonenproblem
+## Angular, Java, Spring-Bootstrap, JSON
 
-Eine immer wieder kehrende Frage innerhalb einer (Java) REST-Anwendung.
-Wie übergebe ich Datum und Zeitstempel an das Frontend? Es gibt folgende
-Spielarten:
+Eine beliebte Frage innerhalb einer (Java) REST-Anwendung.
+Wie übergebe ich Datum und Zeitstempel an das Frontend?
+* Brauche ich Zeitzonen?
 * Als vorformatierten String. Dann eröffnet sich die Frage, welches
   Format soll verwendet werden? Soll gleich das Ausgabeformat verwendet
-  werden? Oder eher Javascript freundlich, so dass gleich ein Javascript Date
-  angelegt erstellt werden kann?
+  werden, wie es der Anwender sieht? Oder eher Javascript freundlich, so dass gleich ein Javascript Date
+  erstellt werden kann?
 * Als Unix Timestamp in Millisekunden.
-* Brauche ich Zeitzonen?
 
 Für diese Fragen habe ich mir ein Beispielprojekt auf Github angelegt. Zu finden
 unter [Springboot Demo](https://github.com/gluehloch/springboot-demo).
-Die Anwendung mit `git clonegit@github.com:gluehloch/springboot-demo.git`
-und `mvn clean package` bauen. Im Anschluss
-das gepackte Jar mit `java -jar ./target/restdemo-1.0.jar` starten.
+Die Anwendung mit
+```
+git clone git@github.com:gluehloch/springboot-demo.git
+```
+und
+```
+mvn clean package
+```
+bauen. Im Anschluss
+das gepackte Jar mit
+```
+java -jar ./target/restdemo-1.0.jar
+```
+starten.
 Unter der Adresse `http://localhost:8080/demo/ping` findet sich
 eine Response mit verschiedenen Datumsformaten wieder.
 Die Anwendung verwendet Spring-Boot bzw. das eingebaute Jackson für die 
