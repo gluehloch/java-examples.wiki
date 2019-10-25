@@ -1,9 +1,9 @@
 ## Angular, Java, Spring-Bootstrap, JSON
 
 Eine beliebte Frage innerhalb einer (Java) REST-Anwendung.
-Wie übergebe ich Datum und Zeitstempel an das Frontend?
+Wie übergebe ich Datum/Uhrzeit oder einen Zeitstempel an das Frontend?
 * Brauche ich Zeitzonen?
-* Als vorformatierten String. Dann eröffnet sich die Frage, welches
+* Als vorformatierten String? Dann eröffnet sich die Frage, welches
   Format soll verwendet werden? Soll gleich das Ausgabeformat verwendet
   werden, wie es der Anwender sieht? Oder eher Javascript freundlich, so dass gleich ein Javascript Date
   erstellt werden kann?
@@ -27,8 +27,21 @@ java -jar ./target/restdemo-1.0.jar
 starten.
 Unter der Adresse `http://localhost:8080/demo/ping` findet sich
 eine Response mit verschiedenen Datumsformaten wieder.
+
 Die Anwendung verwendet Spring-Boot bzw. das eingebaute Jackson für die 
-Serialisierung/Deserialisierung von Objekten.
+Serialisierung/Deserialisierung von Objekten. Über die `application.properties`
+kann das allgemeine Verhalten von Jackson eingestellt werden. Der folgende
+Schalter ist dafür z.B. zuständig:
+```
+spring.jackson.serialization.write_dates_as_timestamps = false
+spring.jackson.date-format=yyyy-MM-dd HH:mm:ss
+spring.jackson.time-zone=Europe/Berlin
+```
+In der Anwendung habe ich mich für obige Einstellung entschieden.
+Für `java.util.Date` erhält man damit die folgende Ausgabe  
+Z.B. `2019-10-17 18:49:10`
+
+Stellt man den Schalter auf true, erhält man eine Ausgabe der UTC Zeit in Millisekunden.
 
 Die nächsten Abschnitte gliedern sich in einen Server und einen Client Teil.
 
@@ -65,7 +78,7 @@ die Millisekunden (Unix-Timestamp) zurückgeliefert. In der Spring-Boot Anwendun
 wird `dateTimeMillies` formatiert ausgegeben trotz fehlender `@JsonFormat` Angabe.
 Das [Joda](https://www.joda.org/joda-time/quickstart.html) DateTime Objekt
 erfährt bei der Serialisierung eine detailreiche Dekonstruktion.
-Als Beispiel für Zeitzonen habe ich einmal 'Europe/Berlin' und 'UTC' gewählt.
+*TODO* *Zeitzonen* Als Beispiel für Zeitzonen habe ich einmal 'Europe/Berlin' und 'UTC' gewählt.
 "UTC" ist die sogenannte Weltzeit (Coordinated Universal Time). Diese definiert
 keine Zeitzonen und gilt einheitlich auf der ganzen Welt. 'UTC' ist im strengen
 Sinne keine Zeitzone. Die Parameterbezeichnung 'timezone' für den Typ 'UTC' ist
@@ -76,6 +89,8 @@ warum `java.util.Date` durch `java.time.LocalDateTime` ersetzt werden sollte.
 
 #### JSON Objekt
 ```
+TODO Aktualisieren mit dem aktuellen Code.
+
 public class DateTimeJson {
     @JsonFormat(
         shape = JsonFormat.Shape.STRING,
@@ -122,6 +137,8 @@ Kommandozeilenaufruf
 der Response:
 
 ```
+TODO Aktualisieren mit dem aktuellen Code.
+
 HTTP/1.1 200
 Content-Type: application/json;charset=UTF-8
 Date: Fri, 11 Oct 2019 14:51:00 GMT
