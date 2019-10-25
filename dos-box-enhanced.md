@@ -4,6 +4,40 @@ Microsoft bietet ein neues Terminal an. Zur Zeit in der Betaphase:
 [Windows Terminal Preview](https://www.microsoft.com/es-do/p/windows-terminal-preview/9n0dx20hk701?cid=storebadge&ocid=badge&rtc=1&WT.mc_id=-blog-scottha&activetab=pivot:overviewtab)
 
 
+## Oh-My-Posh
+Inspiriert von der oh-my-zsh gibt es eine Variante für die Powershell.
+Die letzte Version war die 2.0.311
+[oh-my-posh](https://www.powershellgallery.com/packages/oh-my-posh/2.0.311).
+Es lohnt sich, nach einer aktuelleren Version zu schauen.
+
+oh-my-post wird zusammen mit post-git installiert. Hier gibt es eine
+dirkte Abhängigkeit. Das würde oh-my-posh bemängeln. Bevor die Installation
+gestartet werden kann, müssen vermutlich die Sicherheitseinstellungen
+der Powershell geändert werden. Dazu öffnet man als Administrator die
+Powershell und setzt den folgenden Befehl ab:
+
+```
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+Danach wechselt man wieder in die 'normale' Shell und kann die folgenden
+Befehle ausführen:
+```
+Install-Module posh-git -Scope CurrentUser
+Install-Module oh-my-posh -Scope CurrentUser
+```
+
+Im Anschluss kann das 'Theme' gesetzt werden
+```
+Set-Theme Agnoster
+```
+Und falls ihr in ein GIT Verzeichnis wechselt, wird euch auffallen,
+dass einige GIT-Informationen farblich dargstellt werden. Falls
+ihr nicht den passenden Zeichensatz habt, werden einige Zeichen
+falsch dargestellt, so wie bei mir. Im Anschluss installiert man
+sich den passenden Zeichensatz ergänzt um die sogenannten 'Powerline'
+Symbole.
+
+
 ## Install Powerline Fonts#
 Clone the powerline repository from GitHub.
 
