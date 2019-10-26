@@ -1,16 +1,20 @@
-# DOS-Box Next Generation
+# DOS-Box: Next Generation
 
 Microsoft bietet ein neues Terminal an. Zur Zeit in der Betaphase:
 [Windows Terminal Preview](https://www.microsoft.com/es-do/p/windows-terminal-preview/9n0dx20hk701?cid=storebadge&ocid=badge&rtc=1&WT.mc_id=-blog-scottha&activetab=pivot:overviewtab)
 
 
 ## Oh-My-Posh
-Inspiriert von der oh-my-zsh gibt es eine Variante für die Powershell.
+Inspiriert von der oh-my-zsh Shell-Erweiterung, gibt es eine Variante
+für die Powershell. [oh-my-posh](https://github.com/JanDeDobbeleer/oh-my-posh)
+bzw. [oh-my-git](https://github.com/arialdomartini/oh-my-git).
+
 Die letzte Version war die 2.0.311
 [oh-my-posh](https://www.powershellgallery.com/packages/oh-my-posh/2.0.311).
 Es lohnt sich, nach einer aktuelleren Version zu schauen.
 
-oh-my-post wird zusammen mit post-git installiert. Hier gibt es eine
+[oh-my-posh](https://github.com/JanDeDobbeleer/oh-my-posh)
+wird zusammen mit post-git installiert. Hier gibt es eine
 dirkte Abhängigkeit. Das würde oh-my-posh bemängeln. Bevor die Installation
 gestartet werden kann, müssen vermutlich die Sicherheitseinstellungen
 der Powershell geändert werden. Dazu öffnet man als Administrator die
@@ -30,6 +34,8 @@ Im Anschluss kann das 'Theme' gesetzt werden
 ```
 Set-Theme Agnoster
 ```
+Das ist mein Favorit.
+
 Und falls ihr in ein GIT Verzeichnis wechselt, wird euch auffallen,
 dass einige GIT-Informationen farblich dargstellt werden. Falls
 ihr nicht den passenden Zeichensatz habt, werden einige Zeichen
