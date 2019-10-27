@@ -24,7 +24,7 @@ für die 'bash' Shell unter Verwendung von cygwin. Aber ich komme vom Thema ab.
 Das neue Angebot an die Windows Entwickler heißt Windows-Terminal.
 Die Applikation befindet sich in der Betaphase. Funktioniert allerdings
 zuverlässig:
-[Windows Terminal Preview](https://www.microsoft.com/es-do/p/windows-terminal-preview/9n0dx20hk701?cid=storebadge&ocid=badge&rtc=1&WT.mc_id=-blog-scottha&activetab=pivot:overviewtab).  
+[Windows Terminal Preview](https://www.microsoft.com/de-de/p/windows-terminal-preview/9n0dx20hk701?cid=storebadge&ocid=badge&rtc=1&activetab=pivot:overviewtab).  
 
 ## oh-my-zsh
 Die heißeste Killer-Shell unter Linux ist momentan `oh-my-zsh`. Auch
@@ -78,20 +78,29 @@ installiert man sich den passenden Zeichensatz, ergänzt um die sogenannten
 'Powerline' Symbole.
 
 ## Powerline Fonts
-Clone the powerline repository from GitHub.
-
+Auf GitHub findet sich ein `Powerline` Repo. Das lokal auf die Platte
+clonen:
+```
 git clone https://github.com/powerline/fonts.git
-afterward, do the following:
-
+```
+und im Anschluss
+```
 cd fonts
 .\install.ps1
-Wait for all the fonts to be installed.
-
-From this point onward, you can switch to Cmder and do the rest from there.
+```
+starten und warten, bis alle Zeichensätze installiert sind. Oder man pickt
+sich nur die geneigten Zeichensätze heraus und installiert diese.
 
 ## Zeichensatz einstellen
-
+In der Powershell mit rechts klick auf die Titelzeile, Eigenschaften auswählen
+und dann auf den Reiter 'Schriftart' wechseln. Dort z.B. den Zeichensatz
+```
 "Noto Mono For Powerline"
+```
+auswählen. Im Windows Terminal geht man ebenfalls in die Titelzeile und klickt auf
+das Symbol rechts von '+'. Dort 'Settings' auswählen und notepad öffnet sich.
+Dort den Abschnitt 'fontFace' aus dem Beispiel kopieren und an gleicher Stelle
+einfügen.
 ```
 // To view the default settings, hold "alt" while clicking on the "Settings" button.
 // For documentation on these settings, see: https://aka.ms/terminal-documentation
@@ -135,20 +144,17 @@ From this point onward, you can switch to Cmder and do the rest from there.
     "keybindings": []
 }
 ```
-
-Oh-my-posh
-https://github.com/JanDeDobbeleer/oh-my-posh?WT.mc_id=-blog-scottha#themes
-
-Nerd-Fonts
-https://github.com/ryanoasis/nerd-fonts#option-3-install-script
+Fertig. 
 
 
 Super Charging powershell
 https://taraksharma.com/supercharging-powershell-with-hyper-oh-my-posh-posh-git/
 
+* [Oh-my-posh Themes](https://github.com/JanDeDobbeleer/oh-my-posh#themes)
 * [Hyper.is](https://hyper.is/)
 * [ConEmu](https://conemu.github.io/)
-* Windows Terminal aus dem Windows App Store (Preview)
+* Windows Terminal aus dem Windows App Store [Preview](https://www.microsoft.com/de-de/p/windows-terminal-preview/9n0dx20hk701?cid=storebadge&ocid=badge&rtc=1&activetab=pivot:overviewtab)
 * [Moderne Kommandozeilen Werkzeuge](https://www.youtube.com/watch?v=8d8-PpcLc24)
 * [fishshell.com](https://fishshell.com/)
-* 
+* [Nerd-Fonts](https://github.com/ryanoasis/nerd-fonts#option-3-install-script)
+* [Scott Hanselman/Pretty Prompt](https://www.hanselman.com/blog/HowToMakeAPrettyPromptInWindowsTerminalWithPowerlineNerdFontsCascadiaCodeWSLAndOhmyposh.aspx)
