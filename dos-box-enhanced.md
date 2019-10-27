@@ -39,41 +39,45 @@ Inspiriert von der `oh-my-zsh` Shell-Erweiterung, gibt es eine Variante
 für die Powershell. [oh-my-posh](https://github.com/JanDeDobbeleer/oh-my-posh)
 bzw. [oh-my-git](https://github.com/arialdomartini/oh-my-git).
 
-Die letzte Version war die 2.0.311
-[oh-my-posh](https://www.powershellgallery.com/packages/oh-my-posh/2.0.311).
-Es lohnt sich, nach einer aktuelleren Version zu schauen.
-
-[oh-my-posh](https://github.com/JanDeDobbeleer/oh-my-posh)
-wird zusammen mit post-git installiert. Hier gibt es eine
-dirkte Abhängigkeit. Das würde oh-my-posh bemängeln. Bevor die Installation
-gestartet werden kann, müssen vermutlich die Sicherheitseinstellungen
-der Powershell geändert werden. Dazu öffnet man als Administrator die
-Powershell und setzt den folgenden Befehl ab:
-
+`oh-my-posh` wird zusammen mit `posh-git` installiert. Hier gibt es eine
+direkte Abhängigkeit. Bevor die Installation gestartet werden kann, muss
+vermutlich eine Sicherheitseinstellung der Powershell geändert werden.
+Dazu öffnet man als Administrator die Powershell und setzt den folgenden Befehl ab:
 ```
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
-Danach wechselt man wieder in die 'normale' Shell und kann die folgenden
-Befehle ausführen:
+Danach wechselt man wieder in die 'normale' Powershell (ohne Admin-Rechte) und
+kann die folgenden Befehle ausführen:
 ```
 Install-Module posh-git -Scope CurrentUser
 Install-Module oh-my-posh -Scope CurrentUser
 ```
-
-Im Anschluss kann das 'Theme' gesetzt werden
+Im Anschluss wird das 'Theme' gesetzt:
 ```
 Set-Theme Agnoster
 ```
-Das ist mein Favorit.
+Das ist mein Favorit. Weitere Themes finden sich auf der Projektseite
+von [oh-my-posh/themes](https://github.com/JanDeDobbeleer/oh-my-posh#themes).
 
+Damit `oh-my-posh` bei jedem öffnen der Powershell gestartet wird, muss
+die Konfiguration angepasst werden.
+```
+notepad $PROFILE
+``` 
+und dort die Zeilen
+```
+Import-Module posh-git
+Import-Module oh-my-posh
+Set-Theme Agnoster
+```
 Und falls ihr in ein GIT Verzeichnis wechselt, wird euch auffallen,
-dass einige GIT-Informationen farblich dargstellt werden. Falls
-ihr nicht den passenden Zeichensatz habt, werden einige Zeichen
-falsch dargestellt, so wie bei mir. Im Anschluss installiert man
-sich den passenden Zeichensatz ergänzt um die sogenannten 'Powerline'
-Symbole.
+dass einige GIT-Repo Informationen farblich dargstellt werden. Falls
+ihr nicht den passenden Zeichensatz installiert und ausgewählt habt,
+werden einige Zeichen falsch dargestellt, so wie bei mir. Im Anschluss
+installiert man sich den passenden Zeichensatz, ergänzt um die sogenannten
+'Powerline' Symbole.
 
-## Install Powerline Fonts#
+## Powerline Fonts
 Clone the powerline repository from GitHub.
 
 git clone https://github.com/powerline/fonts.git
@@ -85,9 +89,9 @@ Wait for all the fonts to be installed.
 
 From this point onward, you can switch to Cmder and do the rest from there.
 
-## Den Zeichensazt einstellen
+## Zeichensatz einstellen
 
-"Noto Mono For Powerline
+"Noto Mono For Powerline"
 ```
 // To view the default settings, hold "alt" while clicking on the "Settings" button.
 // For documentation on these settings, see: https://aka.ms/terminal-documentation
@@ -145,3 +149,6 @@ https://taraksharma.com/supercharging-powershell-with-hyper-oh-my-posh-posh-git/
 * [Hyper.is](https://hyper.is/)
 * [ConEmu](https://conemu.github.io/)
 * Windows Terminal aus dem Windows App Store (Preview)
+* [Moderne Kommandozeilen Werkzeuge](https://www.youtube.com/watch?v=8d8-PpcLc24)
+* [fishshell.com](https://fishshell.com/)
+* 
