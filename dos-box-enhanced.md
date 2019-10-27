@@ -30,19 +30,19 @@ zuverlässig:
 Die heißeste Killer-Shell unter Linux ist momentan `oh-my-zsh`. Auch
 unter cygwin verfügbar.
 [oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh)
-bietet neben den visuellen Eindrücken, interessante
-Erweiterungen bei, die aus meiner Sicht, vor allem den Umgang mit GIT
+bietet neben den visuellen Eindrücken interessante
+Erweiterungen, die aus meiner Sicht, vor allem den Umgang mit GIT
 betreffen.
 
 ## oh-my-posh / posh-git
 Inspiriert von der `oh-my-zsh` Shell-Erweiterung, gibt es eine Variante
 für die Powershell. [oh-my-posh](https://github.com/JanDeDobbeleer/oh-my-posh)
-bzw. [oh-my-git](https://github.com/arialdomartini/oh-my-git).
+bzw. [posh-git](https://github.com/dahlbyk/posh-git).
 
-`oh-my-posh` wird zusammen mit `posh-git` installiert. Hier gibt es eine
-direkte Abhängigkeit. Bevor die Installation gestartet werden kann, muss
-vermutlich eine Sicherheitseinstellung der Powershell geändert werden.
-Dazu öffnet man als Administrator die Powershell und setzt den folgenden Befehl ab:
+`oh-my-posh` wird zusammen mit `posh-git` installiert. Bevor die Installation
+gestartet werden kann, muss vermutlich eine Sicherheitseinstellung der Powershell
+geändert werden. Dazu öffnet man als Administrator die Powershell und setzt den
+folgenden Befehl ab:
 ```
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
@@ -70,6 +70,7 @@ Import-Module posh-git
 Import-Module oh-my-posh
 Set-Theme Agnoster
 ```
+eintragen.
 Und falls ihr in ein GIT Verzeichnis wechselt, wird euch auffallen,
 dass einige GIT-Repo Informationen farblich dargstellt werden. Falls
 ihr nicht den passenden Zeichensatz installiert und ausgewählt habt,
@@ -146,10 +147,7 @@ einfügen.
 ```
 Fertig. 
 
-
-Super Charging powershell
-https://taraksharma.com/supercharging-powershell-with-hyper-oh-my-posh-posh-git/
-
+## Links und Referenzen
 * [Oh-my-posh Themes](https://github.com/JanDeDobbeleer/oh-my-posh#themes)
 * [Hyper.is](https://hyper.is/)
 * [ConEmu](https://conemu.github.io/)
@@ -158,3 +156,4 @@ https://taraksharma.com/supercharging-powershell-with-hyper-oh-my-posh-posh-git/
 * [fishshell.com](https://fishshell.com/)
 * [Nerd-Fonts](https://github.com/ryanoasis/nerd-fonts#option-3-install-script)
 * [Scott Hanselman/Pretty Prompt](https://www.hanselman.com/blog/HowToMakeAPrettyPromptInWindowsTerminalWithPowerlineNerdFontsCascadiaCodeWSLAndOhmyposh.aspx)
+* [Super Charging powershell](https://taraksharma.com/supercharging-powershell-with-hyper-oh-my-posh-posh-git/)
