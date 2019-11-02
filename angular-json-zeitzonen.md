@@ -1,4 +1,4 @@
-## Angular, Java, Spring-Bootstrap, JSON
+## Java, Date, Rest und Javascript
 
 Eine beliebte Frage innerhalb einer (Java) REST-Anwendung.
 Wie übergebe ich Datum/Uhrzeit oder einen Zeitstempel an das Frontend?
