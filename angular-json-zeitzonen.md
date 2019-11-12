@@ -49,7 +49,7 @@ Die nächsten Abschnitte gliedern sich in einen Server und einen Client Teil.
 
 #### RestController:
 Hier ein Auszug aus dem Spring-Boot RestController:
-```
+```Java
 @RestController
 @RequestMapping("/demo")
 public class DateTimeController {
@@ -88,7 +88,7 @@ Das Datumsangaben ohne Zeitzonen keine gute Idee sind, ist auch der Grund
 warum `java.util.Date` durch `java.time.LocalDateTime` ersetzt werden sollte.
 
 #### JSON Objekt
-```
+```Java
 TODO Aktualisieren mit dem aktuellen Code.
 
 public class DateTimeJson {
@@ -136,7 +136,7 @@ Kommandozeilenaufruf
 `http http://localhost:8080/demo/ping` erhält man eine nett formatierte Ausgabe
 der Response:
 
-```
+```JSON
 TODO Aktualisieren mit dem aktuellen Code.
 
 HTTP/1.1 200
