@@ -1,5 +1,6 @@
 ## Java, Date, Rest und Javascript
 
+.... TODO Überarbeiten ....
 Eine beliebte Frage innerhalb einer (Java) REST-Anwendung.
 Wie übergebe ich Datum/Uhrzeit oder einen Zeitstempel an das Frontend?
 Die Sache ist zu einfach. Man kann nichts falsch machen. Eventuell
@@ -10,7 +11,7 @@ die eingestellte Zeitzone könnte für Irritationen sorgen.
   werden, wie es der Anwender sieht? Oder eher Javascript freundlich,
   so dass gleich ein Javascript Date erstellt werden kann?
 * Als Unix Timestamp in Millisekunden?
-* 
+*
 
 Für diese Fragen habe ich mir ein Beispielprojekt auf Github angelegt. Zu finden
 unter [Springboot Demo](https://github.com/gluehloch/springboot-demo).
@@ -31,7 +32,7 @@ starten.
 Unter der Adresse `http://localhost:8080/demo/ping` findet sich
 eine Response mit verschiedenen Datumsformaten wieder.
 
-Die Anwendung verwendet Spring-Boot bzw. das eingebaute Jackson für die 
+Die Anwendung verwendet Spring-Boot bzw. das eingebaute Jackson für die
 Serialisierung/Deserialisierung von Objekten. Über die `application.properties`
 kann das allgemeine Verhalten von Jackson eingestellt werden. Der folgende
 Schalter ist dafür z.B. zuständig:
@@ -109,7 +110,7 @@ public class DateTimeJson {
     private Date dateTimeUTC;
 
     private DateTime jodaDateTime;
-    
+
     private Date dateTimeMillies;
 
     @JsonFormat(
@@ -202,7 +203,7 @@ Transfer-Encoding: chunked
 ```
 Mit curl würde das natürlich auch funktionieren.
 
-### Client 
+### Client
 
 ```
 {{tippModel.round.dateTime | date: 'dd.MM.yyyy HH:mm': '+0000'}}
