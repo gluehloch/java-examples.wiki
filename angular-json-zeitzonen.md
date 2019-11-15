@@ -93,9 +93,10 @@ warum `java.util.Date` durch `java.time.LocalDateTime` ersetzt werden sollte.
 
 #### JSON Objekt
 ```Java
-TODO Aktualisieren mit dem aktuellen Code.
+public class PingDateTime {
 
-public class DateTimeJson {
+    // -- java.util.Date
+
     @JsonFormat(
         shape = JsonFormat.Shape.STRING,
         pattern = "dd.MM.yyyy HH:mm",
@@ -106,17 +107,28 @@ public class DateTimeJson {
     @JsonFormat(
         shape = JsonFormat.Shape.STRING,
         pattern = "dd.MM.yyyy HH:mm",
-        locale = "de_DE", timezone = "UTC")
+        locale = "de_DE",
+        timezone = "UTC")
     private Date dateTimeUTC;
 
-    private DateTime jodaDateTime;
-
-    private Date dateTimeMillies;
+    private Date dateTimeWithoutFormatDefinition;
+ 
+    // -- Joda DateTime
 
     @JsonFormat(
         shape = JsonFormat.Shape.STRING,
         pattern = "dd.MM.yyyy HH:mm",
-        locale = "de_DE", timezone = "UTC")
+        locale = "de_DE",
+        timezone = "Europe/Berlin")
+    private DateTime jodaDateTimeBerlin;
+
+    // -- java.time.LocalDateTime
+
+    @JsonFormat(
+        shape = JsonFormat.Shape.STRING,
+        pattern = "dd.MM.yyyy HH:mm",
+        locale = "de_DE",
+        timezone = "UTC")
     private LocalDateTime localDateTimeUTC;
 
     @JsonFormat(
@@ -126,9 +138,22 @@ public class DateTimeJson {
         timezone = "Europe/Berlin")
     private LocalDateTime localDateTimeBerlin;
 
-    private LocalDateTime localDateTime;
+    // getter and setter ...
 
-    // getter and setters...
+    /**
+     * Initialisierung.
+     */
+    public void setDateTime(Date dateTime) {
+        this.dateTimeUTC = dateTime;
+        this.dateTimeBerlin = dateTime;
+        this.dateTimeWithoutFormatDefinition = dateTime;
+        this.localDateTimeUTC =
+            dateTime.toInstant().atZone(ZoneId.of("UTC")).toLocalDateTime();
+        this.localDateTimeBerlin =
+            dateTime.toInstant().atZone(ZoneId.of("Europe/Berlin")).toLocalDateTime();
+        this.jodaDateTimeBerlin = DateTime.now();
+    }
+
 }
 ```
 
@@ -141,64 +166,19 @@ Kommandozeilenaufruf
 der Response:
 
 ```JSON
-TODO Aktualisieren mit dem aktuellen Code.
-
-HTTP/1.1 200
+HTTP/1.1 200 
 Content-Type: application/json;charset=UTF-8
-Date: Fri, 11 Oct 2019 14:51:00 GMT
 Transfer-Encoding: chunked
+Date: Fri, 15 Nov 2019 18:26:13 GMT
+Connection: close
 
 {
-    "dateTimeBerlin": "11.10.2019 16:51",
-    "dateTimeMillies": "2019-10-11T14:51:00.072+0000",
-    "dateTimeUTC": "11.10.2019 14:51",
-    "jodaDateTime": {
-        "afterNow": false,
-        "beforeNow": true,
-        "centuryOfEra": 20,
-        "chronology": {
-            "zone": {
-                "fixed": false,
-                "id": "Europe/Berlin",
-                "uncachedZone": {
-                    "cachable": true,
-                    "fixed": false,
-                    "id": "Europe/Berlin"
-                }
-            }
-        },
-        "dayOfMonth": 11,
-        "dayOfWeek": 5,
-        "dayOfYear": 284,
-        "equalNow": false,
-        "era": 1,
-        "hourOfDay": 16,
-        "millis": 1570805460072,
-        "millisOfDay": 60660072,
-        "millisOfSecond": 72,
-        "minuteOfDay": 1011,
-        "minuteOfHour": 51,
-        "monthOfYear": 10,
-        "secondOfDay": 60660,
-        "secondOfMinute": 0,
-        "weekOfWeekyear": 41,
-        "weekyear": 2019,
-        "year": 2019,
-        "yearOfCentury": 19,
-        "yearOfEra": 2019,
-        "zone": {
-            "fixed": false,
-            "id": "Europe/Berlin",
-            "uncachedZone": {
-                "cachable": true,
-                "fixed": false,
-                "id": "Europe/Berlin"
-            }
-        }
-    },
-    "localDateTime": "2019-10-11T14:51:00.072",
-    "localDateTimeBerlin": "11.10.2019 16:51",
-    "localDateTimeUTC": "11.10.2019 14:51"
+  "dateTimeBerlin": "15.11.2019 19:26",
+  "dateTimeUTC": "15.11.2019 18:26",
+  "dateTimeWithoutFormatDefinition": 1573842373004,
+  "jodaDateTimeBerlin": "15.11.2019 19:26",
+  "localDateTimeUTC": "15.11.2019 18:26",
+  "localDateTimeBerlin": "15.11.2019 19:26"
 }
 ```
 Mit curl würde das natürlich auch funktionieren.
