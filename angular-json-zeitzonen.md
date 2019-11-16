@@ -188,7 +188,48 @@ Connection: close
 Mit curl würde das natürlich auch funktionieren.
 
 ### Client
+Als Konsumenten für den REST Service habe ich eine kleine Javascript
+'Anwendung' gebaut, die diesen Servie anzapft und die aktuelle Uhrzeit
+darstellt.
 
+Der Client besteht aus zwei Dateien: `index.html` und `DateTimeController.js`.
+In der HTML Seite ist vor allem das Element `<date-time></date-time>` spannend.
+Das ist der Aufhänger für die WebComponent, die in der JS Datei definiert wird.
+Kurze Anmerkung: Im Internet Explorer oder im Browser Edge funktioniert das
+Beispiel nicht. Siehe [canisuse](https://caniuse.com/#search=components).
+
+#### WebComponent
+In der Datei `DateTimeController.js` finden sich zwei Klassen. Einen Controller
+für das Anzapfen des REST Services auf Server Seite. Interessant ist die
+Funktion `date()`. Diese definiert ein sogenanntes `Promise`. Aufgabe:
+Abfrage der REST Schnittstelle und im Erfolgsfall die Response nach JSON
+konvertieren oder eine Fehlermeldung in der Konsole ausgeben.
+
+```Javascript
+date() {
+    return new Promise((resolve, reject) => {
+        fetch('./demo/ping').then(response => {
+                return response.json();
+            }).then(data => {
+                resolve(data);
+            }).catch(err => {
+                console.error(err);
+                reject(err);
+            });
+    });
+}
+
+getCurrentDateTime(callback) {
+    this.date().then(dateTime => {
+        this.storeDate(dateTime);
+        callback(dateTime);
+    })
+}
+```
+
+
+#### AngularIO
+Beispiel, wie man ein Datum am besten mit Format und Timezone-Offset Piped:
 ```
 {{tippModel.round.dateTime | date: 'dd.MM.yyyy HH:mm': '+0000'}}
 ```
