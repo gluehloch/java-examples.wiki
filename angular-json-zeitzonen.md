@@ -14,26 +14,31 @@ bauen. Im Anschluss das gepackte Jar mit
 ```
 java -jar ./target/restdemo-1.0.jar
 ```
-starten.
-Unter der Adresse `http://localhost:8080/demo/ping` findet sich
+starten. Unter der Adresse `http://localhost:8080/demo/ping` findet sich
 eine Response mit verschiedenen Datumsformaten wieder.
 
 Die Anwendung verwendet Spring-Boot bzw. das eingebaute Jackson für die
 Serialisierung/Deserialisierung von Objekten. Über die `application.properties`
-kann das allgemeine Verhalten von Jackson eingestellt werden. Der folgende
-Schalter ist dafür z.B. zuständig:
+kann das allgemeine Verhalten von Jackson eingestellt werden. Die folgenden Eigenschaften sind dafür zuständig:
 ```
 spring.jackson.serialization.write_dates_as_timestamps = false
-spring.jackson.date-format=yyyy-MM-dd HH:mm:ss
-spring.jackson.time-zone=Europe/Berlin
+spring.jackson.date-format = yyyy-MM-dd HH:mm:ss
+spring.jackson.time-zone = Europe/Berlin
 ```
-In der Anwendung habe ich mich für obige Einstellung entschieden.
+Ich denke, die Schalter oben sind weitestgehend selbsterklärend.
+Auf die Timezone/Länderkennzeichen würde ich nicht verzichten.
+Auch wenn mir bekannt ist, wo der Server steht und die Konsumenten
+vermutlich nur aus Deutschland kommen. Aber wer denkt heute noch so klein?!?
+In der Beispielanwendung habe ich mich für obigen Einstellungen entschieden.
 Für `java.util.Date` erhält man damit die folgende Ausgabe  
-Z.B. `2019-10-17 18:49:10`
-
-Stellt man den Schalter auf true, erhält man eine Ausgabe der UTC Zeit in Millisekunden.
+Z.B. `2019-10-17 18:49:10`. Wer es genauer mag, packt die
+Millisekunden mit hinten dran. Genauere Informationen finden sich
+in der Klasse `PingDateTime`. Dort habe ich verschiedene Datumsformaten
+hinterlegt.
 
 Die nächsten Abschnitte gliedern sich in einen Server und einen Client Teil.
+Der Server ist mit Java und SpringBoot implementiert. Das Frontend besteht
+aus einer HTML und einer Javascript Datei.
 
 ### Server
 
@@ -54,8 +59,9 @@ public class DateTimeController {
 }
 ```
 
-Interessant ist die Klasse PingDateTime. Hier passiert die Magic
-(Für die Magic ist [Jackson](https://github.com/FasterXML/jackson) verantwortlich).
+Interessant ist die Klasse PingDateTime.
+Für die Datum/String Transformation ist
+[Jackson](https://github.com/FasterXML/jackson) verantwortlich.
 Mit der Annotation `@JsonFormat` in der Klasse `DateTimeJson` wird der Serialisierungsprozess gesteuert.
 Out-of-the-box funktioniert die Annotation nur mit den Java Datentypen `java.util.Date`
 und `java.time.LocalDate` bzw. `java.time.LocalDateTime`. Für den Joda `org.joda.time.DateTime`
@@ -67,17 +73,21 @@ eine Objekt-Dekonstruktion per Reflection. Im Falle von `java.util.Date` werden
 die Millisekunden (Unix-Timestamp) zurückgeliefert. In der Spring-Boot Anwendung
 wird `dateTimeMillies` formatiert ausgegeben trotz fehlender `@JsonFormat` Angabe.
 Das [Joda](https://www.joda.org/joda-time/quickstart.html) DateTime Objekt
-erfährt bei der Serialisierung eine detailreiche Dekonstruktion.
-*TODO* *Zeitzonen* Als Beispiel für Zeitzonen habe ich einmal 'Europe/Berlin' und 'UTC' gewählt.
+erfährt bei der Serialisierung eine detailreiche Dekonstruktion, wenn nicht
+die oben genannten Extension verwendet wird.
+
+Eine Bemerkung zu dem Kürzel "UTC".
 "UTC" ist die sogenannte Weltzeit (Coordinated Universal Time). Diese definiert
 keine Zeitzonen und gilt einheitlich auf der ganzen Welt. 'UTC' ist im strengen
 Sinne keine Zeitzone. Die Parameterbezeichnung 'timezone' für den Typ 'UTC' ist
-also nicht ganz korrekt.
+also nicht ganz korrekt. Die Verwendung von "UTC" hat dann einen Vorteil,
+wenn die Konsumenten in verschiedenen Zeitzonen sitzen.
 
-Das Datumsangaben ohne Zeitzonen keine gute Idee sind, ist auch der Grund
+Das Datumsangaben ohne Zeitzonen keine gute Idee sind, ist auch der Grund,
 warum `java.util.Date` durch `java.time.LocalDateTime` ersetzt werden sollte.
 
 #### JSON Objekt
+Das REST/JSON Modell mit den verschiedenen Formatangaben:
 ```Java
 public class PingDateTime {
 
@@ -89,6 +99,13 @@ public class PingDateTime {
         locale = "de_DE",
         timezone = "Europe/Berlin")
     private Date dateTimeBerlin;
+
+    @JsonFormat(shape =
+        JsonFormat.Shape.STRING,
+        pattern = "dd.MM.yyyy HH:mm:ss.SSSZ",
+        locale = "de_DE",
+        timezone = "Europe/Berlin")
+    private Date dateTimeBerlinWithMilli;
 
     @JsonFormat(
         shape = JsonFormat.Shape.STRING,
@@ -132,6 +149,7 @@ public class PingDateTime {
     public void setDateTime(Date dateTime) {
         this.dateTimeUTC = dateTime;
         this.dateTimeBerlin = dateTime;
+        this.dateTimeBerlinWithMilli = dateTime;
         this.dateTimeWithoutFormatDefinition = dateTime;
         this.localDateTimeUTC =
             dateTime.toInstant().atZone(ZoneId.of("UTC")).toLocalDateTime();
