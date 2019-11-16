@@ -206,26 +206,92 @@ Abfrage der REST Schnittstelle und im Erfolgsfall die Response nach JSON
 konvertieren oder eine Fehlermeldung in der Konsole ausgeben.
 
 ```Javascript
-date() {
-    return new Promise((resolve, reject) => {
-        fetch('./demo/ping').then(response => {
-                return response.json();
-            }).then(data => {
-                resolve(data);
-            }).catch(err => {
-                console.error(err);
-                reject(err);
-            });
-    });
-}
+export default class DateTimeController {
+    constructor() {
+        this.$dateTime = null; // Hier speichern wir die aktuelle Uhrzeit.
+    }
 
-getCurrentDateTime(callback) {
-    this.date().then(dateTime => {
-        this.storeDate(dateTime);
-        callback(dateTime);
-    })
+    date() {
+        return new Promise((resolve, reject) => {
+            fetch('./demo/ping').then(response => {
+                    return response.json();
+                }).then(data => {
+                    resolve(data);
+                }).catch(err => {
+                    console.error(err);
+                    reject(err);
+                });
+        });
+    }
+
+    getCurrentDateTime(callback) {
+        this.date().then(dateTime => {
+            this.storeDate(dateTime);
+            callback(dateTime);
+        })
+    }
+
+    storeDate(dateTime) {
+        this.$dateTime = dateTime;
+        console.log(dateTime);
+    }
 }
 ```
+
+Im nächsten Schritt wird ein DOM Element angelegt. Dieses enthält den Button
+zur Abfrage der Uhrzeit und ein Ausgabeelement zur Anzeige der selbigen.
+```Javascript
+const template = document.createElement('template');
+template.innerHTML = `<button>Get Time</button><br/><h3>Uhrzeit:</h3><div id="dateTime"></div>`;
+```
+Die WebComponent selbst findet sich im nächsten Code-Schnipsel:
+```Javascript
+class DateTimeElement extends HTMLElement {
+
+    constructor() {
+        super();
+        this.dateTimeController = new DateTimeController();
+
+        this._shadowRoot = this.attachShadow({ 'mode': 'open' });
+        this._shadowRoot.appendChild(template.content.cloneNode(true));
+        this.$dateTime = this._shadowRoot.querySelector('#dateTime');
+
+        this.$getTimeButton = this._shadowRoot.querySelector('button');
+        this.$getTimeButton.addEventListener('click', (e) => {
+            this.getDateTime();
+        });
+    }
+
+    getDateTime() {
+        this.dateTimeController.getCurrentDateTime((dateTime) => {
+            this.$dateTime.innerHTML = dateTime.dateTimeBerlinWithMilli;
+        });
+    }
+
+    render(dateTime) {
+        this.$dateTime.innerHTML = dateTime.dateTimeBerlin;
+    }
+
+    connectedCallback() {
+        console.log('connected!');
+    }
+
+    disconnectedCallback() {
+        console.log('disconnected!');
+    }
+
+    attributeChangedCallback(name, oldVal, newVal) {
+        console.log(`Attribute: ${name} changed!`);
+    }
+
+    adoptedCallback() {
+        console.log('adopted!');
+    }
+}
+
+window.customElements.define('date-time', DateTimeElement);
+```
+Fertig.
 
 
 #### AngularIO
