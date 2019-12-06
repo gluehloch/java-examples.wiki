@@ -28,7 +28,8 @@ spring.jackson.time-zone = Europe/Berlin
 Ich denke, die Schalter oben sind weitestgehend selbsterklärend.
 Auf die Timezone/Länderkennzeichen würde ich nicht verzichten.
 Auch wenn mir bekannt ist, wo der Server steht und die Konsumenten
-vermutlich nur aus Deutschland kommen. Aber wer denkt heute noch so klein?!?
+vermutlich nur aus Deutschland kommen. Allein dieser Denkansatz
+ist diskutabel.
 In der Beispielanwendung habe ich mich für obigen Einstellungen entschieden.
 Für `java.util.Date` erhält man damit die folgende Ausgabe  
 Z.B. `2019-10-17 18:49:10`. Wer es genauer mag, packt die
@@ -115,7 +116,7 @@ public class PingDateTime {
     private Date dateTimeUTC;
 
     private Date dateTimeWithoutFormatDefinition;
- 
+
     // -- Joda DateTime
 
     @JsonFormat(
@@ -161,16 +162,19 @@ public class PingDateTime {
 }
 ```
 
-In Projektverzeichnis findet sich eine Datei `rest.http`. Wer VisualCode mit dem
+In Projektverzeichnis findet sich die Datei `rest.http`. Wer VisualCode mit dem
 [Rest-Plugin](https://marketplace.visualstudio.com/items?itemName=humao.rest-client)
 verwendet, kann sich mit Hilfe dieser Datei die Response bequem im Editor anschauen.
 Ebenfalls empfehlenswert ist das Tool [httpie](https://httpie.org/). Mit dem
 Kommandozeilenaufruf
-`http http://localhost:8080/demo/ping` erhält man eine nett formatierte Ausgabe
+```
+http http://localhost:8080/demo/ping
+```
+erhält man eine nett formatierte Ausgabe
 der Response:
 
 ```JSON
-HTTP/1.1 200 
+HTTP/1.1 200
 Content-Type: application/json;charset=UTF-8
 Transfer-Encoding: chunked
 Date: Fri, 15 Nov 2019 18:26:13 GMT
@@ -188,19 +192,19 @@ Connection: close
 Mit curl würde das natürlich auch funktionieren.
 
 ### Client
-Als Konsumenten für den REST Service habe ich eine kleine Javascript
+Als Konsumenten für den REST Service habe ich mir eine kleine Javascript
 'Anwendung' gebaut, die diesen Servie anzapft und die aktuelle Uhrzeit
 darstellt.
 
 Der Client besteht aus zwei Dateien: `index.html` und `DateTimeController.js`.
-In der HTML Seite ist vor allem das Element `<date-time></date-time>` spannend.
+In der HTML Seite ist das Element `<date-time></date-time>` spannend.
 Das ist der Aufhänger für die WebComponent, die in der JS Datei definiert wird.
 Kurze Anmerkung: Im Internet Explorer oder im Browser Edge funktioniert das
 Beispiel nicht. Siehe [canisuse](https://caniuse.com/#search=components).
 
 #### WebComponent
 In der Datei `DateTimeController.js` finden sich zwei Klassen. Einen Controller
-für das Anzapfen des REST Services auf Server Seite. Interessant ist die
+für das anzapfen des REST Services auf Server Seite. Interessant ist die
 Funktion `date()`. Diese definiert ein sogenanntes `Promise`. Aufgabe:
 Abfrage der REST Schnittstelle und im Erfolgsfall die Response nach JSON
 konvertieren oder eine Fehlermeldung in der Konsole ausgeben.
@@ -295,9 +299,10 @@ Fertig.
 
 
 #### AngularIO
-Beispiel, wie man ein Datum am besten mit Format und Timezone-Offset Piped:
-```
-{{tippModel.round.dateTime | date: 'dd.MM.yyyy HH:mm': '+0000'}}
+Zum Abschluss und als Ergänzung: In AngularIO würde ich ein Javascript Date immer mit
+dem folgenden Ausdruck 'pipen':
+```Javascript
+{{model.dateTime | date: 'dd.MM.yyyy HH:mm': '+0000'}}
 ```
 
 
