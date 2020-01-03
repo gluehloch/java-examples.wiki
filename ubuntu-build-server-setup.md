@@ -64,7 +64,8 @@ auszuschließen, so das der Tomcat User nur auf die Verzeichnisse `webapps`,
 Damit der Tomcat bei einem Neustart automatisch mit hochgefahren wird,
 binden wir diesen als Systemd Service in das OS ein:
 `sudo vi /etc/systemd/system/tomcat.service`
-Und in die Datei landet dann der folgende Inhalt:
+Und in die Datei landet dann der folgende Inhalt (Pfadangaben sind ggf.
+anzupassen).
 ```
 [Unit]
 Description=Apache Tomcat Web Application Container
