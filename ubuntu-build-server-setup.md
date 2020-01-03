@@ -100,5 +100,11 @@ sudo systemctl daemon-reload
 sudo systemctl start tomcat
 sudo systemctl status tomcat
 ```
-Damit wäre die Basis eingerichtet. Im nächsten Abschnitt deploye ich das
-Jenkins WAR.
+Damit wäre die Basis angerichtet. Im nächsten Abschnitt deploye ich das
+Jenkins WAR. Aktuelle WARs finden sich auf der [Jenkins Homepage](https://jenkins.io/download/). Und der Rest ist dann sehr einfach. Die WAR Datei wird in
+das `webapps` Verzeichnis vom Tomcat kopiert. Der Raspi braucht eine Weile,
+um die Anwendung zu starten. Nach einigen/vielen Minuten kann man die ersten
+Projekte anlegen. Das Initialpasswort findet sich unter:
+```
+sudo more /home/tomcat/.jenkins/secrets/initialAdminPassword
+```
