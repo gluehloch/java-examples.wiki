@@ -1,4 +1,4 @@
-# Spring Security Pitfalls
+# Spring Security
 
 Zunächst ein paar Konzepte, Stichwörter im Zusammenhang
 mit Spring-Security. Hier geht es vor allem um Spring-Security
@@ -22,14 +22,24 @@ Eine beispielhafte Umsetzung findet sich hier
   Jede Server-Anfrage wird von einem Filter begutachtet. Dieser
   Filter kann z.B. Header-Parameter, Cookies oder andere HTTP-Request
   Informationen auslesen. Ggf. eine Anfrage beantworten oder umleiten.
-  Hier sind jetzt zwei spezielle Filter interessant: Einen
-  Authentication-Filter und einen Authorization-Filter.
+  Hier sind zwei spezielle Filter interessant:
+  Authentication- und Authorization-Filter.
 
 ### Workflow:
 * Der Browser führt das Login durch.
 * Der Browser erhält ein JWT. Dieses Token wird bei jeder
   Übertragung an den Server als Header Parameter mitgegeben.
-* 
+* Falls das Token abgelaufen oder ungültig ist, wird man auf
+  '/login' geschickt.
+
+# Zu Klären:
+* [ ] spring-security-jwt
+* [ ] Autorisierung abgelaufen? Empfohlenes Redirect auf '/login'.
+* [ ] Zusammenspiel mit OAuth?
+* [ ] Wie sieht das mit einer Single Page Application aus?
+* [ ] Beispiel für oben: Angular IO und pure Javascript?
+* [ ] Google Login / Facebook Login mit OAuth?
+* [ ] Login und Refresh Token. 
 
 
 # Links
