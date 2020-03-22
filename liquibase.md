@@ -53,3 +53,9 @@ Die Idee dahinter:
   Liquibase bei Bedarf notwendige Änderungen, um einen gewissen
   Versionsstand zu erreichen, selbständig einspielen.
 * ...
+
+# Vor und Nachteile
+
+## Vorteile
+
+## Nachteile

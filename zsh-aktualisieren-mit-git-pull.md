@@ -1,0 +1,31 @@
+# ZSH aktualisieren
+
+Bei der Einrichtung von ZSH unter cygwin habe ich mir ein
+'Line-Feed' Problem eingefangen. Mein GIT Client konvertiert
+bei jeder Aktualisierung die 'Line-Feeds' von Unix auf Windows.
+
+Meine Einstellungen
+  * Windows Desktop: `autocrlf = false`
+
+
+Falls das 'Line-Feed' nicht passt, erhalte ich eine ganze
+Latte an Merge-Konflikten. Das ist ärgerlich, weil ich selbst
+keine Änderungen vorgenommen habe. Man kann aber GIT sagen,
+dass er alle Änderungen aus dem Remote-Repository übernehmen
+soll:
+
+`git pull -s recursive -X theirs <remoterepo or other repo>`
+
+oder
+
+`git pull -X theirs`
+
+Oder falls die Dateien bereits in einem konfliktbehaftetem 
+Zustand sind:
+
+`git checkout --theirs path/to/file`
+
+Im letzteren Fall wäre eine Möglichkeit wünschenswert, alle 
+betreffenden Dateien anzusprechen, statt nur speziell einzelne
+Dateien.
+  
