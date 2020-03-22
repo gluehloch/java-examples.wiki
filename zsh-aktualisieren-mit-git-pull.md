@@ -5,8 +5,8 @@ Bei der Einrichtung von ZSH unter cygwin habe ich mir ein
 bei jeder Aktualisierung die 'Line-Feeds' von Unix auf Windows.
 
 Meine Einstellungen
-  * Windows Desktop: `autocrlf = false`
-
+  * Windows Desktop: `autocrlf = false` und `eol = lf`
+  * ...?
 
 Falls das 'Line-Feed' nicht passt, erhalte ich eine ganze
 Latte an Merge-Konflikten. Das ist ärgerlich, weil ich selbst
