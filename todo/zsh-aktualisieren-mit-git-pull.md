@@ -1,5 +1,9 @@
 # ZSH aktualisieren
 
+Das hier beschriebene Problem hat direkt nichts mit ZSH
+zu tun. Im Zusammenhang mit ZSH, GIT und cygwin ist es
+mir in letzter Zeit aber häufiger auf die Füsse gefallen.
+
 Bei der Einrichtung von ZSH unter cygwin habe ich mir ein
 'Line-Feed' Problem eingefangen. Mein GIT Client konvertiert
 bei jeder Aktualisierung die 'Line-Feeds' von Unix auf Windows.
@@ -31,3 +35,8 @@ Im letzteren Fall wäre eine Möglichkeit wünschenswert, alle
 betreffenden Dateien anzusprechen, statt nur speziell einzelne
 Dateien.
   
+##
+* Entfernen alle `\r` aus einer Textdatei:
+  ```
+  sed -i 's/\r$//' script
+  ```
