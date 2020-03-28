@@ -2,7 +2,7 @@
 
 Das hier beschriebene Problem hat direkt nichts mit ZSH
 zu tun. Im Zusammenspiel von ZSH, GIT und cygwin ist es
-mir in letzter Zeit aber häufiger auf die Füsse gefallen.
+mir in letzter Zeit aber häufiger auf die Füße gefallen.
 
 Hntergrund: ZSH ist vor allem eine Sammlung von Aliasen
 und hilfreichen Bash-Shell Skripten. Diese werden bei
@@ -18,14 +18,28 @@ gibt es in den aktuellen Versionen nicht mehr.
 
 Im Verzeichnis finden sich zwei Dateien:
 test.sh und test-crlf.sh.
-Die eine Datei ohne crlf kann man ausführen. Die andere
+Die eine Datei ohne `CRLF` kann man ausführen. Die andere
 beendet sich mir einer Fehlermeldung.
+
 Das GIT Repository auf meinem Rechner hat die folgende
 Konfiguration:
 ```
-autocrlf = false
-# eol = lf
+autocrlf = true
 ```
+
+TODO: Default sollte der auf FALSE stehen. Dabei die
+globale Konfiguration nicht vergessen.
+
+Allerdings gibt es unter Windows noch zwei weitere GIT
+Konfigurationen, die Einfluß nehmen können:
+```
+$ git config --global --edit
+$ git config --system --edit
+$ git config --local --edit
+
+$ git config --global -l
+```
+Letzters funktioniert nur in einem lokalen GIT Repository.
 
 
 Bei der Einrichtung von ZSH unter cygwin habe ich mir ein
