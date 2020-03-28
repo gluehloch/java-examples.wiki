@@ -6,7 +6,9 @@ bei jeder Aktualisierung die 'Line-Feeds' von Unix auf Windows.
 
 Meine Einstellungen
   * Windows Desktop: `autocrlf = false` und `eol = lf`
-  * ...?
+  * TODO: Ist das vielleich das Problem? Allerdings
+    lassen sich dann die Skripte nicht mehr ausfuehren,
+    wenn ich GIT die Konvertierung durchfuehren lasse.
 
 Falls das 'Line-Feed' nicht passt, erhalte ich eine ganze
 Latte an Merge-Konflikten. Das ist ärgerlich, weil ich selbst
