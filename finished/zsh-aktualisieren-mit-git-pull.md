@@ -56,25 +56,29 @@ Letzters funktioniert nur in einem lokalen GIT Repository.
 Mit `git config --global -l` kann man sich alle Schalter
 anschauen.
 
-Meine anderen Versuch waren nicht hilfreich. So der Versuch
-alle Änderungen aus dem Remote-Repository zu übernehmen:
+Bevor ich auf diese einfache Lösung gekommen bin, habe
+ich verschiedene andere hilflose Versuche unternommen:
 
-`git pull -s recursive -X theirs <remoterepo or other repo>`
+* Alle Änderungen aus dem Remote-Repository ungesehen
+  übernehmen.
+  
+  `git pull -s recursive -X theirs <remoterepo or other repo>`
 
-Das verhindert aber nicht die autocrlf Konvertierung. Oder
+  Das verhindert aber nicht die autocrlf Konvertierung.
+* Oder
 
-`git pull -X theirs`
+  `git pull -X theirs`
 
-Oder falls die Dateien bereits in einem konfliktbehaftetem 
-Zustand sind:
+* Oder falls die Dateien bereits in einem konfliktbehaftetem 
+  Zustand sind:
 
-`git checkout --theirs path/to/file`
+  `git checkout --theirs path/to/file`
 
-Ein SED Skript, um die autocrlf Konvertierung wieder
-rückgängig zu machen: (Entfernt alle `\r` aus einer Textdatei):
-```
-sed -i 's/\r$//' script
-```
+* Ein SED Skript, um die autocrlf Konvertierung wieder
+  rückgängig zu machen: (Entfernt alle `\r` aus einer Textdatei):
+  ```
+  sed -i 's/\r$//' script
+  ```
 
 Aber wie gesagt / *TLDR*: autocrlf = false.
 
