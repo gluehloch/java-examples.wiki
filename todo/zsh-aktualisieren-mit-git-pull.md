@@ -1,66 +1,68 @@
-# ZSH aktualisieren
+# ZSH aktualisieren unter cygwin
 
-Das hier beschriebene Problem hat direkt nichts mit ZSH
-zu tun. Im Zusammenspiel von ZSH, GIT und cygwin ist es
-mir in letzter Zeit aber häufiger auf die Füße gefallen.
+**DISCLAIMER:**
+Das ist kein ZSH Problem. Um es mal vorweg zu nehmen,
+der Schuldige sitzt, wie in vielen anderen Fällen,
+vor dem Monitor.
 
-Hntergrund: ZSH ist vor allem eine Sammlung von Aliasen
-und hilfreichen Bash-Shell Skripten. Diese werden bei
-mir unter cygwin ausgeführt. Cygwin und Linux an sich
-erwartet ein einfaches `LF` (LineFeed), während
-DOS/Windows auf `CRLF` (Carriage Return und LineFeed) setzt.
-Das ist vor allem dann problematisch, da der Shell-Interpreter
-`CRLF` nicht mag.
+Was ist ZSH: ZSH ist eine Sammlung von Aliasen und hilfreichen
+Bash-Shell Skripten zur Verwendung unter Linux. Auf meinem
+Windows Rechner verwende ich cygwin, um so ein wenig
+der schönen Linux Welt auf meinem Rechner zu haben.
 
 Vor cygwin 1.7.9 war es möglich, cygwin so zu konfigurieren,
 dass `CRLF` Dateien verarbeiten werden können. Diese Option
 gibt es in den aktuellen Versionen nicht mehr.
 
-Im Verzeichnis finden sich zwei Dateien:
-test.sh und test-crlf.sh.
-Die eine Datei ohne `CRLF` kann man ausführen. Die andere
-beendet sich mir einer Fehlermeldung.
+GIT lasse ich per cygwin installieren. Und war auch schon da,
+als ich mich entschlossen habe, ZSH zu installieren.
+In früheren Zeiten hatte ich mich entschlossen, von dem
+Schalter `core.autocrlf` Gebrauch zu machen und diesen
+auf `true` gestellt.
 
-Das GIT Repository auf meinem Rechner hat die folgende
-Konfiguration:
+Cygwin und Linux erwarten ein einfaches `LF` (LineFeed), während
+DOS/Windows auf `CRLF` (Carriage Return und LineFeed) setzt.
+Das ist vor allem dann problematisch, da der Shell-Interpreter
+`CRLF` nicht mag. Die bekannten Texteditoren können mit
+diesem Problem heute wunderbar umgehen.
+
+Und jetzt das Drama: Nach der ersten Aktualisierung von
+ZSH waren ein oder zwei Dateien nicht mehr ausführbar.
+Was habe ich getan? Ich habe die Dateien mit einem Editor
+geöffnet und das richtige Linefeed eingetragen. Da die
+ganzen ZSH Dateien in einem GIT Repository liegen,
+die Änderungen im Anschluss commited. Mit der nächsten
+ZSH Aktualisierung kam es zu den gleichen Problemen.
+Zusätzlich hatte ich einige Merge-Konflikten. Und 
+irgendwann habe ich mich auf die Suche nach einer
+Lösung begeben.
+
+Diese lautet:
 ```
-autocrlf = true
+git config --global autocrlf false
 ```
 
-TODO: Default sollte der auf FALSE stehen. Dabei die
-globale Konfiguration nicht vergessen.
+Und das ist auch die Default-Einstellung, wenn man
+GIT installiert.
 
 Allerdings gibt es unter Windows noch zwei weitere GIT
 Konfigurationen, die Einfluß nehmen können:
 ```
-$ git config --global --edit
-$ git config --system --edit
-$ git config --local --edit
-
-$ git config --global -l
+git config --global --edit
+git config --system --edit
+git config --local --edit
 ```
 Letzters funktioniert nur in einem lokalen GIT Repository.
 
+Mit `git config --global -l` kann man sich alle Schalter
+anschauen.
 
-Bei der Einrichtung von ZSH unter cygwin habe ich mir ein
-'Line-Feed' Problem eingefangen. Mein GIT Client konvertiert
-bei jeder Aktualisierung die 'Line-Feeds' von Unix auf Windows.
-
-Meine Einstellungen
-  * Windows Desktop: `autocrlf = false` und `eol = lf`
-  * TODO: Ist das vielleich das Problem? Allerdings
-    lassen sich dann die Skripte nicht mehr ausfuehren,
-    wenn ich GIT die Konvertierung durchfuehren lasse.
-
-Falls das 'Line-Feed' nicht passt, erhalte ich eine ganze
-Latte an Merge-Konflikten. Das ist ärgerlich, weil ich selbst
-keine Änderungen vorgenommen habe. Man kann aber GIT sagen,
-dass er alle Änderungen aus dem Remote-Repository übernehmen
-soll:
+Meine anderen Versuch waren nicht hilfreich. So der Versuch
+alle Änderungen aus dem Remote-Repository zu übernehmen:
 
 `git pull -s recursive -X theirs <remoterepo or other repo>`
 
-oder
+Das verhindert aber nicht die autocrlf Konvertierung. Oder
 
 `git pull -X theirs`
 
@@ -69,15 +71,15 @@ Zustand sind:
 
 `git checkout --theirs path/to/file`
 
-Im letzteren Fall wäre eine Möglichkeit wünschenswert, alle 
-betreffenden Dateien anzusprechen, statt nur speziell einzelne
-Dateien.
-  
-##
-* Entfernen alle `\r` aus einer Textdatei:
-  ```
-  sed -i 's/\r$//' script
-  ```
+Ein SED Skript, um die autocrlf Konvertierung wieder
+rückgängig zu machen: (Entfernt alle `\r` aus einer Textdatei):
+```
+sed -i 's/\r$//' script
+```
 
-### Links
+Aber wie gesagt / *TLDR*: autocrlf = false.
+
+## Links
 * [Cygwin 1.7.9 and DOS Line Endings](https://community.perforce.com/s/article/2973)
+* [ZSH](https://ohmyz.sh/)
+* [GIT](https://git-scm.com/)
