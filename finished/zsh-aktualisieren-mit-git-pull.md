@@ -11,14 +11,13 @@ Windows Rechner verwende ich cygwin, um so ein wenig
 der schönen Linux Welt auf meinem Rechner zu haben.
 
 Vor cygwin 1.7.9 war es möglich, cygwin so zu konfigurieren,
-dass `CRLF` Dateien verarbeiten werden können. Diese Option
+dass `CRLF` Dateien verarbeitet werden können. Diese Option
 gibt es in den aktuellen Versionen nicht mehr.
 
 GIT lasse ich per cygwin installieren. Und war auch schon da,
-als ich mich entschlossen habe, ZSH zu installieren.
-In früheren Zeiten hatte ich mich entschlossen, von dem
-Schalter `core.autocrlf` Gebrauch zu machen und diesen
-auf `true` gestellt.
+als ich mich entschied, ZSH zu installieren.
+Damals habe ich den Schalter `core.autocrlf` auf `true` gestellt.
+Warum? Das erschien mir praktisch...
 
 Cygwin und Linux erwarten ein einfaches `LF` (LineFeed), während
 DOS/Windows auf `CRLF` (Carriage Return und LineFeed) setzt.
