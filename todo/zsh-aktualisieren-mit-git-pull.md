@@ -33,7 +33,7 @@ geöffnet und das richtige Linefeed eingetragen. Da die
 ganzen ZSH Dateien in einem GIT Repository liegen,
 die Änderungen im Anschluss commited. Mit der nächsten
 ZSH Aktualisierung kam es zu den gleichen Problemen.
-Zusätzlich hatte ich einige Merge-Konflikten. Und 
+Zusätzlich hatte ich einige Merge-Konflikte. Und 
 irgendwann habe ich mich auf die Suche nach einer
 Lösung begeben.
 
