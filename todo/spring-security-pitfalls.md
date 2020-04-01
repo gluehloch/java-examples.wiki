@@ -24,6 +24,7 @@ Eine beispielhafte Umsetzung findet sich hier
   Informationen auslesen. Ggf. eine Anfrage beantworten oder umleiten.
   Hier sind zwei spezielle Filter interessant:
   Authentication- und Authorization-Filter.
+* OAuth (2.0) Konzept eines zentralen Login-Servers/Service. !!! TODO !!!
 
 ### Workflow:
 * Der Browser führt das Login durch.
@@ -40,6 +41,8 @@ Eine beispielhafte Umsetzung findet sich hier
 * [ ] Beispiel für oben: Angular IO und pure Javascript?
 * [ ] Google Login / Facebook Login mit OAuth?
 * [ ] Login und Refresh Token. 
+* [ ] Auth0 Welche Rolle spielt dieses Tool und warum ist es
+      teilweise kostenpflichtig?
 
 
 # Links
