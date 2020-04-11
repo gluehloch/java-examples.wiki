@@ -80,7 +80,7 @@ ich verschiedene andere hilflose Versuche unternommen:
   sed -i 's/\r$//' script
   ```
 
-Aber wie gesagt / *TLDR*: autocrlf = false. Am besten das lokal ZSH
+Aber wie gesagt / *TLDR*: autocrlf = false. Oder am besten das lokale ZSH
 Repository mit diesem Schalter versehen:
 ```
 cd ~/.oh-my-zsh

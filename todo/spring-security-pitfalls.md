@@ -53,3 +53,4 @@ Eine beispielhafte Umsetzung findet sich hier
 * [Auth0 Java Implementierung für JWT](https://github.com/auth0/java-jwt)
 * [Servlet API - Filter](https://tomcat.apache.org/tomcat-5.5-doc/servletapi/javax/servlet/Filter.html)
 * [Username-Password Authentication Example](https://leaks.wanari.com/2017/11/28/how-to-make-custom-usernamepasswordauthenticationfilter-with-spring-security)
+* [OAuth 2.0 richtig verwendet auf Heise](https://www.heise.de/hintergrund/Wie-man-OAuth-2-0-richtig-verwendet-4692938.html)
