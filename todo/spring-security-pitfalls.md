@@ -24,6 +24,12 @@ Eine beispielhafte Umsetzung findet sich hier
   Informationen auslesen. Ggf. eine Anfrage beantworten oder umleiten.
   Hier sind zwei spezielle Filter interessant:
   Authentication- und Authorization-Filter.
+* In Spring-Scurity wird von 'Roles' und 'Authorities' gesprochen.
+  Eine 'Authority' bezieht sich auf eine Erlaubnis für eine Resource.
+  Die 'Role' ist eine Gruppierung von 'Authorities'.
+  In der Spring-Boot Demoanwendwendung gibt es eine N:M Beziehung
+  zwischen den Entitäten User - Role - Privilege. Verschiedene
+  Privilegien werden zu einer Rolle zusammen gefasst.
 
 ### Workflow:
 * Der Browser führt das Login durch.
