@@ -41,6 +41,8 @@ Eine beispielhafte Umsetzung findet sich hier
 * [ ] Beispiel für oben: Angular IO und pure Javascript?
 * [ ] Google Login / Facebook Login mit OAuth?
 * [ ] Login und Refresh Token. 
+* [ ] Test einer REST API. Diese erscheinen mit kompliziert und
+      schwer zu lesen.
 * [ ] Auth0 Welche Rolle spielt dieses Tool und warum ist es
       teilweise kostenpflichtig?
 
