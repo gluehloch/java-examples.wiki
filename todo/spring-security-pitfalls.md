@@ -30,6 +30,8 @@ Eine beispielhafte Umsetzung findet sich hier
   In der Spring-Boot Demoanwendwendung gibt es eine N:M Beziehung
   zwischen den Entitäten User - Role - Privilege. Verschiedene
   Privilegien werden zu einer Rolle zusammen gefasst.
+* OAuth (2.0) Konzept eines zentralen Login-Servers/Service.
+  !!! TODO  !!!
 
 ### Workflow:
 * Der Browser führt das Login durch.
@@ -46,6 +48,10 @@ Eine beispielhafte Umsetzung findet sich hier
 * [ ] Beispiel für oben: Angular IO und pure Javascript?
 * [ ] Google Login / Facebook Login mit OAuth?
 * [ ] Login und Refresh Token. 
+* [ ] Test einer REST API. Diese erscheinen mit kompliziert und
+      schwer zu lesen.
+* [ ] Auth0 Welche Rolle spielt dieses Tool und warum ist es
+      teilweise kostenpflichtig?
 
 
 # Links
@@ -56,3 +62,4 @@ Eine beispielhafte Umsetzung findet sich hier
 * [Auth0 Java Implementierung für JWT](https://github.com/auth0/java-jwt)
 * [Servlet API - Filter](https://tomcat.apache.org/tomcat-5.5-doc/servletapi/javax/servlet/Filter.html)
 * [Username-Password Authentication Example](https://leaks.wanari.com/2017/11/28/how-to-make-custom-usernamepasswordauthenticationfilter-with-spring-security)
+* [OAuth 2.0 richtig verwendet auf Heise](https://www.heise.de/hintergrund/Wie-man-OAuth-2-0-richtig-verwendet-4692938.html)

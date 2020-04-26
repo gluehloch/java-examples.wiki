@@ -80,7 +80,12 @@ ich verschiedene andere hilflose Versuche unternommen:
   sed -i 's/\r$//' script
   ```
 
-Aber wie gesagt / *TLDR*: autocrlf = false.
+Aber wie gesagt / *TLDR*: autocrlf = false. Oder am besten das lokale ZSH
+Repository mit diesem Schalter versehen:
+```
+cd ~/.oh-my-zsh
+git config core.autocrlf false
+```
 
 ## Links
 * [Cygwin 1.7.9 and DOS Line Endings](https://community.perforce.com/s/article/2973)
