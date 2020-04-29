@@ -59,3 +59,22 @@ Die Idee dahinter:
 ## Vorteile
 
 ## Nachteile
+Liquibase generiert die SQL Schemaänderungen selbst
+und kann diese ausführen.
+Das hat zunächst einmal den Vorteil, dass man sich um 
+diese Sachen nicht kümmern muss. Diese Sichweise ist
+nicht ganz richtig. Statt die SQL Befehle zu formulieren,
+formuliert man die Änderungen in einem XML Dokument.
+Das XML ist dabei schon sehr nah dran an dem generierten
+SQL. Holpriger wird es, wenn Datenbank spezifische
+Besonderheiten zu berücksichtigen sind. Wie z.B.
+Tablespaces oder Partitionen. Am Ende ist die Frage
+sicherlich berechtigt, ob es den Aufwand lohnt, die
+Schemaänderungen in einer XML Sprache abzulegen,
+wenn man ein oder mehrere gute DB Entwickler im Team
+hat.
+
+Schwieriger wird es im Unternehmensumfeld. Eine
+Datenbankabteilung hat i.d.R. so seine Schwierigkeiten,
+wenn Anwendungen eigenständig ändernd auf das
+Schema zugreifen.
