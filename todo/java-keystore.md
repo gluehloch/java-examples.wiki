@@ -21,3 +21,7 @@ KeyStore ks  = KeyStore.getInstance(KeyStore.getDefaultType());
 ks.load(new FileInputStream("awtest.jks"), jksPassword.toCharArray());
 Key key = ks.getKey("awtest", jksPassword.toCharArray());
 ```
+
+
+### links
+* [X.509](https://de.wikipedia.org/wiki/X.509)
