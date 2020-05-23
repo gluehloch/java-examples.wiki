@@ -31,9 +31,7 @@ Ok. Soweit sind mir die Dinge geläufig.
 * `<ctrl>u` Halble Seite nach oben springen.
 * `H` `M` `L` Zum Kopf, Mitte oder Ende der Seite springen.
 
-
 ## Zeile löschen
-
 `dd` oder mit einer Zahl voran gestellt `4dd` werden 4 Zeilen
 gelöscht. Gelöschte Zeilen werden zwischen gespeichert und können
 mit `p` wieder eingefügt werden.
@@ -47,3 +45,6 @@ an diese Stelle.
 `:%s/<Suchbegriff>/<Ersetzung>/g`
 
 ## TODO: Ergänzungen folgen...?!?
+
+## Updates
+ * 2020-05-20 Ersterfassung
