@@ -3,10 +3,11 @@
 Im ersten Schritt wird mit dem `keytool` ein KeyStore inklusive Zertifikat
 angelegt. Ich habe als Passwort `awtest666` gewählt.
 ```
-keytool -genkey -alias awtest -keyalg RSA -keystore awtest.jks -keysize 2048
+keytool -genkey -alias awtest -keyalg RSA -keystore awtest.jks -keysize 4096
 ```
 
 Im zweiten Schritt das Zertifikat exportieren.
+TODO: Ist das exportierte Zertifikat der 'öffentliche Schlüssel'?
 ```
 keytool -export -keystore awtest.jks -alias awtest -file awtest.cer
 ```

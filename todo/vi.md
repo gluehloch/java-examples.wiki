@@ -25,6 +25,10 @@ Ok. Soweit sind mir die Dinge geläufig.
   Cygwin muss ich die Taste zweimal drücken.
 * `$` Cursor auf das letzte Zeichen der Zeile.
 * `G` oder `:$` An das Dateiende springen.
+* `w` Wort nach rechts springen.
+* `W` Cursor auf das Leerzeichen vor dem nächsten Wort.
+* `b` Wort nach links springen.
+* `B` Cursor auf das Leerzeichen vor vorherigen Wort.
 
 ## Seitenweise Navigation
 * `<ctrl>d` Halbe Seite nach unten springen.
@@ -47,4 +51,5 @@ an diese Stelle.
 ## TODO: Ergänzungen folgen...?!?
 
 ## Updates
+ * 2020-05-30 Wort vor und zurück Navigation
  * 2020-05-20 Ersterfassung
