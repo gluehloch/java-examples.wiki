@@ -38,7 +38,7 @@ Eine beispielhafte Umsetzung findet sich hier
 * Der Browser erhält ein JWT. Dieses Token wird bei jeder
   Übertragung an den Server als Header Parameter mitgegeben.
 * Falls das Token abgelaufen oder ungültig ist, wird man auf
-  '/login' geschickt.
+  '/login' umgeleitet.
 
 # Zu Klären:
 * [ ] spring-security-jwt
