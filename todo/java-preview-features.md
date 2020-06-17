@@ -1,11 +1,13 @@
 # Java Preview Features
-Einamal die neuen Textblöcke in Java 13 ausprobieren? Oder
+Einmal die neuen Textblöcke in Java 13/14 ausprobieren? Oder
 vielleicht das Switch-Case mit Strings? Einfach das neue
 JDK runterladen, auspacken, Pfade setzen und den richtigen
 Schalter bei der Compilierung einschalten!
 
-## Eclipse
+Hier die Anleitung für Eclipse und Maven. IntelliJ erkennt anhand
+der pom.xml (Maven) wie zu Verfahren ist.
 
+## Eclipse
 Package-Explorer öffnen, Projekt anwählen, rechts-klick, Properties auswählen oder Package-Explorer öffnen, Projekt
 anwählen und Alt-Enter drücken. Den Eintrag 'Java Compiler'
 auswählen, 'Enable project specific settings' einschalten
@@ -13,7 +15,7 @@ und dann den Eintrag 'Enable preview features for Java X'
 aktivieren.
 
 ## Maven
-Wird Maven eingesetzt, wird der Compiler-Schalter
+Mit Einsatz von Maven wird der Compiler-Schalter
 per Konfiguration in der `pom.xml` eingeschaltet:
 ```
 <plugin>

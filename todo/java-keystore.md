@@ -8,9 +8,8 @@ Das alte, vor Java 9 verwendete, KeyStore Formate nennt sich JKS. Seid
 Java 9 wird das allgemeine, standardisierte PKCS12 verwendet. 
 
 ## KeyStore anlegen
-
-Im ersten Schritt wird mit dem `keytool` ein KeyStore inklusive Zertifikat
-angelegt. Ich habe als Passwort `awtest666` gewählt.
+Im ersten Schritt wird mit dem Befehl `keytool` ein KeyStore inklusive Zertifikat angelegt.
+Ich habe als Passwort `awtest666` gewählt.
 ```
 keytool -genkey -alias awtest -keyalg RSA -keystore awtest.jks -keysize 4096
 ```
