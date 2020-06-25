@@ -5,7 +5,7 @@ JDK runterladen, auspacken, Pfade setzen und den richtigen
 Schalter bei der Compilierung einschalten!
 
 Hier die Anleitung für Eclipse und Maven. IntelliJ erkennt anhand
-der pom.xml (Maven) wie zu Verfahren ist.
+der pom.xml (Maven), wie zu Verfahren ist.
 
 ## Eclipse
 Package-Explorer öffnen, Projekt anwählen, rechts-klick, Properties auswählen oder Package-Explorer öffnen, Projekt
