@@ -48,8 +48,10 @@ an diese Stelle.
 ## Suchen und ersetzen
 `:%s/<Suchbegriff>/<Ersetzung>/g`
 
+
 ## TODO: Ergänzungen folgen...?!?
 
 ## Updates
+ * 2020-09-05 Suchen und Ersetzen
  * 2020-05-30 Wort vor und zurück Navigation
  * 2020-05-20 Ersterfassung
