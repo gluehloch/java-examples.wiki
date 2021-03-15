@@ -1,9 +1,13 @@
+
 * Listet alle Tags und zeigt das Erstellungsdatum mit an.
   ```
   git log --tags --simplify-by-decoration --pretty="format:%ai %d"
   ```
 
 ## TODO: Kopiert aus ZSH GIT-Plugn.
+```Shell
+gst='git status'
+```
 
 ```
 gke='\gitk --all $(git log -g --pretty=%h)'

@@ -1,8 +1,17 @@
-# Hello
-Welcome to the java8-examples wiki!
 
-# How to do it right?
+# Verschiedenes: Anleitungen, Code-Schnipsel, Links 
 
-* [VI](vi) The editor of the developer.
-* [My daily GIT alias commands.](daily-git)
+Eine lose Sammlung von verschiedenen Notizen zu dem Thema
+'Programmieren'.
+
+# Gruppierung
+
+## Java
+
+## Web, Frontend
+
+## Tools
+
+* [The editor of the developer: VI](./tools/vi)
+* [Daily GIT commands as alias definition.](daily-git)
 * ...
