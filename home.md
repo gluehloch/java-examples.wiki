@@ -12,6 +12,6 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 ## Tools
 
-* [The editor of the developer: VI](./tools/vi)
-* [Daily GIT commands as alias definition.](daily-git)
+* [The editor of the developer: VI](vi)
+* [Daily GIT commands as alias definition.](./tools/daily-git)
 * ...
