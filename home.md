@@ -7,7 +7,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 # Gruppierung
 
 ## Java
-
+* Testen von List-Inhalten mit [Assertj](assertj-list-assertion).
 ## Web, Frontend
 
 ## Tools
