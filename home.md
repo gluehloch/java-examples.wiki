@@ -13,5 +13,6 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 ## Tools
 
 * [The editor of the developer: VI](vi)
+* The enhanced [DOS Box](dos-box-enhanced).
 * Eine Sammlung von [Git Alias Vorschlägen](daily-git).
 * ...
