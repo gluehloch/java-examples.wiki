@@ -157,3 +157,6 @@ Fertig.
 * [Nerd-Fonts](https://github.com/ryanoasis/nerd-fonts#option-3-install-script)
 * [Scott Hanselman/Pretty Prompt](https://www.hanselman.com/blog/HowToMakeAPrettyPromptInWindowsTerminalWithPowerlineNerdFontsCascadiaCodeWSLAndOhmyposh.aspx)
 * [Super Charging powershell](https://taraksharma.com/supercharging-powershell-with-hyper-oh-my-posh-posh-git/)
+
+## UPDATES
+* 2021-05-18: Der Befehl `Set-Theme` wurde duch `Set-PoshPrompt <theme>` ersetzt (z.B.: theme = Agnoster | Paradox).
