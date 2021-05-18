@@ -159,4 +159,7 @@ Fertig.
 * [Super Charging powershell](https://taraksharma.com/supercharging-powershell-with-hyper-oh-my-posh-posh-git/)
 
 ## UPDATES
-* 2021-05-18: Der Befehl `Set-Theme` wurde duch `Set-PoshPrompt <theme>` ersetzt (z.B.: theme = Agnoster | Paradox).
+* 2021-05-18: 
+  * Der Befehl `Set-Theme` wurde duch `Set-PoshPrompt <theme>` ersetzt (z.B.: theme = Agnoster | Paradox).
+  * `Set-PoshPrompt -Theme jandedobbeleer` mal ausprobieren. Schön bunt!
+  * Die neuen oh-my-posh Version benötigt andere/neue(?) Zeichensätze. Mit `FiraMono NF` scheine ich am besten zu liegen.
