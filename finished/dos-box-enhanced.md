@@ -163,3 +163,4 @@ Fertig.
   * Der Befehl `Set-Theme` wurde duch `Set-PoshPrompt <theme>` ersetzt (z.B.: theme = Agnoster | Paradox).
   * `Set-PoshPrompt -Theme jandedobbeleer` mal ausprobieren. Schön bunt!
   * Die neuen oh-my-posh Version benötigt andere/neue(?) Zeichensätze. Mit `FiraMono NF` scheine ich am besten zu liegen.
+  * Die [NerdFonts](https://www.nerdfonts.com/font-downloads).
