@@ -31,6 +31,13 @@ eigenen Migrationsleitfaden zu entnehmen sind:
 * `data-toggle` zu `data-bs-toggle`
 * `data-target` zu `data-bs-target`
 
+TODO: Mit Bootstrap 5 fehlt der 'navbar' etwas 'padding' auf der linken Seite.
+Das könne man mit
+```
+<nav class="navbar navbar-expand-md navbar-dark fixed-top" style="padding-left: 1em;">
+```
+beheben. Vermutlich sitzt meine 'navbar' aber im falschen Container?
+
 ```
 <nav class="navbar navbar-expand-md navbar-dark mb-4 fixed-top">
     <button class="navbar-toggler"
@@ -45,22 +52,26 @@ eigenen Migrationsleitfaden zu entnehmen sind:
 
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav mr-auto">
-            <li data-toggle="collapse" data-target=".navbar-collapse.show" class="nav-item">
+            <li data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" class="nav-item">
                 <a class="nav-link" routerLink="/home"><span class="sr-only"></span> Start</a>
             </li>
-            <li data-toggle="collapse" data-target=".navbar-collapse.show" class="nav-item">
+            <li data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" class="nav-item">
                 <a class="nav-link" routerLink="/projekte">Projekte</a>
             </li>
-            <li data-toggle="collapse" data-target=".navbar-collapse.show" class="nav-item">
+            <li data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" class="nav-item">
                 <a class="nav-link" routerLink="/download">Download</a>
             </li>
-            <li data-toggle="collapse" data-target=".navbar-collapse.show" class="nav-item">
+            <li data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" class="nav-item">
                 <a class="nav-link" routerLink="/impressum">Impressum</a>
             </li>
-            <li data-toggle="collapse" data-target=".navbar-collapse.show" class="nav-item">
+            <li data-bs-toggle="collapse" data-bs-target=".navbar-collapse.show" class="nav-item">
                 <a class="nav-link" routerLink="/zitate">Zitate</a>
             </li>
         </ul>
     </div>
 </nav>
 ```
+
+## Links
+
+* [Petersptython - Migrating from Bootstrap 4 to 5](https://www.peterspython.com/en/blog/migrating-from-bootstrap-4-to-bootstrap-5)
