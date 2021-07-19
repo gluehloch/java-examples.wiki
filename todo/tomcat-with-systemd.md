@@ -1,3 +1,19 @@
+# Sonstiges
+
+```
+/etc/systemd/system/tomcat.service
+```
+
+```
+systemctl daemon-reload 
+systemctl status tomcat
+systemctl start tomcat
+systemctl stop tomcat
+```
+
+# Systemd Konfigurationsdatei
+
+```
 [Unit]
 Description=Apache Tomcat Web Application Container
 After=network.target
@@ -23,3 +39,4 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
+```
