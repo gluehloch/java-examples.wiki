@@ -41,6 +41,14 @@ In der Tomcat Konfiguration in der `server.xml` wird der
 </IfModule>
 ```
 
+# Tomcat Konfiguration
+```/<TOMCAT>/conf/server.xml```
+* TODO Das Attribut `secretRequired`´: Kann ich das Attribut einsetzen? Und was ist
+  dafür zu tun?
+```
+<Connector protocol="AJP/1.3" port="8009" redirectPort="8443" secretRequired="false"/>
+```
+
 # Systemd start/stop/status
 
 ```
