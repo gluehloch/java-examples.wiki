@@ -1,4 +1,47 @@
-# Sonstiges
+# Apache
+
+Ich verwende das Apache Plugin 'proxy'. Dieser leitet die HTTP
+Anfragen an den Tomcat Server weiter.
+
+Die Datei `proxy.conf` für die Apache Installation.
+In der Tomcat Konfiguration in der `server.xml` wird der
+`AJP` auskommentiert.
+
+```
+<IfModule mod_proxy.c>
+
+        # If you want to use apache2 as a forward proxy, uncomment the
+        # 'ProxyRequests On' line and the <Proxy *> block below.
+        # WARNING: Be careful to restrict access inside the <Proxy *> block.
+        # Open proxy servers are dangerous both to your network and to the
+        # Internet at large.
+        #
+        # If you only want to use apache2 as a reverse proxy/gateway in
+        # front of some web application server, you DON'T need
+        # 'ProxyRequests On'.
+
+        #ProxyRequests On
+        #<Proxy *>
+        #   AddDefaultCharset off
+        #   Require all denied
+        #   #Require local
+        #</Proxy>
+
+        <Proxy *>
+             Require all granted
+        </Proxy>
+
+        # Enable/disable the handling of HTTP/1.1 "Via:" headers.
+        # ("Full" adds the server version; "Block" removes all outgoing Via: headers)
+        # Set to one of: Off | On | Full | Block
+        #ProxyVia Off
+        ProxyPass /betoffice-jweb      ajp://localhost:8009/betoffice-jweb smax=0 ttl=60 retry=5
+        ProxyPass /registrationservice ajp://localhost:8009/registrationservice smax=0 ttl=60 retry=5
+
+</IfModule>
+```
+
+# Systemd start/stop/status
 
 ```
 /etc/systemd/system/tomcat.service
@@ -21,7 +64,7 @@ After=network.target
 [Service]
 Type=forking
 
-Environment=JAVA_HOME=/opt/devtools/java/jdk-12.0.1
+Environment=JAVA_HOME=/opt/devtools/java/jdk-16.0.1
 Environment=CATALINA_PID=/opt/devtools/apache-tomcat/tomcat-prod/temp/tomcat.pid
 Environment=CATALINA_HOME=/opt/devtools/apache-tomcat/tomcat-prod
 Environment=CATALINA_BASE=/opt/devtools/apache-tomcat/tomcat-prod
