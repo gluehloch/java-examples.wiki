@@ -1,4 +1,4 @@
-# Migrationsleitpfaden für Bootstrap 4 zu 5
+# Migrationsleitfaden für Bootstrap 4 zu 5
 
 ## Script und CSS Updates
 Kann aus der Bootstrap Anleitung 1:1 übernommen werden.
@@ -14,7 +14,7 @@ Kann aus der Bootstrap Anleitung 1:1 übernommen werden.
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     ...
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 </head>
 <body>
     <app-root>
@@ -71,6 +71,14 @@ beheben. Vermutlich sitzt meine 'navbar' aber im falschen Container?
     </div>
 </nav>
 ```
+
+## Modale Dialoge
+* Statt `data-dismiss` wird zu `data-bs-dismiss`.
+
+## Forms
+* `form-group` entfällt. Wird wahlweise durch `class="mb-3"` ersetzt. Bzw. eine
+  beliebige andere Größenvereinbarung.
+* `<label>` werden um `class="form-label"` ergänzt.
 
 ## Links
 
