@@ -26,3 +26,8 @@ glola='git log --graph --pretty='\''%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen
 glols='git log --graph --pretty='\''%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'\'' --stat'
 gunwip='git log -n 1 | grep -q -c "\-\-wip\-\-" && git reset HEAD~1'
 ```
+
+## GIT Alias
+```
+git config --global alias.glg 'log --graph --oneline --decorate'
+```
