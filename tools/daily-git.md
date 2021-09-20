@@ -27,7 +27,18 @@ glols='git log --graph --pretty='\''%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen
 gunwip='git log -n 1 | grep -q -c "\-\-wip\-\-" && git reset HEAD~1'
 ```
 
-## GIT Alias
+## Git Alias
 ```
 git config --global alias.glg 'log --graph --oneline --decorate'
+```
+
+### Git stash
+```
+ git stash save "Nachricht"
+```
+
+### Git checkout
+Auschecken eines Tags.
+```
+git checkout tags/<tag> -b <branch>
 ```
