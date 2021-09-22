@@ -34,7 +34,11 @@ git config --global alias.glg 'log --graph --oneline --decorate'
 
 ### Git stash
 ```
- git stash save "Nachricht"
+git stash save "Nachricht"
+```
+Stashen inklusive aller 'untracked' Dateien:
+```
+git stash save -u "Nachricht" 
 ```
 
 ### Git checkout
