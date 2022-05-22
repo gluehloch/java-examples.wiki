@@ -1,5 +1,6 @@
 # Verzeichnisstruktur
 
+```
 /development/projects
   ./betoffice
     ./core
@@ -24,3 +25,4 @@
     ./master-pom
   ./tools
     ./bash-scripts
+```
