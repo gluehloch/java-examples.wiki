@@ -26,3 +26,8 @@
   ./tools
     ./bash-scripts
 ```
+
+
+```
+git config core.fileMode false
+```
