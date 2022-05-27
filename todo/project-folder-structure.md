@@ -30,5 +30,5 @@
 
 ```
 git config core.fileMode false
-git config core.autocrlf
+git config core.autocrlf true
 ```
