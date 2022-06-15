@@ -9,6 +9,7 @@
 gst='git status'
 ```
 
+Git Alias für Bash-like Shells:
 ```
 gke='\gitk --all $(git log -g --pretty=%h)'
 glg='git log --stat'
@@ -31,6 +32,11 @@ gunwip='git log -n 1 | grep -q -c "\-\-wip\-\-" && git reset HEAD~1'
 ```
 git config --global alias.glg 'log --graph --oneline --decorate'
 ```
+
+```
+git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
+```
+Test: `git lg` oder `git lg -p`
 
 ### Git stash
 ```
