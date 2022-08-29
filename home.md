@@ -16,3 +16,9 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * The enhanced [DOS Box](dos-box-enhanced).
 * Eine Sammlung von [Git Alias Vorschlägen](daily-git).
 * ...
+
+# TODOs / Ideensammlung
+
+* [ ] Java Generics: `super` vs `extends` (Return vs function parameter).
+* [ ] Funktionale Programmierung / Monads / Result
+* [ ] 
