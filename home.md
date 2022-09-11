@@ -8,6 +8,8 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 ## Java
 * Testen von List-Inhalten mit [Assertj](assertj-list-assertion).
+* WireMock
+
 ## Web, Frontend
 
 ## Tools
@@ -21,4 +23,4 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 * [ ] Java Generics: `super` vs `extends` (Return vs function parameter).
 * [ ] Funktionale Programmierung / Monads / Result
-* [ ] 
+* [ ] Einrichten von GIT für die Powershell (insbesondere GIT Alias für die Powershell).
