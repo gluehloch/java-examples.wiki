@@ -41,16 +41,16 @@ Eine beispielhafte Umsetzung findet sich hier
   '/login' umgeleitet.
 
 # Zu Klären:
-* [ ] spring-security-jwt
-* [ ] Autorisierung abgelaufen? Empfohlenes Redirect auf '/login'.
-* [ ] Zusammenspiel mit OAuth?
-* [ ] Wie sieht das mit einer Single Page Application aus?
-* [ ] Beispiel für oben: Angular IO und pure Javascript?
-* [ ] Google Login / Facebook Login mit OAuth?
-* [ ] Login und Refresh Token. 
-* [ ] Test einer REST API. Diese erscheinen mit kompliziert und
+- [ ] spring-security-jwt
+- [ ] Autorisierung abgelaufen? Empfohlenes Redirect auf '/login'.
+- [ ] Zusammenspiel mit OAuth?
+- [ ] Wie sieht das mit einer Single Page Application aus?
+- [ ] Beispiel für oben: Angular IO und pure Javascript?
+- [ ] Google Login / Facebook Login mit OAuth?
+- [ ] Login und Refresh Token. 
+- [ ] Test einer REST API. Diese erscheinen mit kompliziert und
       schwer zu lesen.
-* [ ] Auth0 Welche Rolle spielt dieses Tool und warum ist es
+- [ ] Auth0 Welche Rolle spielt dieses Tool und warum ist es
       teilweise kostenpflichtig?
 
 
