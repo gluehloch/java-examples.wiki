@@ -1,11 +1,11 @@
 # KeyStore
 
 ## KeyStore allgemein
-Im KeyStore werden private Schlüssel und Zertifikate abgelegt.
+Im KeyStore werden Schlüssel (Public Private Keys) und Zertifikate abgelegt.
 
 ## KeyStore Formate (Randnotiz)
-Das alte, vor Java 9 verwendete, KeyStore Formate nennt sich JKS. Seid
-Java 9 wird das allgemeine, standardisierte PKCS12 verwendet. 
+Das alte, vor Java 9 verwendete, KeyStore Formate nennt sich JKS. Seit
+Java 9 wird das allgemeine, standardisierte PKCS12 verwendet.
 
 ## KeyStore anlegen
 Im ersten Schritt wird mit dem Befehl `keytool` ein KeyStore inklusive Zertifikat angelegt.

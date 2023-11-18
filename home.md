@@ -21,8 +21,8 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 # TODOs / Ideensammlung
 
-* [ ] Java Generics: `super` vs `extends` (Return vs function parameter). Produce and Consumer.
-* [ ] Funktionale Programmierung / Monads / Result
-* [ ] Einrichten von GIT für die Powershell (insbesondere GIT Alias für die Powershell).
-* [ ] Spring MVC Applikation verpackt in einer Jetty Instanz.
-* [ ] ...
+- [ ] Java Generics: `super` vs `extends` (Return vs function parameter). Produce and Consumer.
+- [ ] Funktionale Programmierung / Monads / Result
+- [ ] Einrichten von GIT für die Powershell (insbesondere GIT Alias für die Powershell).
+- [ ] Spring MVC Applikation verpackt in einer Jetty Instanz.
+- [ ] ...
