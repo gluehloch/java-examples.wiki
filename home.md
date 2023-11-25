@@ -21,6 +21,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 * [The editor of the developer: VI](vi)
 * The enhanced [DOS Box](dos-box-enhanced).
+* bzw. eine Artikel auf [Windows 11 / Powershell 7 / Terminal](https://medium.com/@eng.fernandosilva/windows-11-windows-terminal-powershell-7-and-oh-my-posh-e1f23dbf5bec)
 * Eine Sammlung von [Git Alias Vorschlägen](daily-git).
 * ...
 
