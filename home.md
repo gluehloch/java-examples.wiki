@@ -24,6 +24,8 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * bzw. eine Artikel auf [Windows 11 / Powershell 7 / Terminal](https://medium.com/@eng.fernandosilva/windows-11-windows-terminal-powershell-7-and-oh-my-posh-e1f23dbf5bec). Mein neues Lieblingsthema:
 
   ```oh-my-posh init pwsh --config "C:\Users\andre\AppData\Local\Programs\oh-my-posh\themes\atomic.omp.json" | Invoke-Expression```
+* Aktiviert 'Intelli-Sense' für die Powershell:
+  ```Set-PSReadlineOption -PredictionSource History```
 * Eine Sammlung von [Git Alias Vorschlägen](daily-git).
 * ...
 
