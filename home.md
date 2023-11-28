@@ -32,6 +32,9 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * Eine Sammlung von [Git Alias Vorschlägen](daily-git).
 * ...
 
+# Musste gesehen haben Links:
+* [10 Javascript changes you missed in 2023](https://www.youtube.com/watch?v=ANCm3oG7htM)
+
 # TODOs / Ideensammlung
 
 - [ ] Java Generics: `super` vs `extends` (Return vs function parameter). Produce and Consumer.
