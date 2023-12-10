@@ -35,6 +35,9 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 # Musste gesehen haben Links:
 * [10 Javascript changes you missed in 2023](https://www.youtube.com/watch?v=ANCm3oG7htM)
 
+## Visual Code Extensions
+* [YT Themes Recommandations](https://www.youtube.com/watch?v=XrCQgTs1ILE)
+
 # TODOs / Ideensammlung
 
 - [ ] Java Generics: `super` vs `extends` (Return vs function parameter). Produce and Consumer.
