@@ -16,6 +16,11 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * WireMock
 
 ## Web, Frontend
+* Spring Boot und die Änderungen am 'RequestMatcher':
+  [marco.de](https://marco.dev/spring-boot-h2-error) oder
+  [Spring Doc 5.8](https://docs.spring.io/spring-security/reference/5.8/migration/servlet/config.html) und
+  [Spring Doc (current)](https://docs.spring.io/spring-security/reference/index.html).
+  Empfehlenswert sind die Migrationshilfen zwischen den Major Version von Spring.
 
 ## Tools
 
