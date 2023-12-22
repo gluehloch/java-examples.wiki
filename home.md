@@ -43,6 +43,38 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 ## Visual Code Extensions
 * [YT Themes Recommandations](https://www.youtube.com/watch?v=XrCQgTs1ILE)
 
+
+## Maven 
+
+Die lokalen Maven Settings:
+
+```
+<profile>
+  <id>mavenGluehlochDe</id>
+  <activation>
+    <activeByDefault>true</activeByDefault>
+  </activation>
+  <repositories>
+    <repository>
+      <id>repositoryMavenGluehlochDe</id>
+      <url>https://maven.gluehloch.de/repository</url>
+      <layout>default</layout>
+      <releases>
+        <enabled>true</enabled>
+        <checksumPolicy>fail</checksumPolicy>
+        <updatePolicy>always</updatePolicy>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+        <checksumPolicy>fail</checksumPolicy>
+        <updatePolicy>never</updatePolicy>
+      </snapshots>
+    </repository>
+  </repositories>
+</profile>
+```
+
+
 # TODOs / Ideensammlung
 
 - [ ] Java Generics: `super` vs `extends` (Return vs function parameter). Produce and Consumer.
