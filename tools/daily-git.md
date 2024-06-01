@@ -52,3 +52,9 @@ Auschecken eines Tags.
 ```
 git checkout tags/<tag> -b <branch>
 ```
+
+### Git add and remove a file from the staging area
+```
+git add <filename>
+git reset <filename>
+```
