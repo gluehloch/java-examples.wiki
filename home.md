@@ -8,6 +8,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * Googles Java Bibliothek [Guava](https://github.com/google/guava)
   Hier gibt es einen interessanten Abschnitt über die Nachteile strikter funktionaler Programmierung:
   [Google Guava ](https://github.com/google/guava/wiki/FunctionalExplained)
+* [Modern SQL](https://modern-sql.com/)
 
 # Gruppierung
 
