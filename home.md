@@ -89,6 +89,7 @@ Link: First Indicators of Overengineering in Your Project [📎](https://adambie
 
 # TODOs / Ideensammlung
 
+- [ ] Wie funktioniert das? You read a signal's value by calling its getter function, which allows Angular to track where the signal is used. 
 - [ ] Java Generics: `super` vs `extends` (Return vs function parameter). Produce and Consumer.
 - [ ] Funktionale Programmierung / Monads / Result
 - [ ] Einrichten von GIT für die Powershell (insbesondere GIT Alias für die Powershell).
