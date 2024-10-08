@@ -75,7 +75,7 @@ Die lokalen Maven Settings:
 </profile>
 ```
 # First Indicators of Overengineering in Your Project 
-Link: First Indicators of Overengineering in Your Project [📎](https://adambien.blog/roller/abien/entry/first_indicators_of_overengineering_in)
+Link: First Indicators of Overengineering in Your Project [Adam Bien Blog / first indicators of overengineering](https://adambien.blog/roller/abien/entry/first_indicators_of_overengineering_in)
 * You start to use terms like "potentially", "in future" or "scalable".
 * You spend more time thinking of  "encapsulation", "abstraction" and "decoupling", than the actual problem.
 * You believe, that the with amount of frameworks, libraries, and languages (better polyglot projects), the qualitity of the software will improve.
