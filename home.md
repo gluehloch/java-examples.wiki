@@ -5,6 +5,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 'Programmieren'.
 
 # Referenzen
+* Source Of Readability von [Loup Vaillant](https://loup-vaillant.fr/articles/source-of-readability?utm_source=programmingdigest&utm_medium&utm_campaign=1699)
 * Googles Java Bibliothek [Guava](https://github.com/google/guava)
   Hier gibt es einen interessanten Abschnitt über die Nachteile strikter funktionaler Programmierung:
   [Google Guava ](https://github.com/google/guava/wiki/FunctionalExplained)
