@@ -17,6 +17,14 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * Testen von List-Inhalten mit [Assertj](assertj-list-assertion).
 * WireMock
 
+## JPA / Hibernate
+### Thorben Janssen
+* [Blog](https://thorben-janssen.com/tutorials/)
+* Ternary Associations: [Modelling Associations between 3 Entities](https://www.youtube.com/watch?v=vCHWem81E5g)
+### Vlad Mihalcea
+* [Blog](https://vladmihalcea.com/blog/)
+* [JPA #equals und #hashCode](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/)
+
 ## Web, Frontend
 * Spring Boot und die Änderungen am 'RequestMatcher':
   [marco.de](https://marco.dev/spring-boot-h2-error) oder
