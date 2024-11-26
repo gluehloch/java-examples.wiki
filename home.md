@@ -33,6 +33,9 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
   [Spring Doc (current)](https://docs.spring.io/spring-security/reference/index.html).
   Empfehlenswert sind die Migrationshilfen zwischen den Major Version von Spring.
 
+## Typescript
+* [Matt Pocock / Youtube Channel](https://www.youtube.com/watch?v=jEeQC6I8nlY)
+
 ## Tools
 
 * [The editor of the developer: VI](vi)
