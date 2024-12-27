@@ -62,7 +62,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 Die lokalen Maven Settings:
 
-```
+```xml
 <profile>
   <id>mavenGluehlochDe</id>
   <activation>
@@ -87,6 +87,7 @@ Die lokalen Maven Settings:
   </repositories>
 </profile>
 ```
+
 # First Indicators of Overengineering in Your Project 
 Link: First Indicators of Overengineering in Your Project [Adam Bien Blog / first indicators of overengineering](https://adambien.blog/roller/abien/entry/first_indicators_of_overengineering_in)
 * You start to use terms like "potentially", "in future" or "scalable".
