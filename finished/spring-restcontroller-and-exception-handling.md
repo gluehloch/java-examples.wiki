@@ -27,7 +27,7 @@ mit einem `@ControllerAdvice` entschieden. Das hat den Vorteil, dass
 dieser Advice für alle meine `@RestController` gilt. Der ControllerAdvice
 sieht folgendermaßen aus:
 
-```
+```java
 package de.awtools.registration.config;
 
 import org.springframework.http.HttpHeaders;
