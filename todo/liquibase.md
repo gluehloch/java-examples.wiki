@@ -2,7 +2,7 @@
 
 Liquibase verwaltet ein SQL Datenbankschema in einem XML Format.
 Ein typisches Beispiel:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <databaseChangeLog
         xmlns="http://www.liquibase.org/xml/ns/dbchangelog"

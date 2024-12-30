@@ -17,7 +17,7 @@ aktivieren.
 ## Maven
 Mit Einsatz von Maven wird der Compiler-Schalter
 per Konfiguration in der `pom.xml` eingeschaltet:
-```
+```xml
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-compiler-plugin</artifactId>
