@@ -35,7 +35,7 @@ Hier meine Top-Ten der wichtigsten Extensions für Visual Code:
 
  * Visual Code als GIT Editor einrichten. Vorher ist zu prüfen, ob `code --help` per Kommandozeile
    aufgerufen werden kann.
-   ```
+   ```bash
    git config --global core.editor "code --wait"
    ```
 

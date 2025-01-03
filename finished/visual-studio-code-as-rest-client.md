@@ -11,12 +11,12 @@
     der Endung `.rest` wird auch `.http` von der Extension akzeptiert.
  4) Folgende Zeilen Code per Copy&Paste übernehmen und mit `Ctrl-Alt R`
     ausführen:
-    ```
+    ```bash
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
     Accept: content-type: application/json
     ```
     oder falls eine Response im XML Format gewünscht ist (Fachbegriff Content Negotiation):
-    ```
+    ```bash
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
     Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
     ```
@@ -27,7 +27,7 @@
     der Fussball Bundesliga.
  6) Mit `#` wird eine Kommentarzeile eingeleitet und kann als Trennersymbol
     zwischen den verschiedenen Requests dienen.
-    ```
+    ```bash
     ### Request JSON response
 
     POST http://www.openligadb.de/api/getmatchdata/bl1/2016/8 HTTP/1.1
