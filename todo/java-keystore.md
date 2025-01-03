@@ -20,6 +20,7 @@ TODO: Ist das exportierte Zertifikat der 'öffentliche Schlüssel'?
 keytool -export -keystore awtest.jks -alias awtest -file awtest.cer
 ```
 
+```java
     setExpiration() should set a Date object that is later than the Date object for the setIssuedAt().
     signWith() uses the private key to sign the JWT token. This is where we should use the private key.
 

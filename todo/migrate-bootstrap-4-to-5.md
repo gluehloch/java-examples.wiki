@@ -2,7 +2,7 @@
 
 ## Script und CSS Updates
 Kann aus der Bootstrap Anleitung 1:1 übernommen werden.
-```
+```html
 <!doctype html>
 <html lang="de">
 <head>
@@ -38,7 +38,7 @@ Das könne man mit
 ```
 beheben. Vermutlich sitzt meine 'navbar' aber im falschen Container?
 
-```
+```html
 <nav class="navbar navbar-expand-md navbar-dark mb-4 fixed-top">
     <button class="navbar-toggler"
             type="button"

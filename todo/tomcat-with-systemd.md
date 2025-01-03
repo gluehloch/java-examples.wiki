@@ -7,7 +7,7 @@ Die Datei `proxy.conf` für die Apache Installation.
 In der Tomcat Konfiguration in der `server.xml` wird der
 `AJP` auskommentiert.
 
-```
+```conf
 <IfModule mod_proxy.c>
 
         # If you want to use apache2 as a forward proxy, uncomment the
@@ -51,11 +51,11 @@ In der Tomcat Konfiguration in der `server.xml` wird der
 
 # Systemd start/stop/status
 
-```
+```bash
 /etc/systemd/system/tomcat.service
 ```
 
-```
+```conf
 systemctl daemon-reload 
 systemctl status tomcat
 systemctl start tomcat
@@ -64,7 +64,7 @@ systemctl stop tomcat
 
 # Systemd Konfigurationsdatei
 
-```
+```conf
 [Unit]
 Description=Apache Tomcat Web Application Container
 After=network.target

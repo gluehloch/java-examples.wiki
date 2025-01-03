@@ -15,13 +15,13 @@ Jeder Teil ist Base64URL kodiert.
 Der Header ist im ersten Teil. Der zweite Teil enthält den Body.
 Wenn man die ersten beiden Teile durch eine Base64URL Dekoder sendet, erhält
 man als Ausgabe für den Header:
-```
+```json
 {
   "alg": "HS256"
 }
 ```
 Und für den Body:
-```
+```json
 {
   "sub": "Joe"
 }
