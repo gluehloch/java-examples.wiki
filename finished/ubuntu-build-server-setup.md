@@ -6,7 +6,7 @@ erhält man ein 'echtes' Server OS.
 Einloggen geht initial über ssh mit der Kombination ubuntu/ubuntu.
 
 Als erstes ein Update fahren:
-```
+```bash
 sudo apt-get update
 sudo apt-get upgrade
 ```
@@ -18,12 +18,12 @@ Tutorials wird empfohlen einen User ohne Login-Rechte angzulegen. Das ist
 unter Sicherheitsaspekten vermutlich sinnvoll. Ich finde es allerdings
 praktisch, wenn ich mich direkt unter dem User einloggen kann. Der Raspi
 läuft bei mir nur im lokalen Netz.
-```
+```bash
 sudo adduser tomcat
 ```
 Meine benötigten Tools installiere ich unter dem Verzeichnis `/opt/devtools/`.
 Dazu gibt es für jedes Tool ein separatest Unterverzeichnis.
-```
+```bash
 sudo mkdir /opt/devtools
 sudo mkdir /opt/devtools/java
 sudo mkdir /opt/devtools/maven
@@ -32,16 +32,16 @@ sudo mkdir /opt/devtools/groovy
 sudo mkdir /opt/devtools/ant
 ```
 Die Tools hole ich mir mittels `wget`.  Also z.B.
-```
+```bash
 cd /opt/devtools/maven
 sudo wget http://mirror.netcologne.de/apache.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
 ```
 Im Anschluss entpacken
-```
+```bash
 tar -xvf apache-maven-3.6.3-bin.tar.gz
-```
+```bash
 und einen symbolischen Link anlegen, der auf die latest Version verweist.
-```
+```bash
 sudo ln -s /opt/devtools/maven/apache-maven-3.6.3 /opt/devtools/maven/latest
 ```
 Tools wie ein aktuelles JDK oder NodeJS installiert man sich am besten
@@ -66,7 +66,7 @@ binden wir diesen als Systemd Service in das OS ein:
 `sudo vi /etc/systemd/system/tomcat.service`
 Und in die Datei landet dann der folgende Inhalt (Pfadangaben sind ggf.
 anzupassen).
-```
+```bash
 [Unit]
 Description=Apache Tomcat Web Application Container
 After=network.target
@@ -95,7 +95,7 @@ WantedBy=multi-user.target
 ```
 Im Anschluss den Daemon neu laden und den Tomcat starten, bzw. den Status
 abfragen.
-```
+```bash
 sudo systemctl daemon-reload
 sudo systemctl start tomcat
 sudo systemctl status tomcat
@@ -105,6 +105,6 @@ Jenkins WAR. Aktuelle WARs finden sich auf der [Jenkins Homepage](https://jenkin
 das `webapps` Verzeichnis vom Tomcat kopiert. Der Raspi braucht eine Weile,
 um die Anwendung zu starten. Nach einigen/vielen Minuten kann man die ersten
 Projekte anlegen. Das Initialpasswort findet sich unter:
-```
+```bash
 sudo more /home/tomcat/.jenkins/secrets/initialAdminPassword
 ```

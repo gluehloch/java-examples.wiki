@@ -24,7 +24,7 @@ public class ProposalServiceWithExtraMethod {
         normalQueue.add(proposal);
 }
 ```
-Jetzt geht es um die Frage, was ist besser? Extraparameter? Extramethode? Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit dem Extraparameter vorzuziehen.
+Jetzt geht es um die Frage, was ist besser? Extraparameter? Extramethode? Rein aus Gründen der Lesbarkeit ist die sprechende Variante mit der Extramethode, der Variante mit den Extraparameter vorzuziehen.
 
 Der Code, der diese API benutzen würde, könnte dann vermutlich folgendermaßen aussehen.
 Hier mit dem Extraparameter:

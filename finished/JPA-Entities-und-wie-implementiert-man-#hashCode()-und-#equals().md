@@ -43,7 +43,7 @@ kompliziert und fehleranfällig. Zu dem stellt sich die Frage, benötige
 ich überhaupt eine spezielle `#hashCode()` Methode für meine Entity?
 I.d.R wird dann angeführt, dass die Entities in einem `Set` gespeichert
 werden. Also z.B.
-```
+```java
 @OneToMany 
 private Set others;
 ```
@@ -104,36 +104,37 @@ unterscheidet Vlad zwischen zwei Typen von Schlüsseln (Identifiables):
 
 Beiden gemein ist, dass sie bereits vor dem `#flush()` (Persistierung) in
 die Datenbank bekannt sind und der Entity zugewiesen werden. In diesen Fällen sollte eine Implementierung so aussehen:
+```java
+@Entity(name = "Book")
+@Table(name = "book")
+public class Book 
+    implements Identifiable<Long> {
 
-    @Entity(name = "Book")
-    @Table(name = "book")
-    public class Book 
-        implements Identifiable<Long> {
-    
-        @Id
-        @GeneratedValue
-        private Long id;
-    
-        private String title;
-    
-        @NaturalId
-        private String isbn;
-    
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof Book)) return false;
-            Book book = (Book) o;
-            return Objects.equals(getIsbn(), book.getIsbn());
-        }
-    
-        @Override
-        public int hashCode() {
-            return Objects.hash(getIsbn());
-        }
-    
-        //Getters and setters omitted for brevity
+    @Id
+    @GeneratedValue
+    private Long id;
+
+    private String title;
+
+    @NaturalId
+    private String isbn;
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Book)) return false;
+        Book book = (Book) o;
+        return Objects.equals(getIsbn(), book.getIsbn());
     }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getIsbn());
+    }
+
+    //Getters and setters omitted for brevity
+}
+```
 
 D.h. die Implementierung zieht nur den fachlichen Schlüssel. Alle anderen
 Eigenschaft werden ignoriert.
@@ -143,30 +144,32 @@ Eigenschaft werden ignoriert.
 In den anderen Fällen, in denen der Schlüssel von der Datenbank generiert wird, empfiehlt
 er die folgende Implementierung:
 
-    @Entity
-    public class Book implements Identifiable<Long> {
-    
-        @Id
-        @GeneratedValue
-        private Long id;
-    
-        private String title;
-    
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof Book)) return false;
-            Book book = (Book) o;
-            return id != null && id.equals(o.id);
-        }
-    
-        @Override
-        public int hashCode() {
-            return 31;
-        }
-    
-        //Getters and setters omitted for brevity
+```java
+@Entity
+public class Book implements Identifiable<Long> {
+
+    @Id
+    @GeneratedValue
+    private Long id;
+
+    private String title;
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Book)) return false;
+        Book book = (Book) o;
+        return id != null && id.equals(o.id);
     }
+
+    @Override
+    public int hashCode() {
+        return 31;
+    }
+
+    //Getters and setters omitted for brevity
+}
+```
 
 Wichtig: Die `#hashCode()` Methode liefert eine Konstante zurück. Damit ist sichergestellt,
 dass der gleiche HashCode über alle Entity-Persistenz-Zustände geliefert wird.
