@@ -10,6 +10,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
   Hier gibt es einen interessanten Abschnitt über die Nachteile strikter funktionaler Programmierung:
   [Google Guava ](https://github.com/google/guava/wiki/FunctionalExplained)
 * [Modern SQL](https://modern-sql.com/)
+* [SQL und JSON](https://www.youtube.com/watch?v=W8k9ZCrsphc&t=480s)
 
 # Gruppierung
 
@@ -108,5 +109,8 @@ Link: First Indicators of Overengineering in Your Project [Adam Bien Blog / firs
 - [ ] Funktionale Programmierung / Monads / Result
 - [ ] Einrichten von GIT für die Powershell (insbesondere GIT Alias für die Powershell).
 - [ ] Spring MVC Applikation verpackt in einer Jetty Instanz.
+- [ ] SQL und JSON
+- [ ] @Transactional und Exception Handling
+- [ ] IAM
 - [ ] ...
 
