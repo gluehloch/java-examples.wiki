@@ -18,6 +18,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * Testen von List-Inhalten mit [Assertj](assertj-list-assertion).
 * WireMock
 ### Adam Bien
+* [Adam Bien Blog](https://adam-bien.com/)
 * [Vortrag auf der Java One 2025](https://www.youtube.com/watch?v=J1YH_GsS-e0)
 
 ## JPA / Hibernate
