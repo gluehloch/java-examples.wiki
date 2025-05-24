@@ -112,11 +112,12 @@ Link: First Indicators of Overengineering in Your Project [Adam Bien Blog / firs
 
 - [ ] Wie funktioniert das? You read a signal's value by calling its getter function, which allows Angular to track where the signal is used. 
 - [ ] Java Generics: `super` vs `extends` (Return vs function parameter). Produce and Consumer.
+- [ ] Java Generics: List<? extends Type> / Zuweisung von Listen mit Typen aus der gleichen Vererbungshierarchie.
 - [ ] Funktionale Programmierung / Monads / Result
 - [ ] Einrichten von GIT für die Powershell (insbesondere GIT Alias für die Powershell).
 - [ ] Spring MVC Applikation verpackt in einer Jetty Instanz.
 - [ ] SQL und JSON
 - [ ] @Transactional und Exception Handling
-- [ ] IAM
+- [ ] IAM / Spring oauth2 / Goole  oauth2 / Spring Unterstützung / Keycloak / ...
 - [ ] ...
 
