@@ -49,9 +49,14 @@ git stash save -u "Nachricht"
 ```
 
 ### Git checkout
-Auschecken eines Tags.
+Auschecken eines Tags auf einen neuen Branch:
 ```
 git checkout tags/<tag> -b <branch>
+```
+
+Auschecken einer Commit-ID auf einen neuen Branch:
+```
+git checkout -b NEW_BRANCH_NAME COMMIT_ID
 ```
 
 ### Git add and remove a file from the staging area
