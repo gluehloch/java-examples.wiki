@@ -40,6 +40,9 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 ## Rest
 * [Google´s recommandation for resource names](https://google.aip.dev/122)
 
+## SQL
+* [SQL, JSON, JSON-ARRAYAGG und JSON-OBJECTAGG](https://www.bennadel.com/blog/4217-goodbye-group-concat-hello-json-arrayagg-and-json-objectagg-in-mysql-5-7-32.htm)
+
 ## Typescript
 * [Matt Pocock / Youtube Channel](https://www.youtube.com/watch?v=jEeQC6I8nlY)
 
