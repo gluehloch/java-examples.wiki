@@ -64,6 +64,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 # Musste gesehen haben Links:
 * [10 Javascript changes you missed in 2023](https://www.youtube.com/watch?v=ANCm3oG7htM)
+* [Java 2025 / best practices](https://www.youtube.com/watch?v=4sjJmKXLnuY)
 
 ## Visual Code Extensions
 * [YT Themes Recommandations](https://www.youtube.com/watch?v=XrCQgTs1ILE)
