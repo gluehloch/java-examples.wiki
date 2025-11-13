@@ -65,6 +65,8 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 # Musste gesehen haben Links:
 * [10 Javascript changes you missed in 2023](https://www.youtube.com/watch?v=ANCm3oG7htM)
 * [Java 2025 / best practices](https://www.youtube.com/watch?v=4sjJmKXLnuY)
+* [Thorben Janssen / Hibernate vs Spring Data vs jOOQ: Understanding Java Persistence](https://www.youtube.com/watch?v=t4h6l-HlMJ8)
+* [Thorben Janssen / Cause of Death: Spring Data JPA](https://www.youtube.com/watch?v=AF9RAgGN5CM)
 
 ## Visual Code Extensions
 * [YT Themes Recommandations](https://www.youtube.com/watch?v=XrCQgTs1ILE)
