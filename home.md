@@ -39,6 +39,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 ## Rest
 * [Google´s recommandation for resource names](https://google.aip.dev/122)
+* [Youtube Spring IO / Top 10 Rest API Design Pitfalls by Victor Rentea](https://www.youtube.com/watch?v=u_5JppAExDs&t=674s)
 
 ## SQL
 * [SQL, JSON, JSON-ARRAYAGG und JSON-OBJECTAGG](https://www.bennadel.com/blog/4217-goodbye-group-concat-hello-json-arrayagg-and-json-objectagg-in-mysql-5-7-32.htm)
