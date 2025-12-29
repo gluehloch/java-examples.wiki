@@ -63,6 +63,12 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * TODO Nochm mehr Tools...
 * ...
 
+### Eclipse
+* Heute ein sehr unterschiedliches Laufzeitverhalten einer Spring-Boot-Anwendung beobachtet. Gestartet wurde die Spring-Boot
+  Applikation über Eclipse 'Run As' bzw. 'Debug As'. Die 'Debug As' Variante benötigte ein vielfaches der Zeit für den Start
+  als die einfache 'Run As' Variante. Nach Deaktivierung aller Breakpoints (es war nur einer in einer DTO Klasse festgelegt,
+  die in der Startphase nicht durchlaufen wird) waren beide Varianten 'Run As' und 'Debug As' wieder gleich schnell.
+
 # Musste gesehen haben Links:
 * [10 Javascript changes you missed in 2023](https://www.youtube.com/watch?v=ANCm3oG7htM)
 * [Java 2025 / best practices](https://www.youtube.com/watch?v=4sjJmKXLnuY)
