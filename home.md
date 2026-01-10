@@ -46,6 +46,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 ## Typescript
 * [Matt Pocock / Youtube Channel](https://www.youtube.com/watch?v=jEeQC6I8nlY)
+* [Web Dev Simplified / Typescript Utility Types](https://blog.webdevsimplified.com/2025-10/typescript-utility-types/)
 
 ## Tools
 
