@@ -78,6 +78,7 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 
 ## Visual Code Extensions
 * [YT Themes Recommandations](https://www.youtube.com/watch?v=XrCQgTs1ILE)
+* [Open file in a new tab problem](https://vscode.one/new-tab-vscode/)
 
 
 ## Maven 
