@@ -44,9 +44,10 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 ## SQL
 * [SQL, JSON, JSON-ARRAYAGG und JSON-OBJECTAGG](https://www.bennadel.com/blog/4217-goodbye-group-concat-hello-json-arrayagg-and-json-objectagg-in-mysql-5-7-32.htm)
 
-## Typescript
+## Javascript / Typescript / Web Frameworks
 * [Matt Pocock / Youtube Channel](https://www.youtube.com/watch?v=jEeQC6I8nlY)
 * [Web Dev Simplified / Typescript Utility Types](https://blog.webdevsimplified.com/2025-10/typescript-utility-types/)
+* [Introduction to signals](https://www.youtube.com/watch?v=SO8lBVWF2Y8)
 
 ## Tools
 
