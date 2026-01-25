@@ -30,6 +30,12 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
 * [Blog](https://vladmihalcea.com/blog/)
   * [JPA #equals und #hashCode](https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/)
   * [JUnit und Testdaten aufräumen](https://vladmihalcea.com/clean-up-test-data-spring/)
+    ```java
+    entityManagerFactory
+        .unwrap(SessionFactoryImplementor.class)
+        .getSchemaManager()
+        .truncateMappedObjects();
+    ```
 
 ## Web, Frontend
 * Spring Boot und die Änderungen am 'RequestMatcher':
