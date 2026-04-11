@@ -40,6 +40,8 @@ Eine lose Sammlung von verschiedenen Notizen zu dem Thema
     ```
 
 ## Web, Frontend
+* Spring Boot 4 / Neue Möglichkeiten mit 'RestTestClient'. Siehe Beispiele unter
+  [rest-test-client](https://github.com/danvega/rest-test-client) auf GitHub.
 * Spring Boot und die Änderungen am 'RequestMatcher':
   [marco.de](https://marco.dev/spring-boot-h2-error) oder
   [Spring Doc 5.8](https://docs.spring.io/spring-security/reference/5.8/migration/servlet/config.html) und
